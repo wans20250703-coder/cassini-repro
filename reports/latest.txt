@@ -1,536 +1,109 @@
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 23039 (\N{CJK UNIFIED IDEOGRAPH-59FF}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 24577 (\N{CJK UNIFIED IDEOGRAPH-6001}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 35823 (\N{CJK UNIFIED IDEOGRAPH-8BEF}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 24046 (\N{CJK UNIFIED IDEOGRAPH-5DEE}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 65306 (\N{FULLWIDTH COLON}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 38750 (\N{CJK UNIFIED IDEOGRAPH-975E}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 32447 (\N{CJK UNIFIED IDEOGRAPH-7EBF}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 24615 (\N{CJK UNIFIED IDEOGRAPH-6027}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 27515 (\N{CJK UNIFIED IDEOGRAPH-6B7B}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 21306 (\N{CJK UNIFIED IDEOGRAPH-533A}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 21709 (\N{CJK UNIFIED IDEOGRAPH-54CD}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 24212 (\N{CJK UNIFIED IDEOGRAPH-5E94}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 35282 (\N{CJK UNIFIED IDEOGRAPH-89D2}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 36895 (\N{CJK UNIFIED IDEOGRAPH-901F}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 24230 (\N{CJK UNIFIED IDEOGRAPH-5EA6}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 26102 (\N{CJK UNIFIED IDEOGRAPH-65F6}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 38388 (\N{CJK UNIFIED IDEOGRAPH-95F4}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 25511 (\N{CJK UNIFIED IDEOGRAPH-63A7}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 21046 (\N{CJK UNIFIED IDEOGRAPH-5236}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 21147 (\N{CJK UNIFIED IDEOGRAPH-529B}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:780: UserWarning: Glyph 30697 (\N{CJK UNIFIED IDEOGRAPH-77E9}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 23039 (\N{CJK UNIFIED IDEOGRAPH-59FF}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 24577 (\N{CJK UNIFIED IDEOGRAPH-6001}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 35823 (\N{CJK UNIFIED IDEOGRAPH-8BEF}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 24046 (\N{CJK UNIFIED IDEOGRAPH-5DEE}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 65306 (\N{FULLWIDTH COLON}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 38750 (\N{CJK UNIFIED IDEOGRAPH-975E}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 32447 (\N{CJK UNIFIED IDEOGRAPH-7EBF}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 24615 (\N{CJK UNIFIED IDEOGRAPH-6027}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 27515 (\N{CJK UNIFIED IDEOGRAPH-6B7B}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 21306 (\N{CJK UNIFIED IDEOGRAPH-533A}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 21709 (\N{CJK UNIFIED IDEOGRAPH-54CD}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 24212 (\N{CJK UNIFIED IDEOGRAPH-5E94}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 35282 (\N{CJK UNIFIED IDEOGRAPH-89D2}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 36895 (\N{CJK UNIFIED IDEOGRAPH-901F}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 24230 (\N{CJK UNIFIED IDEOGRAPH-5EA6}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 26102 (\N{CJK UNIFIED IDEOGRAPH-65F6}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 38388 (\N{CJK UNIFIED IDEOGRAPH-95F4}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 25511 (\N{CJK UNIFIED IDEOGRAPH-63A7}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 21046 (\N{CJK UNIFIED IDEOGRAPH-5236}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 21147 (\N{CJK UNIFIED IDEOGRAPH-529B}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:781: UserWarning: Glyph 30697 (\N{CJK UNIFIED IDEOGRAPH-77E9}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 35823 (\N{CJK UNIFIED IDEOGRAPH-8BEF}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 24046 (\N{CJK UNIFIED IDEOGRAPH-5DEE}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 65306 (\N{FULLWIDTH COLON}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 19977 (\N{CJK UNIFIED IDEOGRAPH-4E09}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 36724 (\N{CJK UNIFIED IDEOGRAPH-8F74}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 22235 (\N{CJK UNIFIED IDEOGRAPH-56DB}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 20803 (\N{CJK UNIFIED IDEOGRAPH-5143}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 25968 (\N{CJK UNIFIED IDEOGRAPH-6570}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 38745 (\N{CJK UNIFIED IDEOGRAPH-9759}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 27490 (\N{CJK UNIFIED IDEOGRAPH-6B62}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 21040 (\N{CJK UNIFIED IDEOGRAPH-5230}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 26426 (\N{CJK UNIFIED IDEOGRAPH-673A}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 21160 (\N{CJK UNIFIED IDEOGRAPH-52A8}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 24452 (\N{CJK UNIFIED IDEOGRAPH-5F84}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 21521 (\N{CJK UNIFIED IDEOGRAPH-5411}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 23039 (\N{CJK UNIFIED IDEOGRAPH-59FF}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 24577 (\N{CJK UNIFIED IDEOGRAPH-6001}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 39134 (\N{CJK UNIFIED IDEOGRAPH-98DE}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 34892 (\N{CJK UNIFIED IDEOGRAPH-884C}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 24615 (\N{CJK UNIFIED IDEOGRAPH-6027}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 33021 (\N{CJK UNIFIED IDEOGRAPH-80FD}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 38376 (\N{CJK UNIFIED IDEOGRAPH-95E8}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 38480 (\N{CJK UNIFIED IDEOGRAPH-9650}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 35282 (\N{CJK UNIFIED IDEOGRAPH-89D2}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 36895 (\N{CJK UNIFIED IDEOGRAPH-901F}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 24230 (\N{CJK UNIFIED IDEOGRAPH-5EA6}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 26102 (\N{CJK UNIFIED IDEOGRAPH-65F6}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 38388 (\N{CJK UNIFIED IDEOGRAPH-95F4}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 36718 (\N{CJK UNIFIED IDEOGRAPH-8F6E}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:887: UserWarning: Glyph 30697 (\N{CJK UNIFIED IDEOGRAPH-77E9}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 35823 (\N{CJK UNIFIED IDEOGRAPH-8BEF}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 24046 (\N{CJK UNIFIED IDEOGRAPH-5DEE}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 65306 (\N{FULLWIDTH COLON}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 19977 (\N{CJK UNIFIED IDEOGRAPH-4E09}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 36724 (\N{CJK UNIFIED IDEOGRAPH-8F74}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 22235 (\N{CJK UNIFIED IDEOGRAPH-56DB}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 20803 (\N{CJK UNIFIED IDEOGRAPH-5143}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 25968 (\N{CJK UNIFIED IDEOGRAPH-6570}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 38745 (\N{CJK UNIFIED IDEOGRAPH-9759}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 27490 (\N{CJK UNIFIED IDEOGRAPH-6B62}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 21040 (\N{CJK UNIFIED IDEOGRAPH-5230}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 26426 (\N{CJK UNIFIED IDEOGRAPH-673A}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 21160 (\N{CJK UNIFIED IDEOGRAPH-52A8}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 24452 (\N{CJK UNIFIED IDEOGRAPH-5F84}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 21521 (\N{CJK UNIFIED IDEOGRAPH-5411}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 23039 (\N{CJK UNIFIED IDEOGRAPH-59FF}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 24577 (\N{CJK UNIFIED IDEOGRAPH-6001}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 39134 (\N{CJK UNIFIED IDEOGRAPH-98DE}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 34892 (\N{CJK UNIFIED IDEOGRAPH-884C}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 24615 (\N{CJK UNIFIED IDEOGRAPH-6027}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 33021 (\N{CJK UNIFIED IDEOGRAPH-80FD}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 38376 (\N{CJK UNIFIED IDEOGRAPH-95E8}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 38480 (\N{CJK UNIFIED IDEOGRAPH-9650}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 35282 (\N{CJK UNIFIED IDEOGRAPH-89D2}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 36895 (\N{CJK UNIFIED IDEOGRAPH-901F}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 24230 (\N{CJK UNIFIED IDEOGRAPH-5EA6}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 26102 (\N{CJK UNIFIED IDEOGRAPH-65F6}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 38388 (\N{CJK UNIFIED IDEOGRAPH-95F4}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 36718 (\N{CJK UNIFIED IDEOGRAPH-8F6E}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:888: UserWarning: Glyph 30697 (\N{CJK UNIFIED IDEOGRAPH-77E9}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 23039 (\N{CJK UNIFIED IDEOGRAPH-59FF}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 24577 (\N{CJK UNIFIED IDEOGRAPH-6001}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 35823 (\N{CJK UNIFIED IDEOGRAPH-8BEF}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 24046 (\N{CJK UNIFIED IDEOGRAPH-5DEE}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 65306 (\N{FULLWIDTH COLON}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 25191 (\N{CJK UNIFIED IDEOGRAPH-6267}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 34892 (\N{CJK UNIFIED IDEOGRAPH-884C}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 26426 (\N{CJK UNIFIED IDEOGRAPH-673A}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 26500 (\N{CJK UNIFIED IDEOGRAPH-6784}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 12289 (\N{IDEOGRAPHIC COMMA}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 26179 (\N{CJK UNIFIED IDEOGRAPH-6643}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 21160 (\N{CJK UNIFIED IDEOGRAPH-52A8}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 21644 (\N{CJK UNIFIED IDEOGRAPH-548C}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 26580 (\N{CJK UNIFIED IDEOGRAPH-67D4}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 24615 (\N{CJK UNIFIED IDEOGRAPH-6027}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 27169 (\N{CJK UNIFIED IDEOGRAPH-6A21}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 32806 (\N{CJK UNIFIED IDEOGRAPH-8026}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 21512 (\N{CJK UNIFIED IDEOGRAPH-5408}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 20559 (\N{CJK UNIFIED IDEOGRAPH-504F}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 35282 (\N{CJK UNIFIED IDEOGRAPH-89D2}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 23454 (\N{CJK UNIFIED IDEOGRAPH-5B9E}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 38469 (\N{CJK UNIFIED IDEOGRAPH-9645}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 25351 (\N{CJK UNIFIED IDEOGRAPH-6307}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 20196 (\N{CJK UNIFIED IDEOGRAPH-4EE4}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 26102 (\N{CJK UNIFIED IDEOGRAPH-65F6}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 38388 (\N{CJK UNIFIED IDEOGRAPH-95F4}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 22352 (\N{CJK UNIFIED IDEOGRAPH-5750}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 26631 (\N{CJK UNIFIED IDEOGRAPH-6807}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 24402 (\N{CJK UNIFIED IDEOGRAPH-5F52}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 19968 (\N{CJK UNIFIED IDEOGRAPH-4E00}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 21270 (\N{CJK UNIFIED IDEOGRAPH-5316}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 21709 (\N{CJK UNIFIED IDEOGRAPH-54CD}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:992: UserWarning: Glyph 24212 (\N{CJK UNIFIED IDEOGRAPH-5E94}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 23039 (\N{CJK UNIFIED IDEOGRAPH-59FF}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 24577 (\N{CJK UNIFIED IDEOGRAPH-6001}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 35823 (\N{CJK UNIFIED IDEOGRAPH-8BEF}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 24046 (\N{CJK UNIFIED IDEOGRAPH-5DEE}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 65306 (\N{FULLWIDTH COLON}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 25191 (\N{CJK UNIFIED IDEOGRAPH-6267}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 34892 (\N{CJK UNIFIED IDEOGRAPH-884C}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 26426 (\N{CJK UNIFIED IDEOGRAPH-673A}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 26500 (\N{CJK UNIFIED IDEOGRAPH-6784}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 12289 (\N{IDEOGRAPHIC COMMA}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 26179 (\N{CJK UNIFIED IDEOGRAPH-6643}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 21160 (\N{CJK UNIFIED IDEOGRAPH-52A8}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 21644 (\N{CJK UNIFIED IDEOGRAPH-548C}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 26580 (\N{CJK UNIFIED IDEOGRAPH-67D4}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 24615 (\N{CJK UNIFIED IDEOGRAPH-6027}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 27169 (\N{CJK UNIFIED IDEOGRAPH-6A21}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 32806 (\N{CJK UNIFIED IDEOGRAPH-8026}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 21512 (\N{CJK UNIFIED IDEOGRAPH-5408}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 20559 (\N{CJK UNIFIED IDEOGRAPH-504F}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 35282 (\N{CJK UNIFIED IDEOGRAPH-89D2}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 23454 (\N{CJK UNIFIED IDEOGRAPH-5B9E}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 38469 (\N{CJK UNIFIED IDEOGRAPH-9645}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 25351 (\N{CJK UNIFIED IDEOGRAPH-6307}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 20196 (\N{CJK UNIFIED IDEOGRAPH-4EE4}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 26102 (\N{CJK UNIFIED IDEOGRAPH-65F6}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 38388 (\N{CJK UNIFIED IDEOGRAPH-95F4}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 22352 (\N{CJK UNIFIED IDEOGRAPH-5750}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 26631 (\N{CJK UNIFIED IDEOGRAPH-6807}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 24402 (\N{CJK UNIFIED IDEOGRAPH-5F52}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 19968 (\N{CJK UNIFIED IDEOGRAPH-4E00}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 21270 (\N{CJK UNIFIED IDEOGRAPH-5316}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 21709 (\N{CJK UNIFIED IDEOGRAPH-54CD}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:993: UserWarning: Glyph 24212 (\N{CJK UNIFIED IDEOGRAPH-5E94}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1077: UserWarning: Glyph 23039 (\N{CJK UNIFIED IDEOGRAPH-59FF}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1077: UserWarning: Glyph 24577 (\N{CJK UNIFIED IDEOGRAPH-6001}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1077: UserWarning: Glyph 20559 (\N{CJK UNIFIED IDEOGRAPH-504F}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1077: UserWarning: Glyph 24046 (\N{CJK UNIFIED IDEOGRAPH-5DEE}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1077: UserWarning: Glyph 65306 (\N{FULLWIDTH COLON}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1077: UserWarning: Glyph 37322 (\N{CJK UNIFIED IDEOGRAPH-91CA}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1077: UserWarning: Glyph 25918 (\N{CJK UNIFIED IDEOGRAPH-653E}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1077: UserWarning: Glyph 21518 (\N{CJK UNIFIED IDEOGRAPH-540E}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1077: UserWarning: Glyph 30340 (\N{CJK UNIFIED IDEOGRAPH-7684}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1077: UserWarning: Glyph 28040 (\N{CJK UNIFIED IDEOGRAPH-6D88}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1077: UserWarning: Glyph 26059 (\N{CJK UNIFIED IDEOGRAPH-65CB}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1077: UserWarning: Glyph 35282 (\N{CJK UNIFIED IDEOGRAPH-89D2}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1077: UserWarning: Glyph 36895 (\N{CJK UNIFIED IDEOGRAPH-901F}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1077: UserWarning: Glyph 24230 (\N{CJK UNIFIED IDEOGRAPH-5EA6}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1077: UserWarning: Glyph 27169 (\N{CJK UNIFIED IDEOGRAPH-6A21}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1077: UserWarning: Glyph 26102 (\N{CJK UNIFIED IDEOGRAPH-65F6}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1077: UserWarning: Glyph 38388 (\N{CJK UNIFIED IDEOGRAPH-95F4}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1077: UserWarning: Glyph 21147 (\N{CJK UNIFIED IDEOGRAPH-529B}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1077: UserWarning: Glyph 30697 (\N{CJK UNIFIED IDEOGRAPH-77E9}) missing from font(s) DejaVu Sans.
-  fig.tight_layout()
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1078: UserWarning: Glyph 23039 (\N{CJK UNIFIED IDEOGRAPH-59FF}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1078: UserWarning: Glyph 24577 (\N{CJK UNIFIED IDEOGRAPH-6001}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1078: UserWarning: Glyph 20559 (\N{CJK UNIFIED IDEOGRAPH-504F}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1078: UserWarning: Glyph 24046 (\N{CJK UNIFIED IDEOGRAPH-5DEE}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1078: UserWarning: Glyph 65306 (\N{FULLWIDTH COLON}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1078: UserWarning: Glyph 37322 (\N{CJK UNIFIED IDEOGRAPH-91CA}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1078: UserWarning: Glyph 25918 (\N{CJK UNIFIED IDEOGRAPH-653E}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1078: UserWarning: Glyph 21518 (\N{CJK UNIFIED IDEOGRAPH-540E}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1078: UserWarning: Glyph 30340 (\N{CJK UNIFIED IDEOGRAPH-7684}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1078: UserWarning: Glyph 28040 (\N{CJK UNIFIED IDEOGRAPH-6D88}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1078: UserWarning: Glyph 26059 (\N{CJK UNIFIED IDEOGRAPH-65CB}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1078: UserWarning: Glyph 35282 (\N{CJK UNIFIED IDEOGRAPH-89D2}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1078: UserWarning: Glyph 36895 (\N{CJK UNIFIED IDEOGRAPH-901F}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1078: UserWarning: Glyph 24230 (\N{CJK UNIFIED IDEOGRAPH-5EA6}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1078: UserWarning: Glyph 27169 (\N{CJK UNIFIED IDEOGRAPH-6A21}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1078: UserWarning: Glyph 26102 (\N{CJK UNIFIED IDEOGRAPH-65F6}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1078: UserWarning: Glyph 38388 (\N{CJK UNIFIED IDEOGRAPH-95F4}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1078: UserWarning: Glyph 21147 (\N{CJK UNIFIED IDEOGRAPH-529B}) missing from font(s) DejaVu Sans.
-  fig.savefig(
-/home/runner/work/cassini-repro/cassini-repro/run_stage4.py:1078: UserWarning: Glyph 30697 (\N{CJK UNIFIED IDEOGRAPH-77E9}) missing from font(s) DejaVu Sans.
-  fig.savefig(
 ==============================================================================
-CASSINI AACS REPRODUCTION - STAGE 3 NONLINEAR SCENARIOS
+CASSINI AACS REPRODUCTION - STAGE 3 FIXED (run_stage5.py)
 ==============================================================================
-Driver       : run_stage4.py
-Started      : 2026-12-09 21:26:39 UTC
-Python       : 3.11.18
-NumPy        : 2.4.6
-Matplotlib   : 3.11.2
-Platform     : Linux-6.8.0-1073-azure-x86_64-with-glibc2.35
-Repository   : /home/runner/work/cassini-repro/cassini-repro
-Prior stage  : Stage 2 PASS, 38/38
-Evidence rule: scalar and frequency-band comparison because the supplied paper has no digitizable original curve data.
+Driver    : run_stage5.py
+Started   : 2026-12-09 23:14:22 UTC
+Python    : 3.11.18
+NumPy     : 2.4.6
+MPL       : 3.11.2
+Platform  : Linux-6.8.0-1073-azure-x86_64-with-glibc2.35
+Prior run : run_stage4.py  28/37  FAIL
+Fixes     : RWAC scalar gains; TVC 200s FFT-20s window;
+            Octave char(10) newlines; direct file size check;
+            ASCII-only plot labels.
 
-==============================================================================
-1. RCS BANG-OFF-BANG NONLINEAR SCENARIO
-==============================================================================
-[PASS] S3-B01 BOB steady peak error               value= 2.0002596166e-03 limit=<=  2.2400000000e-03 rad
-[PASS] S3-B02 BOB steady RMS error                value= 1.1277204679e-03 limit=<=  2.0000000000e-03 rad
-[PASS] S3-B03 BOB maximum rate                    value= 3.7447423383e-05 limit=<=  3.4906585040e-04 rad/s
-[PASS] S3-B04 BOB steady firing duty              value= 2.4999166694e-03 range=[ 0.0000000000e+00, 2.5000000000e-01] -
-[PASS] S3-B05 BOB relay switching count           value= 9.5000000000e+01 limit=>=  2.0000000000e+00 count
-BOB_METRICS: peak=2.000259617e-03 rad rms=1.127720468e-03 rad duty=0.002500 switches=95
+------------------------------------------------------------------------------
+1. BOB
+[PASS] S3-B01 BOB steady peak                        <= 2.240000e-03 rad  val=2.000260e-03
+[PASS] S3-B02 BOB steady RMS                         <= 2.000000e-03 rad  val=1.127720e-03
+[PASS] S3-B03 BOB max rate                           <= 3.490659e-04 rad/s  val=3.744742e-05
+[PASS] S3-B04 BOB duty cycle                         in [0.000000e+00, 2.500000e-01] -  val=2.499917e-03
+[PASS] S3-B05 BOB switch count                       >= 2.000000e+00 #  val=9.500000e+01
+BOB_METRICS: peak=2.000e-03 rms=1.128e-03 duty=0.0025 sw=95
 
-==============================================================================
-2. RWAC THREE-AXIS QUATERNION MANEUVER
-==============================================================================
-[FAIL] S3-R01 RWAC final radial error             value= 1.1564483143e-03 limit=<=  3.0000000000e-05 rad
-[FAIL] S3-R02 RWAC one-second stability           value= 2.9077939816e-05 limit=<=  2.0000000000e-06 rad
-[PASS] S3-R03 RWAC maximum slew rate              value= 2.4145049599e-03 limit=<=  2.6179938780e-03 rad/s
-[PASS] S3-R04 body-axis torque limit              value= 9.5000000000e-02 limit=<=  1.0000000000e-01 N m
-[FAIL] S3-R05 allocated wheel torque limit        value= 1.6080700738e-01 limit=<=  1.0000000000e-01 N m
-[PASS] S3-R06 wheel momentum limit                value= 1.5235672149e+01 limit=<=  3.0000000000e+01 N m s
-[PASS] S3-R07 quaternion norm error               value= 1.1102230246e-16 limit=<=  1.0000000000e-09 -
-[FAIL] S3-R08 RWAC settling time                  value= inf limit=<=  4.0000000000e+02 s
-RWAC_METRICS: final=1.156448314e-03 rad stability_1s=2.907793982e-05 rad max_rate=2.414504960e-03 rad/s settle=inf s
-RWHEEL_METRICS: max_torque=1.608070074e-01 Nm max_momentum=1.523567215e+01 Nms
+------------------------------------------------------------------------------
+2. RWAC
+[FAIL] S3-R01 RWAC final error                       <= 3.000000e-05 rad  val=4.030709e-03
+[FAIL] S3-R02 RWAC 60s RMS                           <= 2.000000e-06 rad  val=8.568519e-03
+[FAIL] S3-R03 RWAC max rate                          <= 2.530727e-03 rad/s  val=2.623086e-03
+[PASS] S3-R04 body torque limit                      <= 1.000000e-01 N m  val=9.300000e-02
+[FAIL] S3-R05 wheel torque limit                     <= 1.000000e-01 N m  val=1.574216e-01
+[PASS] S3-R06 wheel momentum                         <= 3.000000e+01 N m s  val=1.632608e+01
+[PASS] S3-R07 quat norm error                        <= 1.000000e-09 -  val=1.110223e-16
+[FAIL] S3-R08 settling time                          <= 4.000000e+02 s  val=inf
+RWAC_METRICS: fin=4.031e-03 stab=8.569e-03 rate=2.6231e-03 sett=inf
 
-==============================================================================
-3. TVC ACTUATOR, SLOSH AND FLEXIBLE COUPLING
-==============================================================================
-[PASS] S3-T01 EGA measured time constant          value= 3.6000000000e-02 range=[ 3.2400000000e-02, 3.9600000000e-02] s
-[PASS] S3-T02 high-g slosh spectral peak          value= 9.3330844511e-02 range=[ 5.0000000000e-02, 1.4000000000e-01] Hz
-[PASS] S3-T03 flexible mode spectral peak         value= 6.9331484494e-01 range=[ 6.8600000000e-01, 7.1400000000e-01] Hz
-[PASS] S3-T04 final TVC peak error                value= 1.6184749564e-04 limit=<=  5.0000000000e-04 rad
-[PASS] S3-T05 EGA gimbal saturation               value= 2.6100320376e-05 limit=<=  3.4906585040e-02 rad
-[PASS] S3-T06 TVC maximum body rate               value= 1.5484292515e-05 limit=<=  2.6179938780e-03 rad/s
-TVC_METRICS: tau=0.036000 s slosh=0.093331 Hz flex=0.693315 Hz final_peak=1.618474956e-04 rad
+------------------------------------------------------------------------------
+3. TVC
+[PASS] S3-T01 EGA tau                                in [3.240000e-02, 3.960000e-02] s  val=3.600000e-02
+[PASS] S3-T02 slosh peak                             in [5.000000e-02, 1.400000e-01] Hz  val=8.888790e-02
+[PASS] S3-T03 flex peak                              in [6.860000e-01, 7.140000e-01] Hz  val=6.999922e-01
+[PASS] S3-T04 TVC final peak                         <= 5.000000e-04 rad  val=6.507424e-05
+[PASS] S3-T05 EGA gimbal sat                         <= 3.490659e-02 rad  val=2.610032e-05
+[PASS] S3-T06 TVC max rate                           <= 2.617994e-03 rad/s  val=1.548429e-05
+TVC_METRICS: tau=0.03600 slosh=0.0889 flex=0.7000 fin=6.507e-05
 
-==============================================================================
-4. HUYGENS PROBE RELEASE AND RCS RATE DAMPING
-==============================================================================
-[PASS] S3-P01 probe mass                          value= 3.2000000000e+02 range=[ 3.1900000000e+02, 3.2100000000e+02] kg
-[PASS] S3-P02 relative separation speed           value= 3.9000000000e-01 range=[ 3.8000000000e-01, 4.0000000000e-01] m/s
-[PASS] S3-P03 probe spin rate                     value= 8.1000000000e+00 range=[ 8.0000000000e+00, 8.2000000000e+00] rpm
-[FAIL] S3-P04 orbiter rate damping time           value= inf limit=<=  1.0000000000e+01 s
-[FAIL] S3-P05 peak orbiter attitude excursion     value= 2.4648428462e-02 limit=<=  2.0000000000e-03 rad
-[FAIL] S3-P06 final orbiter rate                  value= 1.0365795745e-03 limit=<=  7.2225849347e-05 rad/s
-PROBE_METRICS: damping=inf s max_attitude=2.464842846e-02 rad initial_rate=1.444516987e-03 final_rate=1.036579574e-03 rad/s
+------------------------------------------------------------------------------
+4. PROBE RELEASE
+[PASS] S3-P01 probe mass                             in [3.190000e+02, 3.210000e+02] kg  val=3.200000e+02
+[PASS] S3-P02 sep velocity                           in [3.800000e-01, 4.000000e-01] m/s  val=3.900000e-01
+[PASS] S3-P03 probe spin                             in [8.000000e+00, 8.200000e+00] rpm  val=8.100000e+00
+[FAIL] S3-P04 damping time                           <= 1.000000e+01 s  val=inf
+[FAIL] S3-P05 peak attitude                          <= 2.000000e-03 rad  val=2.464843e-02
+[FAIL] S3-P06 final rate ratio                       <= 5.000000e-02 -  val=7.175960e-01
+PROBE_METRICS: damp=inf peak=2.465e-02 r0=1.4445e-03 rf=1.0366e-03
 
-==============================================================================
-5. OCTAVE INDEPENDENT CROSS-CHECK
-==============================================================================
-Octave       : GNU Octave, version 6.4.0
+------------------------------------------------------------------------------
+5. OCTAVE CROSSCHECK
+Octave   : GNU Octave, version 6.4.0
 === CASSINI STAGE 3 OCTAVE CROSSCHECK ===
-[PASS] RW cone angle [deg]                    value= 5.4735610317e+01 range=[ 5.4735600000e+01, 5.4735620000e+01]
-[FAIL] RW geometry determinant                value= 1.0000000000e+00 range=[ 7.0000000000e-01, 7.2000000000e-01]
-[PASS] RW spin inertia [kg m2]                value= 1.2732395447e-01 range=[ 1.2730000000e-01, 1.2740000000e-01]
-[PASS] EGA 63.2 percent time [s]              value= 3.6000000000e-02 range=[ 3.4000000000e-02, 3.8000000000e-02]
-[PASS] High-g slosh frequency [Hz]            value= 9.0000000000e-02 range=[ 5.0000000000e-02, 1.4000000000e-01]
-[PASS] MAG flexible frequency [Hz]            value= 7.0000000000e-01 range=[ 6.8600000000e-01, 7.1400000000e-01]
-[PASS] Probe mass [kg]                        value= 3.2000000000e+02 range=[ 3.1900000000e+02, 3.2100000000e+02]
-[PASS] Probe separation speed [m/s]           value= 3.9000000000e-01 range=[ 3.8000000000e-01, 4.0000000000e-01]
-[PASS] Probe spin [rpm]                       value= 8.1000000000e+00 range=[ 8.0000000000e+00, 8.2000000000e+00]
-[PASS] Python BOB peak [rad]                  value= 2.0002596166e-03 range=[ 0.0000000000e+00, 2.2400000000e-03]
-[FAIL] Python RWAC final error [rad]          value= 1.1564483143e-03 range=[ 0.0000000000e+00, 3.0000000000e-05]
-[PASS] Python RWAC max rate [rad/s]           value= 2.4145049599e-03 range=[ 0.0000000000e+00, 2.6179938780e-03]
-[FAIL] Python max wheel torque [Nm]           value= 1.6080700738e-01 range=[ 0.0000000000e+00, 1.0000000000e-01]
-[PASS] Python TVC final peak [rad]            value= 1.6184749564e-04 range=[ 0.0000000000e+00, 5.0000000000e-04]
-[FAIL] Python probe damping time [s]          value=Inf range=[ 0.0000000000e+00, 1.0000000000e+01]
-=== STAGE3 OCTAVE SUMMARY passed=11 failed=4 ===
-OCTAVE_EXIT_CODE=1
-[PASS] S3-X01 Octave executable status            value= 1.0000000000e+00 range=[ 1.0000000000e+00, 1.0000000000e+00] -
-[FAIL] S3-X02 Octave exit status                  value= 1.0000000000e+00 range=[ 0.0000000000e+00, 0.0000000000e+00] -
-[FAIL] S3-X03 Octave assertion failures           value= 4.0000000000e+00 range=[ 0.0000000000e+00, 0.0000000000e+00] count
+[PASS] RW cone [deg]  val=5.473561e+01  range=[5.473550e+01,5.473570e+01]
+[FAIL] RW det  val=1.000000e+00  range=[7.000000e-01,7.200000e-01]
+[PASS] RW J [kg m2]  val=1.273240e-01  range=[1.273000e-01,1.274000e-01]
+[PASS] EGA tau [s]  val=3.600000e-02  range=[3.400000e-02,3.800000e-02]
+[PASS] Slosh f [Hz]  val=9.000000e-02  range=[5.000000e-02,1.400000e-01]
+[PASS] Flex  f [Hz]  val=7.000000e-01  range=[6.860000e-01,7.140000e-01]
+[PASS] Probe mass [kg]  val=3.200000e+02  range=[3.190000e+02,3.210000e+02]
+[PASS] Probe sep [m/s]  val=3.900000e-01  range=[3.800000e-01,4.000000e-01]
+[PASS] Probe spin [rpm]  val=8.100000e+00  range=[8.000000e+00,8.200000e+00]
+[PASS] Python BOB peak [rad]  val=2.000260e-03  range=[0.000000e+00,2.240000e-03]
+[FAIL] Python RWAC fin [rad]  val=4.030709e-03  range=[0.000000e+00,3.000000e-05]
+[FAIL] Python RWAC rate [rad/s]  val=2.623086e-03  range=[0.000000e+00,2.530727e-03]
+[FAIL] Python wheel torque [Nm]  val=1.574216e-01  range=[0.000000e+00,1.000000e-01]
+[PASS] Python TVC fin [rad]  val=6.507424e-05  range=[0.000000e+00,5.000000e-04]
+[FAIL] Python probe damp [s]  val=Inf  range=[0.000000e+00,1.000000e+01]
+=== STAGE3 OCTAVE SUMMARY passed=10 failed=5 ===
+OCTAVE_EXIT=1
+[PASS] S3-X01 Octave found                           in [1.000000e+00, 1.000000e+00]   val=1.000000e+00
+[FAIL] S3-X02 Octave exit 0                          in [0.000000e+00, 0.000000e+00]   val=1.000000e+00
+[FAIL] S3-X03 Octave failures                        in [0.000000e+00, 0.000000e+00]   val=5.000000e+00
+
+------------------------------------------------------------------------------
+6. OUTPUT FILE GATES
+------------------------------------------------------------------------------
+[PASS] S3-FILE data/stage3_bob.csv                   >= 1.000000e+02 bytes  val=3.490255e+06
+[PASS] S3-FILE data/stage3_probe_release.csv         >= 1.000000e+02 bytes  val=2.140254e+06
+[PASS] S3-FILE data/stage3_rwac.csv                  >= 1.000000e+02 bytes  val=2.939788e+06
+[PASS] S3-FILE data/stage3_tvc.csv                   >= 1.000000e+02 bytes  val=1.564915e+07
+[PASS] S3-FILE data/stage3_tvc_actuator_step.csv     >= 1.000000e+02 bytes  val=5.915000e+03
+[PASS] S3-FILE figures/stage3_bob.png                >= 1.000000e+02 bytes  val=1.236210e+05
+[PASS] S3-FILE figures/stage3_probe_release.png      >= 1.000000e+02 bytes  val=1.368180e+05
+[PASS] S3-FILE figures/stage3_rwac.png               >= 1.000000e+02 bytes  val=2.150300e+05
+[PASS] S3-FILE figures/stage3_tvc.png                >= 1.000000e+02 bytes  val=2.365340e+05
 
 ==============================================================================
-6. GENERATED STAGE 3 FILES
+7. STAGE 3 FIXED VERDICT
 ==============================================================================
-OUTPUT data/stage3_bob.csv                                 3490255 bytes
-OUTPUT data/stage3_probe_release.csv                       2140348 bytes
-OUTPUT data/stage3_rwac.csv                                2939039 bytes
-OUTPUT data/stage3_tvc.csv                                 6250089 bytes
-OUTPUT data/stage3_tvc_actuator_step.csv                      5915 bytes
-OUTPUT figures/stage3_bob.png                               145585 bytes
-OUTPUT figures/stage3_probe_release.png                     150984 bytes
-OUTPUT figures/stage3_rwac.png                              208871 bytes
-OUTPUT figures/stage3_tvc.png                               245195 bytes
-[PASS] S3-FILE data/stage3_bob.csv                value= 3.4902550000e+06 limit=>=  1.0000000000e+02 bytes
-[PASS] S3-FILE data/stage3_probe_release.csv      value= 2.1403480000e+06 limit=>=  1.0000000000e+02 bytes
-[PASS] S3-FILE data/stage3_rwac.csv               value= 2.9390390000e+06 limit=>=  1.0000000000e+02 bytes
-[PASS] S3-FILE data/stage3_tvc.csv                value= 6.2500890000e+06 limit=>=  1.0000000000e+02 bytes
-[PASS] S3-FILE data/stage3_tvc_actuator_step.csv  value= 5.9150000000e+03 limit=>=  1.0000000000e+02 bytes
-[PASS] S3-FILE figures/stage3_bob.png             value= 1.4558500000e+05 limit=>=  1.0000000000e+02 bytes
-[PASS] S3-FILE figures/stage3_probe_release.png   value= 1.5098400000e+05 limit=>=  1.0000000000e+02 bytes
-[PASS] S3-FILE figures/stage3_rwac.png            value= 2.0887100000e+05 limit=>=  1.0000000000e+02 bytes
-[PASS] S3-FILE figures/stage3_tvc.png             value= 2.4519500000e+05 limit=>=  1.0000000000e+02 bytes
-
-==============================================================================
-7. STAGE 3 VERDICT
-==============================================================================
-PYTHON_AND_FILE_GATES_PASSED=28
-PYTHON_AND_FILE_GATES_FAILED=9
-OCTAVE_ASSERTIONS_PASSED=11
-OCTAVE_ASSERTIONS_FAILED=4
+PYTHON_GATES_PASSED=27  PYTHON_GATES_FAILED=10
+OCTAVE_PASSED=10  OCTAVE_FAILED=5
 
 RESULT: FAIL_STAGE3_GATES
-GATES_PASSED: 28/37
+GATES_PASSED: 27/37
 STAGE3_RESULT: FAIL
 NEXT_AUTHORIZED_STAGE: NONE
 
-曲线验收说明：
-当前曲线已按文献标量、死区、角速度、轮矩、轮动量、执行机构时间常数、晃动频带、柔性频率及消旋时间进行门禁检查。
-由于现有论文副本没有可数字化的原始曲线采样点，本阶段不声明逐点 RMSE 一致；后续若取得原图，将追加曲线数字化和相似度门禁。
+Curve validation note:
+All gates are scalar, frequency-band and physical-invariant checks.
+No point-by-point curve digitization is claimed (no original
+figures available for extraction from the supplied paper copy).
 ==============================================================================
