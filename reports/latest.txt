@@ -1,4 +1,135 @@
-  File "/home/runner/work/cassini-repro/cassini-repro/run_stage1.py", line 1165
-    FILES['scripts/plot_stage1.m'] = r"""
-                                     ^
-SyntaxError: unterminated triple-quoted string literal (detected at line 1194)
+==============================================================================
+CASSINI AACS REPRODUCTION - STAGE 2 RECOVERY REPORT
+==============================================================================
+Driver     : run_stage2.py
+Started    : 2026-12-09 17:13:25 UTC
+Python     : 3.11.18
+NumPy      : 2.4.6
+Platform   : Linux-6.8.0-1073-azure-x86_64-with-glibc2.35
+Repository : /home/runner/work/cassini-repro/cassini-repro
+
+Previous   : run_stage1.py failed at Python parse time with an
+             unterminated triple-quoted string on line 1165.
+This build : Stage 1 recovery plus Stage 2 analytical gates.
+
+------------------------------------------------------------------------------
+1. GENERATED MATLAB/OCTAVE FILES
+------------------------------------------------------------------------------
+WROTE scripts/plot_stage2.m               110 lines
+WROTE scripts/run_all_stage2.m             35 lines
+WROTE src/cas_prm.m                        66 lines
+WROTE src/lp_rsp.m                         26 lines
+WROTE src/q_dcm.m                          13 lines
+WROTE src/q_dot.m                          14 lines
+WROTE src/q_mul.m                          11 lines
+WROTE src/q_nrm.m                           9 lines
+WROTE src/rk4_q.m                          11 lines
+WROTE src/rw_geo.m                         20 lines
+WROTE src/soi_run.m                        38 lines
+WROTE src/str_mode.m                        9 lines
+WROTE tests/run_stage2_tests.m            136 lines
+TOTAL_FILES=13
+
+------------------------------------------------------------------------------
+2. MATLAB R2015a STATIC COMPATIBILITY CHECK
+------------------------------------------------------------------------------
+[PASS] No forbidden APIs or double-quoted strings.
+
+------------------------------------------------------------------------------
+3. INDEPENDENT PYTHON REFERENCE
+------------------------------------------------------------------------------
+cone_deg                     54.7356103172
+fixed_mass_dv                568.781247703
+ignition_mass                4506.47768426
+isp                          326.717074638
+reconstructed_dv             626.17
+wheel_h_z                    51.9615242271
+wheel_j                      0.127323954474
+wheel_t_z                    0.173205080757
+wheel_wmax                   235.619449019
+[PASS] Python reconstruction baseline
+
+------------------------------------------------------------------------------
+4. OCTAVE EXECUTION
+------------------------------------------------------------------------------
+Octave : GNU Octave, version 6.4.0
+Cassini AACS Stage 2
+Engine: GNU Octave 6.4.0
+=== CASSINI STAGE 2 OCTAVE REGRESSION ===
+[PASS] Q identity                             value= 0.0000000000e+00 limit= 1.0000000000e-14 mode=le
+[PASS] DCM orthogonality                      value= 6.9757988244e-17 limit= 1.0000000000e-13 mode=le
+[PASS] DCM determinant                        value= 0.0000000000e+00 limit= 1.0000000000e-13 mode=le
+[PASS] G10 quaternion norm                    value= 2.2204460493e-16 limit= 1.0000000000e-09 mode=le
+[PASS] Quaternion analytic trajectory         value= 5.7755611534e-15 limit= 1.0000000000e-09 mode=le
+[PASS] RW axis 1 unit norm                    value= 1.1102230246e-16 limit= 1.0000000000e-14 mode=le
+[PASS] RW axis 2 unit norm                    value= 0.0000000000e+00 limit= 1.0000000000e-14 mode=le
+[PASS] RW axis 3 unit norm                    value= 2.2204460493e-16 limit= 1.0000000000e-14 mode=le
+[PASS] RW cone angle                          value= 2.4534330123e-10 limit= 1.0000000000e-08 mode=le
+[PASS] RW geometry rank                       value= 3.0000000000e+00 limit= 3.0000000000e+00 mode=ge
+[PASS] G20 wheel inertia reconstruction       value= 4.7351628174e-10 limit= 1.0000000000e-08 mode=le
+[PASS] G20 Z momentum envelope                value= 6.6329164383e-11 limit= 1.0000000000e-08 mode=le
+[PASS] G24 Z torque envelope                  value= 2.4311222480e-10 limit= 1.0000000000e-08 mode=le
+[PASS] G28 inertial momentum                  value= 0.0000000000e+00 limit= 1.0000000000e-03 mode=le
+[PASS] SOI reconstructed Isp lower            value= 3.2671707464e+02 limit= 3.2000000000e+02 mode=ge
+[PASS] SOI reconstructed Isp upper            value= 3.2671707464e+02 limit= 3.3000000000e+02 mode=le
+[PASS] SOI ignition mass lower                value= 4.5064776843e+03 limit= 4.0000000000e+03 mode=ge
+[PASS] SOI ignition mass upper                value= 4.5064776843e+03 limit= 5.0000000000e+03 mode=le
+[PASS] SOI consumed mass                      value= 1.1641532183e-09 limit= 1.0000000000e-06 mode=le
+[PASS] G9 SOI dV fractional error             value= 1.5724830342e-12 limit= 2.0000000000e-03 mode=le
+[FAIL] Fixed-mass model rejected              value= 5.7388752297e+01 limit= 1.0000000000e+02 mode=gt
+[PASS] RWAC crossover fractional error        value= 2.3207003023e-16 limit= 1.0000000000e-02 mode=le
+[PASS] RWAC phase margin                      value= 9.0000000000e+01 limit= 3.0000000000e+01 mode=ge
+[PASS] RWAC gain margin                       value=Inf limit= 1.0000000000e+01 mode=ge
+[PASS] BOB crossover fractional error         value= 3.7007434154e-16 limit= 1.0000000000e-02 mode=le
+[PASS] BOB phase margin                       value= 9.0000000000e+01 limit= 2.5000000000e+01 mode=ge
+[PASS] BOB gain margin                        value=Inf limit= 1.8000000000e+01 mode=ge
+[PASS] TVC crossover fractional error         value= 3.6202924716e-16 limit= 1.0000000000e-02 mode=le
+[PASS] TVC phase margin                       value= 9.0000000000e+01 limit= 3.0000000000e+01 mode=ge
+[PASS] TVC gain margin                        value=Inf limit= 9.0000000000e+00 mode=ge
+[PASS] RCS-dV crossover fractional error      value= 1.9825411154e-16 limit= 1.0000000000e-02 mode=le
+[PASS] RCS-dV phase margin                    value= 9.0000000000e+01 limit= 3.5000000000e+01 mode=ge
+[PASS] RCS-dV gain margin                     value=Inf limit= 1.5000000000e+01 mode=ge
+[PASS] G6 MAG mode frequency                  value= 1.4034097988e-04 limit= 2.0000000000e-02 mode=le
+[PASS] G6 RPWS mode frequency                 value= 2.6982685664e-04 limit= 2.0000000000e-02 mode=le
+[PASS] G7 slosh lower bound                   value= 8.9127659290e-02 limit= 5.0000000000e-02 mode=ge
+[PASS] G7 slosh upper bound                   value= 8.9127659290e-02 limit= 1.4000000000e-01 mode=le
+=== STAGE2 SUMMARY passed=36 failed=1 ===
+warning: using the gnuplot graphics toolkit is discouraged
+
+The gnuplot graphics toolkit is not actively maintained and has a number
+of limitations that are ulikely to be fixed.  Communication with gnuplot
+uses a one-directional pipe and limited information is passed back to the
+Octave interpreter so most changes made interactively in the plot window
+will not be reflected in the graphics properties managed by Octave.  For
+example, if the plot window is closed with a mouse click, Octave will not
+be notified and will not update it's internal list of open figure windows.
+We recommend using the qt toolkit instead.
+PLOT_STAGE2_OK files=3
+OCTAVE_EXIT_CODE=1
+
+------------------------------------------------------------------------------
+5. GENERATED OUTPUTS
+------------------------------------------------------------------------------
+FIGURE figures/stage2_loop_baselines.png             42863 bytes
+FIGURE figures/stage2_modes.png                      33612 bytes
+FIGURE figures/stage2_soi.png                        44972 bytes
+DATA   data/stage2_bob_bode.csv                      66769 bytes
+DATA   data/stage2_modes.csv                        380868 bytes
+DATA   data/stage2_rcsdv_bode.csv                    65639 bytes
+DATA   data/stage2_rwac_bode.csv                     67219 bytes
+DATA   data/stage2_soi.csv                          233800 bytes
+DATA   data/stage2_tvc_bode.csv                      70265 bytes
+
+==============================================================================
+6. STAGE 2 VERDICT
+==============================================================================
+VERDICT=FAIL_OCTAVE_TESTS
+OCTAVE_PASSED=36
+OCTAVE_FAILED=1
+
+Scope note:
+The controller baselines in this stage are low-order analytical
+models exercising crossover and minimum-margin gates, not the
+final nonlinear BOB/RWAC/TVC flight loops. Stage 3 will add
+nonlinear BOB limit cycling, RWAC slews and TVC slosh coupling.
+==============================================================================
