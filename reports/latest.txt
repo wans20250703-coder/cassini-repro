@@ -1,0 +1,4 @@
+  File "/home/runner/work/cassini-repro/cassini-repro/run_stage1.py", line 1165
+    FILES['scripts/plot_stage1.m'] = r"""
+                                     ^
+SyntaxError: unterminated triple-quoted string literal (detected at line 1194)
