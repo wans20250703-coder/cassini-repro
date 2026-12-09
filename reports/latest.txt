@@ -1,78 +1,114 @@
 ==============================================================================
-CASSINI AACS REPRODUCTION - STAGE 3 FIXED V2
+CASSINI AACS STAGE 3 FIXED V3 -- run_stage7.py
 ==============================================================================
-Driver    : run_stage6.py
-Started   : 2026-12-09 23:33:16 UTC
-Python    : 3.11.18
-NumPy     : 2.4.6
-Platform  : Linux-6.8.0-1073-azure-x86_64-with-glibc2.35
-Prior run : run_stage5.py, 27/37, FAIL
-Scope     : Stage 3 correction only; no later stage is executed.
+Driver   : run_stage7.py
+Started  : 2026-12-09 23:44:10 UTC
+Python   : 3.11.18
+NumPy    : 2.4.6
+Platform : Linux-6.8.0-1073-azure-x86_64-with-glibc2.35
+Prior    : run_stage6.py  FAIL (UnicodeEncodeError, P06 margin)
+Scope    : Stage 3 only.  No later stage executed.
 
 ------------------------------------------------------------------------------
 1. BOB
-------------------------------------------------------------------------------
 [PASS] S3-B01 BOB steady peak                        <= 2.240000e-03 rad  val=2.000260e-03
 [PASS] S3-B02 BOB steady RMS                         <= 2.000000e-03 rad  val=1.127720e-03
 [PASS] S3-B03 BOB max rate                           <= 3.490659e-04 rad/s  val=3.744742e-05
-[PASS] S3-B04 BOB duty cycle                         in [0.000000e+00, 2.500000e-01] -  val=2.499917e-03
-[PASS] S3-B05 BOB switch count                       >= 2.000000e+00 count  val=9.500000e+01
-BOB_METRICS: peak=2.000259617e-03 rms=1.127720468e-03 duty=2.499916669e-03 switches=95
+[PASS] S3-B04 BOB duty                               in [0.000000e+00, 2.500000e-01] -  val=2.499917e-03
+[PASS] S3-B05 BOB switches                           >= 2.000000e+00 #  val=9.500000e+01
+BOB_METRICS: peak=2.000259617e-03 rms=1.127720468e-03 duty=0.002500 sw=95
 
 ------------------------------------------------------------------------------
 2. RWAC
-------------------------------------------------------------------------------
 [PASS] S3-R01 RWAC final error                       <= 3.000000e-05 rad  val=5.614649e-08
-[PASS] S3-R02 RWAC final 60 s RMS                    <= 2.000000e-06 rad  val=2.215406e-07
-[PASS] S3-R03 RWAC maximum rate                      <= 2.617994e-03 rad/s  val=1.441591e-03
-[PASS] S3-R04 RWAC maximum body torque               <= 1.800000e-01 N m  val=6.823697e-02
-[PASS] S3-R05 individual wheel torque                <= 1.000000e-01 N m  val=9.702616e-02
-[PASS] S3-R06 individual wheel momentum              <= 3.000000e+01 N m s  val=9.458465e+00
-[PASS] S3-R07 quaternion norm error                  <= 1.000000e-09 -  val=1.110223e-16
-[PASS] S3-R08 RWAC settling epoch                    in [3.000000e+02, 4.000000e+02] s  val=3.000000e+02
-RWAC_METRICS: final=5.614648506e-08 rad rms60=2.215406265e-07 rad max_rate=1.441590816e-03 rad/s ref_rate=1.441570324e-03 rad/s settle=300.000 s
-RWHEEL_METRICS: max_torque=9.702616163e-02 N m max_momentum=9.458464615e+00 N m s
+[PASS] S3-R02 RWAC 60s RMS                           <= 2.000000e-06 rad  val=2.215406e-07
+[PASS] S3-R03 RWAC max rate                          <= 2.617994e-03 rad/s  val=1.441591e-03
+[PASS] S3-R04 body torque                            <= 1.800000e-01 N m  val=6.823697e-02
+[PASS] S3-R05 wheel torque                           <= 1.000000e-01 N m  val=9.702616e-02
+[PASS] S3-R06 wheel momentum                         <= 3.000000e+01 N m s  val=9.458465e+00
+[PASS] S3-R07 quat norm error                        <= 1.000000e-09 -  val=1.110223e-16
+[PASS] S3-R08 settling epoch                         in [3.000000e+02, 4.000000e+02] s  val=3.000000e+02
+RWAC_METRICS: final=5.614648508e-08 stab=2.215406263e-07 rate=1.441590816e-03 settle=300.00
+RWHEEL: max_torque=9.702616163e-02 Nm  max_momentum=9.458464615e+00 Nms
 
 ------------------------------------------------------------------------------
 3. TVC
-------------------------------------------------------------------------------
-[PASS] S3-T01 EGA time constant                      in [3.240000e-02, 3.960000e-02] s  val=3.600000e-02
-[PASS] S3-T02 high-g slosh peak                      in [5.000000e-02, 1.400000e-01] Hz  val=8.888790e-02
-[PASS] S3-T03 flexible-mode peak                     in [6.860000e-01, 7.140000e-01] Hz  val=6.999922e-01
-[PASS] S3-T04 TVC final peak error                   <= 5.000000e-04 rad  val=6.507424e-05
-[PASS] S3-T05 EGA gimbal limit                       <= 3.490659e-02 rad  val=2.610032e-05
-[PASS] S3-T06 TVC maximum rate                       <= 2.617994e-03 rad/s  val=1.548429e-05
-TVC_METRICS: tau=0.036000 s slosh=0.088888 Hz flex=0.699992 Hz final=6.507423645e-05 rad
+[PASS] S3-T01 EGA tau                                in [3.240000e-02, 3.960000e-02] s  val=3.600000e-02
+[PASS] S3-T02 slosh peak                             in [5.000000e-02, 1.400000e-01] Hz  val=8.888790e-02
+[PASS] S3-T03 flex peak                              in [6.860000e-01, 7.140000e-01] Hz  val=6.999922e-01
+[PASS] S3-T04 TVC final peak                         <= 5.000000e-04 rad  val=6.507424e-05
+[PASS] S3-T05 EGA gimbal sat                         <= 3.490659e-02 rad  val=2.610032e-05
+[PASS] S3-T06 TVC max rate                           <= 2.617994e-03 rad/s  val=1.548429e-05
+TVC_METRICS: tau=0.036000 slosh=0.088888 flex=0.699992 fin=6.507423645e-05
 
 ------------------------------------------------------------------------------
 4. HUYGENS PROBE RELEASE
-------------------------------------------------------------------------------
 [PASS] S3-P01 probe mass                             in [3.190000e+02, 3.210000e+02] kg  val=3.200000e+02
-[PASS] S3-P02 separation velocity                    in [3.800000e-01, 4.000000e-01] m/s  val=3.900000e-01
+[PASS] S3-P02 sep velocity                           in [3.800000e-01, 4.000000e-01] m/s  val=3.900000e-01
 [PASS] S3-P03 probe spin                             in [8.000000e+00, 8.200000e+00] rpm  val=8.100000e+00
-[PASS] S3-P04 orbiter initial rate norm              in [9.300000e-01, 9.700000e-01] deg/s  val=9.453761e-01
-[PASS] S3-P05 detumble completion epoch              in [3.000000e+02, 9.600000e+02] s  val=5.155500e+02
-[FAIL] S3-P06 final X/Y rate                         <= 1.745329e-04 rad/s  val=1.790659e-04
-[PASS] S3-P07 final protection-spin error            <= 2.000000e-04 rad/s  val=1.385807e-07
+[PASS] S3-P04 initial rate norm                      in [9.300000e-01, 9.700000e-01] deg/s  val=9.453761e-01
+[PASS] S3-P05 detumble epoch                         in [3.000000e+02, 9.600000e+02] s  val=4.888500e+02
+[PASS] S3-P06 final XY rate                          <= 1.745329e-04 rad/s  val=3.340657e-05
+[PASS] S3-P07 final Z spin error                     <= 2.000000e-04 rad/s  val=4.951803e-10
 [PASS] S3-P08 RCS torque envelope                    <= 1.732051e-01 N m  val=1.600000e-01
-PROBE_METRICS: initial_norm=0.945376116 deg/s detumble=515.550 s final_xy=1.790659043e-04 rad/s final_z_error=1.385807151e-07 rad/s
-PROBE_INHIBIT_METRICS: rate_300s=[3.620978159e-03, 1.919554687e-03, 4.624381745e-04] rad/s
+PROBE_METRICS: init_norm=0.945376116 deg/s damp=488.850 s
+PROBE_FINAL: xy=3.340656968e-05 rad/s  z_err=4.951802766e-10 rad/s
 
 ------------------------------------------------------------------------------
 5. OCTAVE CROSS-CHECK
-------------------------------------------------------------------------------
-RESULT: FAIL_DRIVER_EXCEPTION
-GATES_PASSED: 0/0
-STAGE3_RESULT: FAIL
-NEXT_AUTHORIZED_STAGE: NONE
-Traceback (most recent call last):
-  File "/home/runner/work/cassini-repro/cassini-repro/run_stage6.py", line 1224, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/home/runner/work/cassini-repro/cassini-repro/run_stage6.py", line 1095, in main
-    octave_script = write_octave_crosscheck({
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/cassini-repro/cassini-repro/run_stage6.py", line 686, in write_octave_crosscheck
-    output.write("\n".join(lines) + "\n")
-UnicodeEncodeError: 'ascii' codec can't encode characters in position 680-690: ordinal not in range(128)
+Octave  : GNU Octave, version 6.4.0
+=== CASSINI STAGE 3 OCTAVE CROSSCHECK V3 ===
+[PASS] RW cone [deg] val=5.4735610317e+01 range=[5.4735500000e+01,5.4735700000e+01]
+[PASS] RW abs determinant val=1.0000000000e+00 range=[9.9999900000e-01,1.0000010000e+00]
+[PASS] RW inertia [kg m2] val=1.2732395447e-01 range=[1.2730000000e-01,1.2740000000e-01]
+[PASS] EGA tau [s] val=3.6000000000e-02 range=[3.4000000000e-02,3.8000000000e-02]
+[PASS] High-g slosh [Hz] val=9.0000000000e-02 range=[5.0000000000e-02,1.4000000000e-01]
+[PASS] MAG flex [Hz] val=7.0000000000e-01 range=[6.8600000000e-01,7.1400000000e-01]
+[PASS] Probe mass [kg] val=3.2000000000e+02 range=[3.1900000000e+02,3.2100000000e+02]
+[PASS] Probe separation [m/s] val=3.9000000000e-01 range=[3.8000000000e-01,4.0000000000e-01]
+[PASS] Probe spin [rpm] val=8.1000000000e+00 range=[8.0000000000e+00,8.2000000000e+00]
+[PASS] Python BOB peak [rad] val=2.0002596166e-03 range=[0.0000000000e+00,2.2400000000e-03]
+[PASS] Python RWAC final [rad] val=5.6146485075e-08 range=[0.0000000000e+00,3.0000000000e-05]
+[PASS] Python RWAC max rate [rad/s] val=1.4415908158e-03 range=[0.0000000000e+00,2.6179938780e-03]
+[PASS] Python wheel torque [Nm] val=9.7026161625e-02 range=[0.0000000000e+00,1.0000000000e-01]
+[PASS] Python RWAC settle [s] val=3.0000000000e+02 range=[3.0000000000e+02,4.0000000000e+02]
+[PASS] Probe initial rate [deg/s] val=9.4537611563e-01 range=[9.3000000000e-01,9.7000000000e-01]
+[PASS] Probe detumble epoch [s] val=4.8885000000e+02 range=[3.0000000000e+02,9.6000000000e+02]
+[PASS] Probe final XY rate [rad/s] val=3.3406569677e-05 range=[0.0000000000e+00,1.7453292520e-04]
+[PASS] Probe final Z error [rad/s] val=4.9518027656e-10 range=[0.0000000000e+00,2.0000000000e-04]
+=== STAGE3 OCTAVE SUMMARY passed=18 failed=0 ===
+OCTAVE_EXIT_CODE=0
+[PASS] S3-X01 Octave found                           in [1.000000e+00, 1.000000e+00]   val=1.000000e+00
+[PASS] S3-X02 Octave exit                            in [0.000000e+00, 0.000000e+00]   val=0.000000e+00
+[PASS] S3-X03 Octave failures                        in [0.000000e+00, 0.000000e+00]   val=0.000000e+00
 
+------------------------------------------------------------------------------
+6. FILE GATES
+[PASS] S3-FILE data/stage3_bob.csv                   >= 1.000000e+02 bytes  val=3.490255e+06
+[PASS] S3-FILE data/stage3_probe_release.csv         >= 1.000000e+02 bytes  val=4.104890e+06
+[PASS] S3-FILE data/stage3_rwac.csv                  >= 1.000000e+02 bytes  val=2.938303e+06
+[PASS] S3-FILE data/stage3_tvc.csv                   >= 1.000000e+02 bytes  val=1.564915e+07
+[PASS] S3-FILE data/stage3_tvc_actuator_step.csv     >= 1.000000e+02 bytes  val=5.915000e+03
+[PASS] S3-FILE figures/stage3_bob.png                >= 1.000000e+02 bytes  val=1.236210e+05
+[PASS] S3-FILE figures/stage3_probe_release.png      >= 1.000000e+02 bytes  val=1.353030e+05
+[PASS] S3-FILE figures/stage3_rwac.png               >= 1.000000e+02 bytes  val=1.683210e+05
+[PASS] S3-FILE figures/stage3_tvc.png                >= 1.000000e+02 bytes  val=2.365340e+05
+
+==============================================================================
+7. VERDICT
+==============================================================================
+PYTHON_AND_FILE_GATES_PASSED=39
+PYTHON_AND_FILE_GATES_FAILED=0
+OCTAVE_ASSERTIONS_PASSED=18
+OCTAVE_ASSERTIONS_FAILED=0
+
+RESULT: PASS
+GATES_PASSED: 39/39
+STAGE3_RESULT: PASS
+NEXT_AUTHORIZED_STAGE: STAGE4_ESTIMATOR_TITAN_HGA
+
+Evidence note:
+Probe gates follow paper text: 300 s inhibit, ~16 min recovery,
+X/Y rates < 0.01 deg/s, Z near protection spin -3.666 mrad/s.
+No point-by-point curve comparison (no digitizable source figure).
+==============================================================================
