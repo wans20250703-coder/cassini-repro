@@ -9,7 +9,7 @@ addpath(fullfile(root, 'src'));
 addpath(fullfile(root, 'tests'));
 addpath(fullfile(root, 'scripts'));
 
-fprintf('Cassini AACS Stage 2\n');
+fprintf('Cassini AACS Stage 2 fixed run\n');
 
 if exist('OCTAVE_VERSION', 'builtin')
     fprintf('Engine: GNU Octave %s\n', OCTAVE_VERSION);
