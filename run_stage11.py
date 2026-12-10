@@ -6,12 +6,14 @@ run_stage11.py
 卡西尼 AACS 复现 Stage 5 修正版。
 
 相对 run_stage10.py 的唯一实质修正：
-1. GWE-1 非引力力矩符号修正。论文式 (37)：
+1. GWE-1 非引力力矩符号修正。论文式 (37) 为
        T_nongra = T_rw * (dw_rpm * 2*pi/60) * 0.16 / (40*24*3600)
-   不带负号。航天器静止时外力矩全部被反作用轮吸收，
-   T_ext = dH_wheel/dt。run_stage10 误加负号，结果与论文完全反号。
+   不带负号。航天器姿态静止时，外力矩全部由反作用轮吸收，
+   即 T_ext = dH_wheel/dt。run_stage10.py 误加负号，
+   实际运行结果与论文值整体反号。
 2. Octave 交叉检查脚本中同一公式的负号同步去除。
-3. 按接力约定，非 PASS 时追加 ERROR_FIRST_LINE 行（失败首行原文）。
+3. 按接力约定，STAGE5_RESULT 非 PASS 时追加一行
+       ERROR_FIRST_LINE: <首条 [FAIL] 行或异常首行原文>
 
 数值、容差、门禁判定逻辑与阶段划分均不变。
 本程序只执行 Stage 5，不启动下一阶段。
@@ -36,21 +38,28 @@ except Exception as exc:
     sys.exit(0)
 
 
+# 保存 run_stage10 的原函数，修正版在其结果上只改力矩符号。
+_orig_gwe = s10.simulate_gwe_torque
 _orig_write_octave = s10.write_octave_crosscheck
+
+# Octave 脚本中需要替换的那一行（原文）及修正后的写法。
+OCT_OLD = "tau = -T*(dw*rpm2rads)*0.16/(40*day);"
+OCT_NEW = "tau = T*(dw*rpm2rads)*0.16/(40*day);"
 
 
 def simulate_gwe_torque_fixed():
     """
-    按论文式 (37) 正号形式反演 GWE-1 平均非引力力矩。
-    其余输出字段（轮速曲线、动量变化曲线）与 run_stage10 保持一致。
-    """
-    res = s10.simulate_gwe_torque.__wrapped_orig__()
+    按论文式 (37) 的正号形式反演 GWE-1 平均非引力力矩。
 
-    trm = res["transform"]
+    轮速曲线、机体系动量变化曲线等其余输出字段
+    直接沿用 run_stage10.py 的结果，不做任何改动。
+    """
+    res = _orig_gwe()
+
     dw_rad = res["delta_rpm"] * s10.RPM_TO_RAD_S
 
     tq = (
-        np.dot(trm, dw_rad)
+        np.dot(res["transform"], dw_rad)
         * res["wheel_inertia"]
         / res["duration_seconds"]
     )
@@ -66,22 +75,19 @@ def simulate_gwe_torque_fixed():
 
 def write_octave_crosscheck_fixed(metrics):
     """
-    先调用原脚本生成函数，再去除式 (37) 中多余的负号。
-    文件保持纯 ASCII。
+    先用 run_stage10.py 的函数生成 Octave 脚本，
+    再把式 (37) 那一行多余的负号去掉。文件保持纯 ASCII。
     """
     path = _orig_write_octave(metrics)
-
-    old = "tau = -T*(dw*rpm2rads)*0.16/(40*day);"
-    new = "tau = T*(dw*rpm2rads)*0.16/(40*day);"
 
     with open(path, "r", encoding="ascii") as fh:
         txt = fh.read()
 
-    if old not in txt:
+    if OCT_OLD not in txt:
         raise RuntimeError(
             "Octave GWE torque line not found for sign fix")
 
-    txt = txt.replace(old, new)
+    txt = txt.replace(OCT_OLD, OCT_NEW)
 
     with open(path, "w", encoding="ascii", newline="\n") as fh:
         fh.write(txt)
@@ -91,8 +97,8 @@ def write_octave_crosscheck_fixed(metrics):
 
 class Tee(object):
     """
-    转发标准输出，同时记录全部输出行，
-    用于提取首条 [FAIL] 行和 STAGE5_RESULT。
+    原样转发标准输出，同时记录全部输出文本，
+    用于事后提取 STAGE5_RESULT 和首条 [FAIL] 行。
     """
 
     def __init__(self, stream):
@@ -111,27 +117,8 @@ class Tee(object):
 
 
 def main():
-    # 保存原函数供修正版内部调用
-    s10.simulate_gwe_torque.__dict__["__wrapped_orig__"] = \
-        s10.simulate_gwe_torque
-    orig_gwe = s10.simulate_gwe_torque
-
-    def gwe_entry():
-        res = orig_gwe()
-        trm = res["transform"]
-        dw_rad = res["delta_rpm"] * s10.RPM_TO_RAD_S
-        tq = (
-            np.dot(trm, dw_rad)
-            * res["wheel_inertia"]
-            / res["duration_seconds"]
-        )
-        err = tq - res["paper_torque"]
-        res["torque"] = tq
-        res["error"] = err
-        res["error_norm"] = float(np.linalg.norm(err))
-        return res
-
-    s10.simulate_gwe_torque = gwe_entry
+    # 安装两处修正，其余全部沿用 run_stage10.py 的完整 Stage 5 流程。
+    s10.simulate_gwe_torque = simulate_gwe_torque_fixed
     s10.write_octave_crosscheck = write_octave_crosscheck_fixed
 
     print("=" * 78)
@@ -156,6 +143,7 @@ def main():
         ln.strip() == "STAGE5_RESULT: PASS" for ln in lns)
 
     if not stage_ok:
+        # 非 PASS：原样输出首条 [FAIL] 行，不改写、不合并。
         fail_ln = None
         for ln in lns:
             if ln.startswith("[FAIL]"):
