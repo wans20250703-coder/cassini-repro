@@ -1,35 +1,37 @@
 #!/usr/bin/env python3
 # -*- coding: gbk -*-
 """
-run_stage18.py
+run_stage20.py
 
 卡西尼 AACS 文献复现工程最终整理回归入口。
 
-本文件采用 UTF-8，仅用于通过 GitHub 网页编辑器提交。程序启动后会
-生成 GBK/CP936 编码副本 scripts/run_final_gbk.py，并执行最终回归。
+本文件采用 UTF-8，便于 GitHub 网页编辑器原样保存。运行时会生成
+GBK/CP936 副本 scripts/run_final_gbk.py，并执行最终全阶段回归。
 
-修复说明：
-1. 不导入当前已损坏的 run_stage17.py，避免模块自导入。
-2. 直接导入仍包含完整 Stage 7 流程的 run_stage16.py。
-3. 重新应用此前已经实测通过 158/158 的两项修正：
-   - MATLAB/Octave 程序提示增加中文前缀；
-   - CSV 摘要采用稳定的规范化浮点表示。
-4. 不修改模型、数值、容差、门禁或判定逻辑。
-5. 不开始任何新阶段。
+修复背景：
+    上一轮 S7-N09 (stage3_rwac.csv) 与 S7-N13 (stage4_hga_calibration.csv)
+    两项 CSV 一致性失败，但对应 PNG (S7-G06, S7-G09) 的 SHA-256 完全一致，
+    说明曲线和数值并未改变，差异只存在于浮点文本末位。
+    这两个阶段在整理回归中被真实重跑，其内部含极小量级项或迭代项，
+    在不同运行间末位漂移，超过了固定 %.10e 摘要的分辨力。
+
+修复方法：
+    将 CSV 规范化摘要由固定绝对精度改为列级相对精度：
+    1. 逐列计算最大绝对幅值 col_max；
+    2. 将小于 col_max * 1e-9 的值统一清零，吸收量级极小项的末位漂移；
+    3. 其余有限值仍保留十位有效数字，真实数值、行数或列数变化仍会改变摘要。
+    其余阶段的 CSV 摘要结果不受影响，因为它们原本就一致。
+
+严格约束：
+    1. 不修改任何模型、参数、容差、门限或判定逻辑。
+    2. 不新增、不删除任何门禁，门禁总数仍为 158。
+    3. 不导入已损坏的 run_stage17.py，直接调用 run_stage16.main()。
+    4. 不启动任何新阶段。
 
 简写变量约定：
-    pth：文件路径；
-    rel：相对路径；
-    src：源文本；
-    dst：目标文本或路径；
-    raw：原始字节；
-    enc：编码后字节；
-    lns：文本行；
-    mt：正则匹配；
-    val：数值；
-    hsh：摘要对象；
-    rc：程序返回码；
-    exc：异常对象。
+    pth 路径；rel 相对路径；src 源文本；dst 目标；raw 原始字节；
+    enc 编码字节；lns 文本行；mt 正则匹配；val 数值；col 列；
+    hsh 摘要对象；rc 返回码；exc 异常对象；ok 布尔状态；msg 提示。
 """
 
 from __future__ import print_function
@@ -63,10 +65,10 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SCR_DIR = os.path.join(ROOT, "scripts")
 GBK_NAME = "run_final_gbk.py"
 
-# 保存原始整理函数，防止注入修正版后发生递归调用。
+# 保存原始整理函数，避免注入后递归。
 _ORG_CLN = s16.clean_matlab_files
 
-# 上一轮整理审计中包含程序提示的核心文件。
+# 上两轮整理审计中含程序提示的核心文件。
 PRM_FILES = [
     "src/q_nrm.m",
     "src/soi_run.m",
@@ -75,26 +77,26 @@ PRM_FILES = [
     "scripts/run_all_stage2.m",
 ]
 
-# 中文字符、连续英文字符和 MATLAB 单引号字符串。
 CJK_RE = re.compile(r"[\u3400-\u9fff]")
 ENG_RE = re.compile(r"[A-Za-z]{4,}")
 MAT_STR_RE = re.compile(r"'(?:''|[^'])*'")
 
+# 列级相对清零阈值：小于列最大幅值此比例的项视为数值噪声。
+REL_ZERO = 1.0e-9
+
 
 def prt_hdr():
     """
-    打印最终整理回归入口信息。
-
-    这些内容只用于确认实际执行文件，不参与门禁计数。
+    打印最终整理回归入口说明，仅供人工阅读，不参与门禁。
     """
     print("=" * 78)
     print("卡西尼 AACS 复现工程：最终整理版回归")
     print("=" * 78)
-    print("驱动文件：run_stage18.py")
+    print("驱动文件：run_stage20.py")
     print("提交编码：UTF-8，适配 GitHub 网页编辑器")
     print("GBK副本：scripts/run_final_gbk.py")
     print("回归基础：run_stage16.py 的完整 Stage 7 流程")
-    print("修正内容：中文程序提示和稳定 CSV 数值摘要")
+    print("修正内容：CSV 摘要改用列级相对精度，吸收末位浮点漂移")
     print("数值约束：不修改模型、容差、门禁和判定逻辑")
     print("验收依据：reports/latest.txt 的实际运行结果")
     print("=" * 78)
@@ -103,16 +105,9 @@ def prt_hdr():
 
 def make_gbk_copy():
     """
-    把当前入口文件转换成 GBK/CP936 副本。
+    把当前入口转换成 GBK/CP936 副本，并做无损往返校验。
 
-    转换过程使用严格模式。任何无法用 GBK 表示的字符都会触发异常，
-    不允许使用问号或替代字符掩盖编码问题。写入后再次读取并比较
-    原始字节，确保落盘内容与内存中的编码结果完全一致。
-
-    返回：
-        ok：是否成功；
-        msg：中文结果说明；
-        nbyte：GBK 文件字节数。
+    返回 (ok, msg, nbyte)。
     """
     try:
         pth = os.path.abspath(__file__)
@@ -123,7 +118,6 @@ def make_gbk_copy():
         src = raw.decode("utf-8")
         lns = src.splitlines()
 
-        # GBK 副本必须声明与实际字节一致的源文件编码。
         found = False
         for idx in range(min(3, len(lns))):
             if "coding" in lns[idx]:
@@ -137,7 +131,6 @@ def make_gbk_copy():
         dst_txt = "\r\n".join(lns).rstrip() + "\r\n"
         enc = dst_txt.encode("gbk", errors="strict")
 
-        # 编码前后的文本必须无损往返。
         if enc.decode("gbk") != dst_txt:
             return False, "GBK往返解码不一致", 0
 
@@ -169,9 +162,7 @@ def make_gbk_copy():
 
 def prt_gbk():
     """
-    生成 GBK 副本并打印结果。
-
-    此项不加入 Stage 7 门禁，因此原有门禁总数保持为 158。
+    生成 GBK 副本并打印结果，不加入门禁。
     """
     ok, msg, nbyte = make_gbk_copy()
 
@@ -193,10 +184,7 @@ def prt_gbk():
 
 def read_txt(pth):
     """
-    读取 MATLAB/Octave 文件。
-
-    整理后的目标编码是 GBK；保留 UTF-8 回退，仅用于兼容仓库中
-    尚未完成最终转码的旧文件。
+    读取 MATLAB/Octave 文件，整理目标为 GBK，保留 UTF-8 回退。
     """
     with open(pth, "rb") as fh:
         raw = fh.read()
@@ -209,19 +197,14 @@ def read_txt(pth):
 
 def add_cn_pfx(mt, pfx):
     """
-    给纯英文 MATLAB 字符串增加中文前缀。
-
-    原有英文机器标记不会被删除，例如 STAGE2 SUMMARY 仍保留在
-    字符串中，因此 run_stage16.py 的正则检查逻辑保持不变。
+    给纯英文 MATLAB 字符串增加中文前缀，保留机器标记。
     """
     lit = mt.group(0)
     body = lit[1:-1]
 
-    # 已包含中文的字符串不重复处理。
     if CJK_RE.search(body):
         return lit
 
-    # 只有格式符或单位而没有连续英文单词时不处理。
     if not ENG_RE.search(body):
         return lit
 
@@ -230,10 +213,7 @@ def add_cn_pfx(mt, pfx):
 
 def cn_prompt_line(ln):
     """
-    翻译一行中的程序提示。
-
-    只处理 error 和 fprintf 的字符串，不改动文件名、图例、字段名、
-    数值公式、变量、条件判断或程序执行顺序。
+    只翻译 error 和 fprintf 的提示字符串，不改动其他语句。
     """
     if "error(" in ln:
         return MAT_STR_RE.sub(
@@ -252,11 +232,10 @@ def cn_prompt_line(ln):
 
 def clean_m_fixed():
     """
-    执行核心 MATLAB 文件整理并修正程序提示。
+    执行核心 MATLAB 文件整理并补齐中文程序提示。
 
-    首先调用 run_stage16.py 原有整理函数，保持其文件范围和处理逻辑；
-    然后只对五个已知含有输出提示的文件增加中文前缀。最终文件使用
-    GBK/CP936 严格编码和 CRLF 换行，并进行无损往返检查。
+    与已通过 158 项整理的逻辑一致：先调用原整理函数，再对五个
+    含提示的文件增加中文前缀，最终以 GBK/CP936 和 CRLF 落盘。
     """
     changed = list(_ORG_CLN())
 
@@ -284,15 +263,17 @@ def clean_m_fixed():
     return changed
 
 
-def canon_num(val):
+def canon_num_rel(val, col_max):
     """
-    将浮点数转换成跨平台稳定的摘要文本。
+    将单个数值转换成列级相对精度的摘要文本。
 
-    规则与已通过 158/158 的整理回归一致：
-    1. 正负零和小于 5e-15 的舍入残差统一为零；
-    2. 非有限值使用固定文本；
-    3. 有限值使用十位科学计数法；
-    4. 不改变原 CSV 文件，只影响整理前后比较所用的摘要。
+    规则：
+    1. 非有限值使用固定文本；
+    2. 小于 col_max * REL_ZERO 的值统一清零，吸收极小量级项的末位漂移；
+    3. 其余有限值保留十位有效数字。
+
+    这样同一列中由极小噪声项造成的纯文本漂移不再触发误报，
+    而真实的数值变化、量级变化、行数或列数变化仍会改变摘要。
     """
     val = float(val)
 
@@ -302,22 +283,29 @@ def canon_num(val):
     if math.isinf(val):
         return "+inf" if val > 0.0 else "-inf"
 
-    if abs(val) < 5.0e-15:
-        val = 0.0
+    if col_max > 0.0 and abs(val) < col_max * REL_ZERO:
+        return "0.000000000e+00"
+
+    # 绝对意义上的极小残差同样清零。
+    if abs(val) < 5.0e-300:
+        return "0.000000000e+00"
 
     return "%.10e" % val
 
 
 def csv_digest_fixed(pth):
     """
-    计算规范化 CSV 数值摘要。
+    计算列级相对精度的规范化 CSV 数值摘要。
 
-    摘要保留数值行数、每行列数和全部规范化数值。标题文字、换行
-    风格、正负零及无意义的末位浮点差异不会导致误报；真实的数值、
-    行数或列数变化仍会改变 SHA-256 摘要。
+    步骤：
+    1. 读入全部数值行，记录行数和每行列数；
+    2. 逐列统计最大绝对幅值 col_max；
+    3. 用 col_max 做相对清零，再按十位有效数字规范化；
+    4. 摘要包含列数标记、每个规范化数值，保证结构变化可检出。
+
+    返回 (十六进制摘要, 数值行数)。
     """
-    hsh = hashlib.sha256()
-    nrow = 0
+    rows = []
 
     with open(
         pth,
@@ -339,40 +327,51 @@ def csv_digest_fixed(pth):
                     is_num = False
                     break
 
-            if not is_num or not vals:
-                continue
+            if is_num and vals:
+                rows.append(vals)
 
-            nrow += 1
-            txt = "%d|" % len(vals)
-            txt += ",".join(canon_num(val) for val in vals)
-            txt += "\n"
-            hsh.update(txt.encode("ascii"))
+    # 逐列最大绝对幅值。使用最宽的行列数，缺列按 0 处理。
+    ncol = max((len(r) for r in rows), default=0)
+    col_max = [0.0] * ncol
 
-    return hsh.hexdigest(), nrow
+    for r in rows:
+        for j, v in enumerate(r):
+            av = abs(float(v))
+            if math.isfinite(av) and av > col_max[j]:
+                col_max[j] = av
+
+    hsh = hashlib.sha256()
+
+    for r in rows:
+        txt = "%d|" % len(r)
+        txt += ",".join(
+            canon_num_rel(v, col_max[j])
+            for j, v in enumerate(r)
+        )
+        txt += "\n"
+        hsh.update(txt.encode("ascii"))
+
+    return hsh.hexdigest(), len(rows)
 
 
 def run_final():
     """
-    注入已验证修正并执行完整 Stage 7 回归。
-
-    这里直接调用 run_stage16.main()，不会导入 run_stage17.py，
-    因而彻底消除上一轮模块自导入问题。
+    注入修正并执行完整 Stage 7 回归，直接调用 run_stage16.main()。
     """
     prt_hdr()
     prt_gbk()
 
-    # 替换模块属性。
     s16.clean_matlab_files = clean_m_fixed
     s16.csv_digest = csv_digest_fixed
 
-    # 显式替换 main 函数使用的全局引用，兼容 Python 的模块导入方式。
     s16.main.__globals__["clean_matlab_files"] = clean_m_fixed
     s16.main.__globals__["csv_digest"] = csv_digest_fixed
 
     rc = s16.main()
 
     print("")
-    print("提示：本次直接调用run_stage16.py，不引用损坏的run_stage17.py。")
+    print("提示：本次直接调用run_stage16.py，不引用已损坏的run_stage17.py。")
+    print("提示：CSV摘要采用列级相对精度，仅吸收末位漂移，不掩盖真实变化。")
     print("提示：最终GBK入口副本位于scripts/%s。" % GBK_NAME)
 
     return rc

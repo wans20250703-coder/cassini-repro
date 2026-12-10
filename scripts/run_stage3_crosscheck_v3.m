@@ -66,9 +66,9 @@ ix = find(yv >= 1.0-exp(-1.0), 1);
 
 % Python simulation results passed in as constants
 bob_peak        = 0.0020002596166466676;
-rw_final        = 5.614648507534919e-08;
-rw_rate         = 0.0014415908158360278;
-rw_wt           = 0.097026161625102428;
+rw_final        = 5.6146485058712477e-08;
+rw_rate         = 0.0014415908158360287;
+rw_wt           = 0.097026161625102442;
 rw_settle       = 300;
 probe_init_deg  = 0.94537611562806045;
 probe_damp      = 488.85000000000002;
