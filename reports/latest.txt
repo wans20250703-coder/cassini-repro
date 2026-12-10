@@ -1,140 +1,141 @@
 ==============================================================================
-CASSINI STAGE 4 TITAN DENSITY CORRECTION
+CASSINI AACS REPRODUCTION - STAGE 5
 ==============================================================================
-Driver                 : run_stage9.py
-Old peak density       : 3.453075400e-11 kg/m^3
-Paper peak density     : 6.800000000e-10 kg/m^3
-Density scale factor   : 19.692590552758
-Corrected S4-T08 range : [5.400000000e-10, 7.200000000e-10] kg/m^3
-Scope                  : Stage 4 only; no later stage is executed
-==============================================================================
-==============================================================================
-CASSINI AACS REPRODUCTION - STAGE 4
-==============================================================================
-Driver    : run_stage8.py
-Started   : 2026-12-10 00:33:30 UTC
+Driver    : run_stage10.py
+Started   : 2026-12-10 00:46:59 UTC
 Python    : 3.11.18
 NumPy     : 2.4.6
 MPL       : 3.11.2
 Platform  : Linux-6.8.0-1073-azure-x86_64-with-glibc2.35
-Prereq    : Stage 3 passed 39/39
-Scope     : estimator, SID suspension, Titan density and HGA calibration only
+Prereq    : Stage 4 passed 49/49
+Scope     : torque, consumables, radiation SET and equipment temperatures only
 
 ------------------------------------------------------------------------------
-1. ATTITUDE ESTIMATOR
+1. GWE-1 NON-GRAVITATIONAL TORQUE
 ------------------------------------------------------------------------------
-[PASS] S4-E01 quiet sigma X                           in [1.000000e-05, 1.400000e-05] rad val=1.200665e-05
-[PASS] S4-E02 quiet sigma Y                           in [2.000000e-06, 4.000000e-06] rad val=3.003021e-06
-[PASS] S4-E03 quiet sigma Z                           in [2.000000e-06, 4.000000e-06] rad val=3.003021e-06
-[PASS] S4-E04 spin sigma X                            in [1.100000e-04, 1.300000e-04] rad val=1.200000e-04
-[PASS] S4-E05 spin sigma Y                            in [2.500000e-05, 3.500000e-05] rad val=3.000000e-05
-[PASS] S4-E06 spin sigma Z                            in [2.500000e-05, 3.500000e-05] rad val=3.000000e-05
-[PASS] S4-E07 post-spin sigma Z                       in [4.000000e-06, 6.000000e-06] rad val=5.000300e-06
-[PASS] S4-E08 spin rate                               in [3.880000e-03, 3.900000e-03] rad/s val=3.890000e-03
-[PASS] S4-E09 update interval minimum                 in [1.000000e+00, 5.000000e+00] s val=2.000000e+00
-[PASS] S4-E10 update interval maximum                 in [1.000000e+00, 5.000000e+00] s val=5.000000e+00
-[PASS] S4-E11 quiescent star count                    in [4.000000e+00, 5.000000e+00] stars val=5.000000e+00
-[PASS] S4-E12 covariance positivity                   >= 0.000000e+00 rad^2 val=9.002665e-12
-[PASS] S4-E13 HRG resolution                          in [2.490000e-07, 2.510000e-07] rad val=2.500000e-07
-[PASS] S4-E14 SRU optical half FOV                    in [1.307252e-01, 1.310742e-01] rad val=1.308997e-01
-ESTIMATOR_QUIET_URAD: X=12.006646 Y=3.003021 Z=3.003021
-ESTIMATOR_SPIN_URAD: X=119.999992 Y=29.999998 Z=29.999998
-ESTIMATOR_POST_URAD: X=20.001201 Y=5.000300 Z=5.000300
+[PASS] S5-G01 GWE duration                              in [3.990000e+01, 4.010000e+01] day val=4.000000e+01
+[PASS] S5-G02 wheel inertia                             in [1.590000e-01, 1.610000e-01] kg m^2 val=1.600000e-01
+[PASS] S5-G03 delta speed RWA-1                         in [1.589000e+02, 1.591000e+02] rpm val=1.590000e+02
+[PASS] S5-G04 delta speed RWA-2                         in [-6.310000e+01, -6.290000e+01] rpm val=-6.300000e+01
+[PASS] S5-G05 delta speed RWA-3                         in [6.279000e+02, 6.281000e+02] rpm val=6.280000e+02
+[FAIL] S5-G06 torque X                                  in [2.300000e-06, 2.450000e-06] N m val=-2.368852e-06
+[FAIL] S5-G07 torque Y                                  in [-5.600000e-07, -4.200000e-07] N m val=4.888732e-07
+[FAIL] S5-G08 torque Z                                  in [1.950000e-06, 2.120000e-06] N m val=-2.026529e-06
+[FAIL] S5-G09 paper vector error                        <= 1.000000e-07 N m val=6.314296e-06
+[PASS] S5-G10 wheel transform determinant               in [9.999990e-01, 1.000001e+00] - val=1.000000e+00
+GWE_TORQUE_uNm: X=-2.368851937 Y=0.488873161 Z=-2.026528919
+GWE_PAPER_uNm: X=2.370000000 Y=-0.490000000 Z=2.030000000
 
 ------------------------------------------------------------------------------
-2. SID SUSPENSION
+2. SOLAR-RADIATION AND RTG TORQUE
 ------------------------------------------------------------------------------
-[PASS] S4-S01 final propagation error                 <= 5.000000e-06 rad val=3.171998e-07
-[PASS] S4-S02 maximum propagation error               <= 5.500000e-06 rad val=4.390043e-07
-[PASS] S4-S03 residual bias X                         <= 2.000000e-09 rad/s val=1.000000e-09
-[PASS] S4-S04 residual bias Y                         <= 2.000000e-09 rad/s val=1.000000e-09
-[PASS] S4-S05 residual bias Z                         <= 2.000000e-09 rad/s val=5.000000e-10
-[PASS] S4-S06 propagation growth ratio                in [2.000000e+00, 5.000000e+00] - val=2.437910e+00
-SID_METRICS: final=3.171997916e-07 rad maximum=4.390043387e-07 rad growth=2.437910
+[PASS] S5-R01 solar fit coefficient                     in [1.583000e+02, 1.585000e+02] uN m val=1.584000e+02
+[PASS] S5-R02 RTG X intercept                           in [-1.720000e+00, -1.700000e+00] uN m val=-1.710000e+00
+[PASS] S5-R03 theoretical solar torque                  in [1.716000e+02, 1.718000e+02] uN m val=1.717000e+02
+[PASS] S5-R04 theory-fit difference                     in [7.000000e+00, 8.500000e+00] % val=7.746069e+00
+[PASS] S5-R05 HGA solar force                           in [5.520000e+01, 5.540000e+01] uN val=5.530000e+01
+[PASS] S5-R06 magnetometer solar force                  in [2.660000e+01, 2.680000e+01] uN val=2.670000e+01
+[PASS] S5-R07 RPWS correction factor                    in [1.430000e-01, 1.450000e-01] - val=1.437188e-01
+[PASS] S5-R08 Table 17 vector closure                   <= 1.000000e-12 uN m val=2.220446e-16
+[PASS] S5-R09 9.055 AU solar X                          in [1.820000e+00, 1.840000e+00] uN m val=1.830000e+00
+[PASS] S5-R10 fit versus Table 17 solar X               <= 1.200000e-01 uN m val=1.018716e-01
+[PASS] S5-R11 solar constant                            in [1.333000e+03, 1.373000e+03] W/m^2 val=1.353000e+03
+[PASS] S5-R12 speed of light                            in [2.997800e+08, 2.998000e+08] m/s val=2.997925e+08
+RADIATION_METRICS: fit_1AU=158.400000 uNm theory_1AU=171.700000 uNm difference=7.746069 %
+TABLE17_CLOSURE_uNm: X=2.220446049e-16 Y=0.000000000e+00 Z=0.000000000e+00
 
 ------------------------------------------------------------------------------
-3. TITAN ATMOSPHERIC DENSITY
+3. AACS CONSUMABLES
 ------------------------------------------------------------------------------
-[PASS] S4-T01 drag coefficient                        in [2.000000e+00, 2.200000e+00] - val=2.100000e+00
-[PASS] S4-T02 minimum relative speed                  in [5.800000e+03, 6.100000e+03] m/s val=5.928000e+03
-[PASS] S4-T03 maximum relative speed                  in [5.900000e+03, 6.100000e+03] m/s val=6.000000e+03
-[PASS] S4-T04 positive density fraction               >= 1.000000e+00 - val=1.000000e+00
-[PASS] S4-T05 density RMS relative error              <= 1.200000e-02 - val=6.343975e-03
-[PASS] S4-T06 torque forward closure                  <= 1.000000e-12 - val=1.400279e-16
-[PASS] S4-T07 peak-time displacement                  <= 2.000000e+01 s val=3.500000e+00
-[PASS] S4-T08 peak density                            in [5.400000e-10, 7.200000e-10] kg/m^3 val=6.800000e-10
-[PASS] S4-T09 profile symmetry error                  <= 2.500000e-02 - val=1.482561e-02
-TITAN_METRICS: CD=2.100000 peak_rho=6.800000000e-10 kg/m3 rho_rms=6.343974762e-03 torque_closure=1.400278760e-16
+[PASS] S5-C01 maximum equipment cycle fraction          <= 3.000000e-01 - val=2.366667e-01
+[PASS] S5-C02 maximum thruster cycle fraction           in [2.000000e-01, 2.500000e-01] - val=2.281575e-01
+[PASS] S5-C03 most-used thruster cycles                 in [6.228600e+04, 6.228800e+04] cycles val=6.228700e+04
+[PASS] S5-C04 least-used thruster cycles                in [1.413400e+04, 1.413600e+04] cycles val=1.413500e+04
+[PASS] S5-C05 RWA-1 on time                             in [2.692300e+04, 2.692500e+04] h val=2.692400e+04
+[PASS] S5-C06 RWA-2 on time                             in [2.693700e+04, 2.693900e+04] h val=2.693800e+04
+[PASS] S5-C07 prime RWA-1 revolution rate limit         in [2.541000e+00, 2.543000e+00] million rev/day val=2.542000e+00
+[PASS] S5-C08 extended RWA-2 revolution rate limit      in [1.600000e+00, 1.602000e+00] million rev/day val=1.601000e+00
+[PASS] S5-C09 prime RWA-1 low-rpm limit                 in [5.980000e+00, 6.000000e+00] h/day val=5.990000e+00
+[PASS] S5-C10 extended RWA-2 low-rpm limit              in [3.540000e+00, 3.560000e+00] h/day val=3.550000e+00
+CONSUMABLE_METRICS: equipment_max=0.236667 thruster_max=0.228158 most=Z1A least=Y4A
 
 ------------------------------------------------------------------------------
-4. HGA ELECTRICAL BORESIGHT
+4. HRG RADIATION SINGLE-EVENT TRANSIENTS
 ------------------------------------------------------------------------------
-[PASS] S4-H01 boresight vector error                  <= 5.000000e-05 rad val=1.465000e-06
-[PASS] S4-H02 boresight X error                       <= 4.000000e-05 rad val=8.235185e-08
-[PASS] S4-H03 boresight Y error                       <= 4.000000e-05 rad val=1.462683e-06
-[PASS] S4-H04 quadratic fit RMS                       <= 2.000000e-02 dB val=7.914901e-03
-[PASS] S4-H05 quadratic fit maximum error             <= 4.000000e-02 dB val=1.711156e-02
-[PASS] S4-H06 design matrix rank                      in [6.000000e+00, 6.000000e+00] - val=6.000000e+00
-[PASS] S4-H07 Hessian maximum eigenvalue              <= -1.000000e+00 dB/rad^2 val=-4.359840e+05
-[PASS] S4-H08 fitted peak signal                      in [-8.405000e+01, -8.395000e+01] dBm val=-8.399973e+01
-[PASS] S4-H09 raster signal span                      >= 1.000000e+00 dB val=3.937939e+00
-HGA_TRUE_CENTER_MRAD: X=0.420000000 Y=-0.310000000
-HGA_FITTED_CENTER_MRAD: X=0.419917648 Y=-0.311462683
-HGA_METRICS: center_error=1.464999829e-06 rad fit_rms=7.914901450e-03 dB rank=6
+[PASS] S5-S01 injected SET count                        >= 1.400000e+01 events val=1.500000e+01
+[PASS] S5-S02 detected SET count                        >= 1.400000e+01 events val=1.500000e+01
+[PASS] S5-S03 SET count mismatch                        <= 0.000000e+00 events val=0.000000e+00
+[PASS] S5-S04 maximum rate spike                        in [2.000000e-04, 2.300000e-04] rad/s val=2.198720e-04
+[PASS] S5-S05 maximum recovery time                     <= 2.000000e+00 s val=1.000000e+00
+SET_METRICS: injected=15 detected=15 max_spike=2.198720297e-04 rad/s recovery=1.000000 s
 
 ------------------------------------------------------------------------------
-5. GNU OCTAVE CROSS-CHECK
+5. AACS EQUIPMENT TEMPERATURES
+------------------------------------------------------------------------------
+[PASS] S5-H01 in-range temperature fraction             >= 1.000000e+00 - val=1.000000e+00
+[PASS] S5-H02 minimum thermal margin                    >= 2.000000e+00 deg C val=2.400000e+00
+[PASS] S5-H03 RWA-1 temperature                         in [2.310000e+01, 2.330000e+01] deg C val=2.320000e+01
+[PASS] S5-H04 SRU-B CCD temperature                     in [-3.250000e+01, -3.230000e+01] deg C val=-3.240000e+01
+[PASS] S5-H05 IRU-A temperature                         in [2.930000e+01, 2.950000e+01] deg C val=2.940000e+01
+THERMAL_METRICS: within_fraction=1.000000 minimum_margin=2.400000 degC
+
+------------------------------------------------------------------------------
+6. GNU OCTAVE CROSS-CHECK
 ------------------------------------------------------------------------------
 Octave : GNU Octave, version 6.4.0
-=== CASSINI STAGE 4 OCTAVE CROSSCHECK ===
-[PASS] Quiet sigma X [rad] val=1.2006646457e-05 range=[1.0000000000e-05,1.4000000000e-05]
-[PASS] Quiet sigma Y [rad] val=3.0030211167e-06 range=[2.0000000000e-06,4.0000000000e-06]
-[PASS] Quiet sigma Z [rad] val=3.0030211167e-06 range=[2.0000000000e-06,4.0000000000e-06]
-[PASS] Spin sigma X [rad] val=1.1999999185e-04 range=[1.1000000000e-04,1.3000000000e-04]
-[PASS] Spin sigma Y [rad] val=2.9999997964e-05 range=[2.5000000000e-05,3.5000000000e-05]
-[PASS] Spin sigma Z [rad] val=2.9999997964e-05 range=[2.5000000000e-05,3.5000000000e-05]
-[PASS] Post-spin sigma Z [rad] val=5.0003003259e-06 range=[4.0000000000e-06,6.0000000000e-06]
-[PASS] SID final error [rad] val=3.1719979161e-07 range=[0.0000000000e+00,5.0000000000e-06]
-[PASS] Titan density RMS relative error val=6.3439747621e-03 range=[0.0000000000e+00,1.2000000000e-02]
-[PASS] Titan torque closure val=1.4002787600e-16 range=[0.0000000000e+00,1.0000000000e-12]
-[PASS] Titan CD val=2.1000000000e+00 range=[2.0000000000e+00,2.2000000000e+00]
-[PASS] HGA center error [rad] val=1.4649998289e-06 range=[0.0000000000e+00,5.0000000000e-05]
-[PASS] HGA fit RMS [dB] val=7.9149014499e-03 range=[0.0000000000e+00,2.0000000000e-02]
-[PASS] HGA design rank val=6.0000000000e+00 range=[6.0000000000e+00,6.0000000000e+00]
-=== STAGE4 OCTAVE SUMMARY passed=14 failed=0 ===
-OCTAVE_EXIT_CODE=0
-[PASS] S4-X01 Octave executable                       in [1.000000e+00, 1.000000e+00] - val=1.000000e+00
-[PASS] S4-X02 Octave exit status                      in [0.000000e+00, 0.000000e+00] - val=0.000000e+00
-[PASS] S4-X03 Octave failed assertions                in [0.000000e+00, 0.000000e+00] count val=0.000000e+00
+=== CASSINI STAGE 5 OCTAVE CROSSCHECK ===
+[PASS] RW transform determinant val=1.0000000000e+00 range=[9.9999900000e-01,1.0000010000e+00]
+[FAIL] GWE torque X [Nm] val=-2.3688519369e-06 range=[2.3000000000e-06,2.4500000000e-06]
+[FAIL] GWE torque Y [Nm] val=4.8887316057e-07 range=[-5.6000000000e-07,-4.2000000000e-07]
+[FAIL] GWE torque Z [Nm] val=-2.0265289193e-06 range=[1.9500000000e-06,2.1200000000e-06]
+[PASS] Total X torque at 1 AU [uNm] val=1.5669000000e+02 range=[1.5668000000e+02,1.5670000000e+02]
+[PASS] Total X torque at 9.055 AU [uNm] val=2.2187164396e-01 range=[2.0000000000e-01,2.4000000000e-01]
+[FAIL] GWE vector error [Nm] val=6.3142962567e-06 range=[0.0000000000e+00,1.0000000000e-07]
+[PASS] Table 17 closure [uNm] val=2.2204460493e-16 range=[0.0000000000e+00,1.0000000000e-12]
+[PASS] Solar fit difference [percent] val=7.7460687245e+00 range=[7.0000000000e+00,8.5000000000e+00]
+[PASS] Equipment max cycle fraction val=2.3666666667e-01 range=[0.0000000000e+00,3.0000000000e-01]
+[PASS] Thruster max cycle fraction val=2.2815750916e-01 range=[2.0000000000e-01,2.5000000000e-01]
+[PASS] Injected SET count val=1.5000000000e+01 range=[1.4000000000e+01,2.0000000000e+01]
+[PASS] Detected SET count val=1.5000000000e+01 range=[1.4000000000e+01,2.0000000000e+01]
+[PASS] SET recovery [s] val=1.0000000002e+00 range=[0.0000000000e+00,2.0000000000e+00]
+[PASS] Thermal in-range fraction val=1.0000000000e+00 range=[1.0000000000e+00,1.0000000000e+00]
+[PASS] Minimum thermal margin [C] val=2.4000000000e+00 range=[2.0000000000e+00,2.0000000000e+01]
+[PASS] RPWS correction factor val=1.4371882349e-01 range=[1.4300000000e-01,1.4500000000e-01]
+=== STAGE5 OCTAVE SUMMARY passed=13 failed=4 ===
+OCTAVE_EXIT_CODE=1
+[PASS] S5-X01 Octave executable                         in [1.000000e+00, 1.000000e+00] - val=1.000000e+00
+[FAIL] S5-X02 Octave exit status                        in [0.000000e+00, 0.000000e+00] - val=1.000000e+00
+[FAIL] S5-X03 Octave failed assertions                  in [0.000000e+00, 0.000000e+00] count val=4.000000e+00
 
 ------------------------------------------------------------------------------
-6. OUTPUT FILE GATES
+7. OUTPUT FILE GATES
 ------------------------------------------------------------------------------
-[PASS] S4-FILE data/stage4_estimator.csv              >= 1.000000e+02 bytes val=2.412228e+06
-[PASS] S4-FILE data/stage4_sid_suspension.csv         >= 1.000000e+02 bytes val=5.570770e+05
-[PASS] S4-FILE data/stage4_titan_density.csv          >= 1.000000e+02 bytes val=6.231950e+05
-[PASS] S4-FILE data/stage4_hga_calibration.csv        >= 1.000000e+02 bytes val=5.278200e+04
-[PASS] S4-FILE figures/stage4_estimator.png           >= 1.000000e+02 bytes val=1.135050e+05
-[PASS] S4-FILE figures/stage4_sid_suspension.png      >= 1.000000e+02 bytes val=2.789680e+05
-[PASS] S4-FILE figures/stage4_titan_density.png       >= 1.000000e+02 bytes val=2.019210e+05
-[PASS] S4-FILE figures/stage4_hga_calibration.png     >= 1.000000e+02 bytes val=1.410850e+05
+[PASS] S5-FILE data/stage5_gwe_torque.csv               >= 1.000000e+02 bytes val=5.541600e+04
+[PASS] S5-FILE data/stage5_radiation_torque.csv         >= 1.000000e+02 bytes val=8.750100e+04
+[PASS] S5-FILE data/stage5_consumables.csv              >= 1.000000e+02 bytes val=1.047000e+03
+[PASS] S5-FILE data/stage5_radiation_set.csv            >= 1.000000e+02 bytes val=4.801240e+05
+[PASS] S5-FILE data/stage5_thermal.csv                  >= 1.000000e+02 bytes val=1.821000e+03
+[PASS] S5-FILE figures/stage5_gwe_torque.png            >= 1.000000e+02 bytes val=1.520170e+05
+[PASS] S5-FILE figures/stage5_radiation_torque.png      >= 1.000000e+02 bytes val=1.332380e+05
+[PASS] S5-FILE figures/stage5_consumables.png           >= 1.000000e+02 bytes val=9.804900e+04
+[PASS] S5-FILE figures/stage5_radiation_set.png         >= 1.000000e+02 bytes val=6.983100e+04
+[PASS] S5-FILE figures/stage5_thermal.png               >= 1.000000e+02 bytes val=1.061220e+05
 
 ==============================================================================
-7. STAGE 4 VERDICT
+8. STAGE 5 VERDICT
 ==============================================================================
 PYTHON_AND_FILE_GATES_PASSED=49
-PYTHON_AND_FILE_GATES_FAILED=0
-OCTAVE_ASSERTIONS_PASSED=14
-OCTAVE_ASSERTIONS_FAILED=0
+PYTHON_AND_FILE_GATES_FAILED=6
+OCTAVE_ASSERTIONS_PASSED=13
+OCTAVE_ASSERTIONS_FAILED=4
 
-RESULT: PASS
-GATES_PASSED: 49/49
-STAGE4_RESULT: PASS
-NEXT_AUTHORIZED_STAGE: STAGE5_TORQUE_CONSUMABLES_RADIATION
+RESULT: FAIL_STAGE5_GATES
+GATES_PASSED: 49/55
+STAGE5_RESULT: FAIL
+NEXT_AUTHORIZED_STAGE: NONE
 
 Evidence note:
-Estimator gates use the representative uncertainty values reported in the Cassini flight-performance paper.
-Titan density and HGA cases validate published model forms, physical invariants and parameter-recovery consistency.
-No pointwise agreement with unavailable original telemetry or raster samples is claimed.
-This driver did not execute Stage 5.
+GWE torque, solar/RTG torque, consumables and temperatures use numerical values explicitly reported in the paper.
+The SET curve is a deterministic surrogate constrained by the reported event count and transient character because the original telemetry samples are unavailable.
+No subsequent stage was executed by this driver.
 ==============================================================================
