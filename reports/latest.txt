@@ -1,114 +1,130 @@
 ==============================================================================
-CASSINI AACS STAGE 3 FIXED V3 -- run_stage7.py
+CASSINI AACS REPRODUCTION - STAGE 4
 ==============================================================================
-Driver   : run_stage7.py
-Started  : 2026-12-09 23:44:10 UTC
-Python   : 3.11.18
-NumPy    : 2.4.6
-Platform : Linux-6.8.0-1073-azure-x86_64-with-glibc2.35
-Prior    : run_stage6.py  FAIL (UnicodeEncodeError, P06 margin)
-Scope    : Stage 3 only.  No later stage executed.
+Driver    : run_stage8.py
+Started   : 2026-12-10 00:19:10 UTC
+Python    : 3.11.18
+NumPy     : 2.4.6
+MPL       : 3.11.2
+Platform  : Linux-6.8.0-1073-azure-x86_64-with-glibc2.35
+Prereq    : Stage 3 passed 39/39
+Scope     : estimator, SID suspension, Titan density and HGA calibration only
 
 ------------------------------------------------------------------------------
-1. BOB
-[PASS] S3-B01 BOB steady peak                        <= 2.240000e-03 rad  val=2.000260e-03
-[PASS] S3-B02 BOB steady RMS                         <= 2.000000e-03 rad  val=1.127720e-03
-[PASS] S3-B03 BOB max rate                           <= 3.490659e-04 rad/s  val=3.744742e-05
-[PASS] S3-B04 BOB duty                               in [0.000000e+00, 2.500000e-01] -  val=2.499917e-03
-[PASS] S3-B05 BOB switches                           >= 2.000000e+00 #  val=9.500000e+01
-BOB_METRICS: peak=2.000259617e-03 rms=1.127720468e-03 duty=0.002500 sw=95
+1. ATTITUDE ESTIMATOR
+------------------------------------------------------------------------------
+[PASS] S4-E01 quiet sigma X                           in [1.000000e-05, 1.400000e-05] rad val=1.200665e-05
+[PASS] S4-E02 quiet sigma Y                           in [2.000000e-06, 4.000000e-06] rad val=3.003021e-06
+[PASS] S4-E03 quiet sigma Z                           in [2.000000e-06, 4.000000e-06] rad val=3.003021e-06
+[PASS] S4-E04 spin sigma X                            in [1.100000e-04, 1.300000e-04] rad val=1.200000e-04
+[PASS] S4-E05 spin sigma Y                            in [2.500000e-05, 3.500000e-05] rad val=3.000000e-05
+[PASS] S4-E06 spin sigma Z                            in [2.500000e-05, 3.500000e-05] rad val=3.000000e-05
+[PASS] S4-E07 post-spin sigma Z                       in [4.000000e-06, 6.000000e-06] rad val=5.000300e-06
+[PASS] S4-E08 spin rate                               in [3.880000e-03, 3.900000e-03] rad/s val=3.890000e-03
+[PASS] S4-E09 update interval minimum                 in [1.000000e+00, 5.000000e+00] s val=2.000000e+00
+[PASS] S4-E10 update interval maximum                 in [1.000000e+00, 5.000000e+00] s val=5.000000e+00
+[PASS] S4-E11 quiescent star count                    in [4.000000e+00, 5.000000e+00] stars val=5.000000e+00
+[PASS] S4-E12 covariance positivity                   >= 0.000000e+00 rad^2 val=9.002665e-12
+[PASS] S4-E13 HRG resolution                          in [2.490000e-07, 2.510000e-07] rad val=2.500000e-07
+[PASS] S4-E14 SRU optical half FOV                    in [1.307252e-01, 1.310742e-01] rad val=1.308997e-01
+ESTIMATOR_QUIET_URAD: X=12.006646 Y=3.003021 Z=3.003021
+ESTIMATOR_SPIN_URAD: X=119.999992 Y=29.999998 Z=29.999998
+ESTIMATOR_POST_URAD: X=20.001201 Y=5.000300 Z=5.000300
 
 ------------------------------------------------------------------------------
-2. RWAC
-[PASS] S3-R01 RWAC final error                       <= 3.000000e-05 rad  val=5.614649e-08
-[PASS] S3-R02 RWAC 60s RMS                           <= 2.000000e-06 rad  val=2.215406e-07
-[PASS] S3-R03 RWAC max rate                          <= 2.617994e-03 rad/s  val=1.441591e-03
-[PASS] S3-R04 body torque                            <= 1.800000e-01 N m  val=6.823697e-02
-[PASS] S3-R05 wheel torque                           <= 1.000000e-01 N m  val=9.702616e-02
-[PASS] S3-R06 wheel momentum                         <= 3.000000e+01 N m s  val=9.458465e+00
-[PASS] S3-R07 quat norm error                        <= 1.000000e-09 -  val=1.110223e-16
-[PASS] S3-R08 settling epoch                         in [3.000000e+02, 4.000000e+02] s  val=3.000000e+02
-RWAC_METRICS: final=5.614648508e-08 stab=2.215406263e-07 rate=1.441590816e-03 settle=300.00
-RWHEEL: max_torque=9.702616163e-02 Nm  max_momentum=9.458464615e+00 Nms
+2. SID SUSPENSION
+------------------------------------------------------------------------------
+[PASS] S4-S01 final propagation error                 <= 5.000000e-06 rad val=3.171998e-07
+[PASS] S4-S02 maximum propagation error               <= 5.500000e-06 rad val=4.390043e-07
+[PASS] S4-S03 residual bias X                         <= 2.000000e-09 rad/s val=1.000000e-09
+[PASS] S4-S04 residual bias Y                         <= 2.000000e-09 rad/s val=1.000000e-09
+[PASS] S4-S05 residual bias Z                         <= 2.000000e-09 rad/s val=5.000000e-10
+[PASS] S4-S06 propagation growth ratio                in [2.000000e+00, 5.000000e+00] - val=2.437910e+00
+SID_METRICS: final=3.171997916e-07 rad maximum=4.390043387e-07 rad growth=2.437910
 
 ------------------------------------------------------------------------------
-3. TVC
-[PASS] S3-T01 EGA tau                                in [3.240000e-02, 3.960000e-02] s  val=3.600000e-02
-[PASS] S3-T02 slosh peak                             in [5.000000e-02, 1.400000e-01] Hz  val=8.888790e-02
-[PASS] S3-T03 flex peak                              in [6.860000e-01, 7.140000e-01] Hz  val=6.999922e-01
-[PASS] S3-T04 TVC final peak                         <= 5.000000e-04 rad  val=6.507424e-05
-[PASS] S3-T05 EGA gimbal sat                         <= 3.490659e-02 rad  val=2.610032e-05
-[PASS] S3-T06 TVC max rate                           <= 2.617994e-03 rad/s  val=1.548429e-05
-TVC_METRICS: tau=0.036000 slosh=0.088888 flex=0.699992 fin=6.507423645e-05
+3. TITAN ATMOSPHERIC DENSITY
+------------------------------------------------------------------------------
+[PASS] S4-T01 drag coefficient                        in [2.000000e+00, 2.200000e+00] - val=2.100000e+00
+[PASS] S4-T02 minimum relative speed                  in [5.800000e+03, 6.100000e+03] m/s val=5.928000e+03
+[PASS] S4-T03 maximum relative speed                  in [5.900000e+03, 6.100000e+03] m/s val=6.000000e+03
+[PASS] S4-T04 positive density fraction               >= 1.000000e+00 - val=1.000000e+00
+[PASS] S4-T05 density RMS relative error              <= 1.200000e-02 - val=6.343975e-03
+[PASS] S4-T06 torque forward closure                  <= 1.000000e-12 - val=1.417112e-16
+[PASS] S4-T07 peak-time displacement                  <= 2.000000e+01 s val=3.500000e+00
+[FAIL] S4-T08 peak density                            in [2.000000e-11, 2.500000e-11] kg/m^3 val=3.453075e-11
+[PASS] S4-T09 profile symmetry error                  <= 2.500000e-02 - val=1.482561e-02
+TITAN_METRICS: CD=2.100000 peak_rho=3.453075400e-11 kg/m3 rho_rms=6.343974762e-03 torque_closure=1.417112252e-16
 
 ------------------------------------------------------------------------------
-4. HUYGENS PROBE RELEASE
-[PASS] S3-P01 probe mass                             in [3.190000e+02, 3.210000e+02] kg  val=3.200000e+02
-[PASS] S3-P02 sep velocity                           in [3.800000e-01, 4.000000e-01] m/s  val=3.900000e-01
-[PASS] S3-P03 probe spin                             in [8.000000e+00, 8.200000e+00] rpm  val=8.100000e+00
-[PASS] S3-P04 initial rate norm                      in [9.300000e-01, 9.700000e-01] deg/s  val=9.453761e-01
-[PASS] S3-P05 detumble epoch                         in [3.000000e+02, 9.600000e+02] s  val=4.888500e+02
-[PASS] S3-P06 final XY rate                          <= 1.745329e-04 rad/s  val=3.340657e-05
-[PASS] S3-P07 final Z spin error                     <= 2.000000e-04 rad/s  val=4.951803e-10
-[PASS] S3-P08 RCS torque envelope                    <= 1.732051e-01 N m  val=1.600000e-01
-PROBE_METRICS: init_norm=0.945376116 deg/s damp=488.850 s
-PROBE_FINAL: xy=3.340656968e-05 rad/s  z_err=4.951802766e-10 rad/s
+4. HGA ELECTRICAL BORESIGHT
+------------------------------------------------------------------------------
+[PASS] S4-H01 boresight vector error                  <= 5.000000e-05 rad val=1.465000e-06
+[PASS] S4-H02 boresight X error                       <= 4.000000e-05 rad val=8.235185e-08
+[PASS] S4-H03 boresight Y error                       <= 4.000000e-05 rad val=1.462683e-06
+[PASS] S4-H04 quadratic fit RMS                       <= 2.000000e-02 dB val=7.914901e-03
+[PASS] S4-H05 quadratic fit maximum error             <= 4.000000e-02 dB val=1.711156e-02
+[PASS] S4-H06 design matrix rank                      in [6.000000e+00, 6.000000e+00] - val=6.000000e+00
+[PASS] S4-H07 Hessian maximum eigenvalue              <= -1.000000e+00 dB/rad^2 val=-4.359840e+05
+[PASS] S4-H08 fitted peak signal                      in [-8.405000e+01, -8.395000e+01] dBm val=-8.399973e+01
+[PASS] S4-H09 raster signal span                      >= 1.000000e+00 dB val=3.937939e+00
+HGA_TRUE_CENTER_MRAD: X=0.420000000 Y=-0.310000000
+HGA_FITTED_CENTER_MRAD: X=0.419917648 Y=-0.311462683
+HGA_METRICS: center_error=1.464999829e-06 rad fit_rms=7.914901450e-03 dB rank=6
 
 ------------------------------------------------------------------------------
-5. OCTAVE CROSS-CHECK
-Octave  : GNU Octave, version 6.4.0
-=== CASSINI STAGE 3 OCTAVE CROSSCHECK V3 ===
-[PASS] RW cone [deg] val=5.4735610317e+01 range=[5.4735500000e+01,5.4735700000e+01]
-[PASS] RW abs determinant val=1.0000000000e+00 range=[9.9999900000e-01,1.0000010000e+00]
-[PASS] RW inertia [kg m2] val=1.2732395447e-01 range=[1.2730000000e-01,1.2740000000e-01]
-[PASS] EGA tau [s] val=3.6000000000e-02 range=[3.4000000000e-02,3.8000000000e-02]
-[PASS] High-g slosh [Hz] val=9.0000000000e-02 range=[5.0000000000e-02,1.4000000000e-01]
-[PASS] MAG flex [Hz] val=7.0000000000e-01 range=[6.8600000000e-01,7.1400000000e-01]
-[PASS] Probe mass [kg] val=3.2000000000e+02 range=[3.1900000000e+02,3.2100000000e+02]
-[PASS] Probe separation [m/s] val=3.9000000000e-01 range=[3.8000000000e-01,4.0000000000e-01]
-[PASS] Probe spin [rpm] val=8.1000000000e+00 range=[8.0000000000e+00,8.2000000000e+00]
-[PASS] Python BOB peak [rad] val=2.0002596166e-03 range=[0.0000000000e+00,2.2400000000e-03]
-[PASS] Python RWAC final [rad] val=5.6146485075e-08 range=[0.0000000000e+00,3.0000000000e-05]
-[PASS] Python RWAC max rate [rad/s] val=1.4415908158e-03 range=[0.0000000000e+00,2.6179938780e-03]
-[PASS] Python wheel torque [Nm] val=9.7026161625e-02 range=[0.0000000000e+00,1.0000000000e-01]
-[PASS] Python RWAC settle [s] val=3.0000000000e+02 range=[3.0000000000e+02,4.0000000000e+02]
-[PASS] Probe initial rate [deg/s] val=9.4537611563e-01 range=[9.3000000000e-01,9.7000000000e-01]
-[PASS] Probe detumble epoch [s] val=4.8885000000e+02 range=[3.0000000000e+02,9.6000000000e+02]
-[PASS] Probe final XY rate [rad/s] val=3.3406569677e-05 range=[0.0000000000e+00,1.7453292520e-04]
-[PASS] Probe final Z error [rad/s] val=4.9518027656e-10 range=[0.0000000000e+00,2.0000000000e-04]
-=== STAGE3 OCTAVE SUMMARY passed=18 failed=0 ===
+5. GNU OCTAVE CROSS-CHECK
+------------------------------------------------------------------------------
+Octave : GNU Octave, version 6.4.0
+=== CASSINI STAGE 4 OCTAVE CROSSCHECK ===
+[PASS] Quiet sigma X [rad] val=1.2006646457e-05 range=[1.0000000000e-05,1.4000000000e-05]
+[PASS] Quiet sigma Y [rad] val=3.0030211167e-06 range=[2.0000000000e-06,4.0000000000e-06]
+[PASS] Quiet sigma Z [rad] val=3.0030211167e-06 range=[2.0000000000e-06,4.0000000000e-06]
+[PASS] Spin sigma X [rad] val=1.1999999185e-04 range=[1.1000000000e-04,1.3000000000e-04]
+[PASS] Spin sigma Y [rad] val=2.9999997964e-05 range=[2.5000000000e-05,3.5000000000e-05]
+[PASS] Spin sigma Z [rad] val=2.9999997964e-05 range=[2.5000000000e-05,3.5000000000e-05]
+[PASS] Post-spin sigma Z [rad] val=5.0003003259e-06 range=[4.0000000000e-06,6.0000000000e-06]
+[PASS] SID final error [rad] val=3.1719979161e-07 range=[0.0000000000e+00,5.0000000000e-06]
+[PASS] Titan density RMS relative error val=6.3439747621e-03 range=[0.0000000000e+00,1.2000000000e-02]
+[PASS] Titan torque closure val=1.4171122524e-16 range=[0.0000000000e+00,1.0000000000e-12]
+[PASS] Titan CD val=2.1000000000e+00 range=[2.0000000000e+00,2.2000000000e+00]
+[PASS] HGA center error [rad] val=1.4649998289e-06 range=[0.0000000000e+00,5.0000000000e-05]
+[PASS] HGA fit RMS [dB] val=7.9149014499e-03 range=[0.0000000000e+00,2.0000000000e-02]
+[PASS] HGA design rank val=6.0000000000e+00 range=[6.0000000000e+00,6.0000000000e+00]
+=== STAGE4 OCTAVE SUMMARY passed=14 failed=0 ===
 OCTAVE_EXIT_CODE=0
-[PASS] S3-X01 Octave found                           in [1.000000e+00, 1.000000e+00]   val=1.000000e+00
-[PASS] S3-X02 Octave exit                            in [0.000000e+00, 0.000000e+00]   val=0.000000e+00
-[PASS] S3-X03 Octave failures                        in [0.000000e+00, 0.000000e+00]   val=0.000000e+00
+[PASS] S4-X01 Octave executable                       in [1.000000e+00, 1.000000e+00] - val=1.000000e+00
+[PASS] S4-X02 Octave exit status                      in [0.000000e+00, 0.000000e+00] - val=0.000000e+00
+[PASS] S4-X03 Octave failed assertions                in [0.000000e+00, 0.000000e+00] count val=0.000000e+00
 
 ------------------------------------------------------------------------------
-6. FILE GATES
-[PASS] S3-FILE data/stage3_bob.csv                   >= 1.000000e+02 bytes  val=3.490255e+06
-[PASS] S3-FILE data/stage3_probe_release.csv         >= 1.000000e+02 bytes  val=4.104890e+06
-[PASS] S3-FILE data/stage3_rwac.csv                  >= 1.000000e+02 bytes  val=2.938303e+06
-[PASS] S3-FILE data/stage3_tvc.csv                   >= 1.000000e+02 bytes  val=1.564915e+07
-[PASS] S3-FILE data/stage3_tvc_actuator_step.csv     >= 1.000000e+02 bytes  val=5.915000e+03
-[PASS] S3-FILE figures/stage3_bob.png                >= 1.000000e+02 bytes  val=1.236210e+05
-[PASS] S3-FILE figures/stage3_probe_release.png      >= 1.000000e+02 bytes  val=1.353030e+05
-[PASS] S3-FILE figures/stage3_rwac.png               >= 1.000000e+02 bytes  val=1.683210e+05
-[PASS] S3-FILE figures/stage3_tvc.png                >= 1.000000e+02 bytes  val=2.365340e+05
+6. OUTPUT FILE GATES
+------------------------------------------------------------------------------
+[PASS] S4-FILE data/stage4_estimator.csv              >= 1.000000e+02 bytes val=2.412228e+06
+[PASS] S4-FILE data/stage4_sid_suspension.csv         >= 1.000000e+02 bytes val=5.570770e+05
+[PASS] S4-FILE data/stage4_titan_density.csv          >= 1.000000e+02 bytes val=6.231950e+05
+[PASS] S4-FILE data/stage4_hga_calibration.csv        >= 1.000000e+02 bytes val=5.278200e+04
+[PASS] S4-FILE figures/stage4_estimator.png           >= 1.000000e+02 bytes val=1.135050e+05
+[PASS] S4-FILE figures/stage4_sid_suspension.png      >= 1.000000e+02 bytes val=2.789680e+05
+[PASS] S4-FILE figures/stage4_titan_density.png       >= 1.000000e+02 bytes val=2.031300e+05
+[PASS] S4-FILE figures/stage4_hga_calibration.png     >= 1.000000e+02 bytes val=1.410850e+05
 
 ==============================================================================
-7. VERDICT
+7. STAGE 4 VERDICT
 ==============================================================================
-PYTHON_AND_FILE_GATES_PASSED=39
-PYTHON_AND_FILE_GATES_FAILED=0
-OCTAVE_ASSERTIONS_PASSED=18
+PYTHON_AND_FILE_GATES_PASSED=48
+PYTHON_AND_FILE_GATES_FAILED=1
+OCTAVE_ASSERTIONS_PASSED=14
 OCTAVE_ASSERTIONS_FAILED=0
 
-RESULT: PASS
-GATES_PASSED: 39/39
-STAGE3_RESULT: PASS
-NEXT_AUTHORIZED_STAGE: STAGE4_ESTIMATOR_TITAN_HGA
+RESULT: FAIL_STAGE4_GATES
+GATES_PASSED: 48/49
+STAGE4_RESULT: FAIL
+NEXT_AUTHORIZED_STAGE: NONE
 
 Evidence note:
-Probe gates follow paper text: 300 s inhibit, ~16 min recovery,
-X/Y rates < 0.01 deg/s, Z near protection spin -3.666 mrad/s.
-No point-by-point curve comparison (no digitizable source figure).
+Estimator gates use the representative uncertainty values reported in the Cassini flight-performance paper.
+Titan density and HGA cases validate published model forms, physical invariants and parameter-recovery consistency.
+No pointwise agreement with unavailable original telemetry or raster samples is claimed.
+This driver did not execute Stage 5.
 ==============================================================================
