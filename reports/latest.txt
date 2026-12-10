@@ -1,8 +1,8 @@
 ==============================================================================
 CASSINI AACS REPRODUCTION - STAGE 6
 ==============================================================================
-Driver    : run_stage12.py
-Started   : 2026-12-10 03:36:41 UTC
+Driver    : run_stage13.py
+Started   : 2026-12-10 04:02:42 UTC
 Python    : 3.11.18
 NumPy     : 2.4.6
 MPL       : 3.11.2
@@ -51,15 +51,15 @@ CMT_DYNAMIC: stop_worst=24.614911 deg stop_escape=12.965157 deg paper=24.6 obser
 ------------------------------------------------------------------------------
 3. CMT SMOOTHNESS CHECK
 ------------------------------------------------------------------------------
-[PASS] S6-M01 32-bit 1% violations                      >= 1.000000e+00 count val=1.126500e+04
-[FAIL] S6-M02 32-bit 10% violations                     in [0.000000e+00, 0.000000e+00] count val=3.934000e+03
+[PASS] S6-M01 32-bit 1% violations                      >= 1.000000e+00 count val=1.126600e+04
+[FAIL] S6-M02 32-bit 10% violations                     in [0.000000e+00, 0.000000e+00] count val=3.933000e+03
 [FAIL] S6-M03 48-bit 1% violations                      in [0.000000e+00, 0.000000e+00] count val=1.126600e+04
 [FAIL] S6-M04 48-bit 10% violations                     in [0.000000e+00, 0.000000e+00] count val=3.933000e+03
 [PASS] S6-M05 word length noise ratio                   >= 1.000000e+04 - val=6.554518e+04
 [PASS] S6-M06 flight false alarm count                  in [5.000000e+00, 5.000000e+00] events val=5.000000e+00
 [PASS] S6-M07 recorded alarm dates                      in [5.000000e+00, 5.000000e+00] dates val=5.000000e+00
 [PASS] S6-M08 criterion relaxation ratio                in [9.990000e+00, 1.001000e+01] - val=1.000000e+01
-CMT_SMOOTH: v32_1pct=11265 v32_10pct=3934 v48_1pct=11266 v48_10pct=3933 ratio=6.555e+04
+CMT_SMOOTH: v32_1pct=11266 v32_10pct=3933 v48_1pct=11266 v48_10pct=3933 ratio=6.555e+04
 
 ------------------------------------------------------------------------------
 4. CMT GEOMETRIC CONSTRAINT
@@ -93,19 +93,67 @@ MONITOR_METRICS: triggers=1 trigger_time=501.375000 s hwm=9.589091991e-04 rad
 ------------------------------------------------------------------------------
 6. GNU OCTAVE CROSS-CHECK
 ------------------------------------------------------------------------------
-RESULT: FAIL_DRIVER_EXCEPTION
-GATES_PASSED: 0/0
+Octave : GNU Octave, version 6.4.0
+=== CASSINI STAGE 6 OCTAVE CROSSCHECK ===
+[PASS] Parity coefficient K1 val=5.7735026919e-01 range=[5.7735020000e-01,5.7735030000e-01]
+[PASS] Parity coefficient K4 val=1.0000000000e+00 range=[9.9999900000e-01,1.0000010000e+00]
+[PASS] A4 cone angle [deg] val=5.4735610317e+01 range=[5.4735500000e+01,5.4735700000e+01]
+[PASS] Old IPV persistence [s] val=1.0000000000e+00 range=[9.9900000000e-01,1.0010000000e+00]
+[PASS] New IPV persistence [s] val=1.5000000000e+00 range=[1.4990000000e+00,1.5010000000e+00]
+[PASS] Persistence margin ratio val=4.0000000000e+00 range=[3.9900000000e+00,4.0100000000e+00]
+[PASS] Stop distance worst axis [deg] val=2.4614911456e+01 range=[2.4400000000e+01,2.4800000000e+01]
+[PASS] Stop distance escape axis [deg] val=1.2965156620e+01 range=[1.2800000000e+01,1.3300000000e+01]
+[PASS] Conservatism reduction [deg] val=1.1649754837e+01 range=[1.1000000000e+01,1.2000000000e+01]
+[PASS] POSX_SUN cone [deg] val=8.3000000000e+01 range=[8.2990000000e+01,8.3010000000e+01]
+[PASS] NEGY_SUN cone [deg] val=1.2000000000e+01 range=[1.1990000000e+01,1.2010000000e+01]
+[PASS] Ideal parity residual [rad/s] val=4.3368086899e-19 range=[0.0000000000e+00,1.0000000000e-18]
+[PASS] Sense axis orthogonality error val=0.0000000000e+00 range=[0.0000000000e+00,1.0000000000e-15]
+[PASS] Fault persistence run [RTI] val=6.0000000000e+01 range=[1.2000000000e+01,6.0000000000e+01]
+[PASS] SET persistence run [RTI] val=3.0000000000e+00 range=[1.0000000000e+00,1.1000000000e+01]
+[PASS] Stop distance paper error [deg] val=1.4911456340e-02 range=[0.0000000000e+00,2.0000000000e-01]
+[PASS] Trigger distance error [deg] val=1.7149114563e+00 range=[0.0000000000e+00,2.0000000000e+00]
+[PASS] 32-bit 1pct violations val=1.1266000000e+04 range=[1.0000000000e+00,1.0000000000e+09]
+[FAIL] 48-bit 10pct violations val=3.9330000000e+03 range=[0.0000000000e+00,0.0000000000e+00]
+[PASS] POSX fraction error val=0.0000000000e+00 range=[0.0000000000e+00,5.0000000000e-03]
+[PASS] NEGY fraction error val=0.0000000000e+00 range=[0.0000000000e+00,5.0000000000e-03]
+[PASS] Monitor trigger count val=1.0000000000e+00 range=[1.0000000000e+00,1.0000000000e+00]
+[PASS] Monitor trigger time error [s] val=0.0000000000e+00 range=[0.0000000000e+00,1.0000000000e-09]
+=== STAGE6 OCTAVE SUMMARY passed=22 failed=1 ===
+OCTAVE_EXIT_CODE=1
+[PASS] S6-X01 Octave executable                         in [1.000000e+00, 1.000000e+00] - val=1.000000e+00
+[FAIL] S6-X02 Octave exit status                        in [0.000000e+00, 0.000000e+00] - val=1.000000e+00
+[FAIL] S6-X03 Octave failed assertions                  in [0.000000e+00, 0.000000e+00] count val=1.000000e+00
+
+------------------------------------------------------------------------------
+7. OUTPUT FILE GATES
+------------------------------------------------------------------------------
+[PASS] S6-FILE data/stage6_ipv.csv                      >= 1.000000e+02 bytes val=3.900930e+05
+[PASS] S6-FILE data/stage6_cmt_dynamic.csv              >= 1.000000e+02 bytes val=2.330100e+04
+[PASS] S6-FILE data/stage6_cmt_smoothness.csv           >= 1.000000e+02 bytes val=1.151983e+06
+[PASS] S6-FILE data/stage6_cmt_geometric.csv            >= 1.000000e+02 bytes val=2.088530e+05
+[PASS] S6-FILE data/stage6_error_monitor.csv            >= 1.000000e+02 bytes val=4.620400e+05
+[PASS] S6-FILE figures/stage6_ipv.png                   >= 1.000000e+02 bytes val=1.792180e+05
+[PASS] S6-FILE figures/stage6_cmt_dynamic.png           >= 1.000000e+02 bytes val=1.192570e+05
+[PASS] S6-FILE figures/stage6_cmt_smoothness.png        >= 1.000000e+02 bytes val=9.006200e+04
+[PASS] S6-FILE figures/stage6_cmt_geometric.png         >= 1.000000e+02 bytes val=1.584500e+05
+[PASS] S6-FILE figures/stage6_error_monitor.png         >= 1.000000e+02 bytes val=1.244700e+05
+
+==============================================================================
+8. STAGE 6 VERDICT
+==============================================================================
+PYTHON_AND_FILE_GATES_PASSED=63
+PYTHON_AND_FILE_GATES_FAILED=5
+OCTAVE_ASSERTIONS_PASSED=22
+OCTAVE_ASSERTIONS_FAILED=1
+
+RESULT: FAIL_STAGE6_GATES
+GATES_PASSED: 63/68
 STAGE6_RESULT: FAIL
 NEXT_AUTHORIZED_STAGE: NONE
-ERROR_FIRST_LINE: UnicodeEncodeError: 'ascii' codec can't encode characters in position 447-456: ordinal not in range(128)
-Traceback (most recent call last):
-  File "/home/runner/work/cassini-repro/cassini-repro/run_stage12.py", line 1746, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/home/runner/work/cassini-repro/cassini-repro/run_stage12.py", line 1624, in main
-    oct_script = write_octave_crosscheck({
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/cassini-repro/cassini-repro/run_stage12.py", line 1133, in write_octave_crosscheck
-    fh.write("\n".join(lines) + "\n")
-UnicodeEncodeError: 'ascii' codec can't encode characters in position 447-456: ordinal not in range(128)
+ERROR_FIRST_LINE: [FAIL] S6-M02 32-bit 10% violations                     in [0.000000e+00, 0.000000e+00] count val=3.933000e+03
 
+Evidence note:
+Parity coefficients, persistence limits, stopping-distance formula, constraint cone angles and violation counts are numerical values reported in the paper.
+Monitor time histories are deterministic surrogates that exercise the published trigger logic; original telemetry samples are unavailable.
+No subsequent stage was executed by this driver.
+==============================================================================
