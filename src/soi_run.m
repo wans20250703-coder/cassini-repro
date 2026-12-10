@@ -20,7 +20,7 @@ for k = 2:n
     m_new = m_old - p.mdot_me * dt;
 
     if m_new <= 0.0
-        error('soi_run:mass', 'SOI mass became non-positive.');
+        error('´íÎó£ºsoi_run:mass', '´íÎó£ºSOI mass became non-positive.');
     end
 
     dv(k) = dv(k-1) + p.ve_me * log(m_old / m_new);

@@ -103,5 +103,5 @@ legend('MAG boom 0.7 Hz', 'RPWS 0.13 Hz', 'Slosh 0.09 Hz');
 print(f3, fullfile(figdir, 'stage2_modes.png'), '-dpng', '-r200');
 close(f3);
 
-fprintf('PLOT_STAGE2_OK files=3\n');
+fprintf('–≈œ¢£∫PLOT_STAGE2_OK files=3\n');
 end

@@ -5,7 +5,7 @@ p = cas_prm();
 npass = 0;
 nfail = 0;
 
-fprintf('=== CASSINI STAGE 2 OCTAVE REGRESSION ===\n');
+fprintf('信息：=== CASSINI STAGE 2 OCTAVE REGRESSION ===\n');
 
     function check(name, value, limit, mode)
         ok = false;
@@ -30,7 +30,7 @@ fprintf('=== CASSINI STAGE 2 OCTAVE REGRESSION ===\n');
             tag = 'FAIL';
         end
 
-        fprintf('[%s] %-38s value=% .10e limit=% .10e mode=%s\n', ...
+        fprintf('信息：[%s] %-38s value=% .10e limit=% .10e mode=%s\n', ...
                 tag, name, value, limit, mode);
     end
 
@@ -127,5 +127,5 @@ Hs = abs(str_mode(f, 0.09, 0.10));
 check('G7 slosh lower bound', f(is), p.slosh_lo, 'ge');
 check('G7 slosh upper bound', f(is), p.slosh_hi, 'le');
 
-fprintf('=== STAGE2 SUMMARY passed=%d failed=%d ===\n', npass, nfail);
+fprintf('信息：=== STAGE2 SUMMARY passed=%d failed=%d ===\n', npass, nfail);
 end

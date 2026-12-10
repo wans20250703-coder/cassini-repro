@@ -3,7 +3,7 @@ function q = q_nrm(q)
 
 n = sqrt(sum(q .* q));
 if n <= eps
-    error('q_nrm:zero', 'Zero quaternion cannot be normalized.');
+    error('´íÎó£ºq_nrm:zero', '´íÎó£ºZero quaternion cannot be normalized.');
 end
 q = q / n;
 end

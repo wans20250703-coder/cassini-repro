@@ -2,7 +2,7 @@
 卡西尼 AACS 复现工程：Stage 7 最终集成与整理
 ==============================================================================
 驱动文件：run_stage16.py
-开始时间：2026-12-10 05:08:18 UTC
+开始时间：2026-12-10 05:19:12 UTC
 前置条件：Stage 6 已通过 68/68 门禁
 范围：最终整理、全阶段回归和输出一致性检查
 
@@ -93,7 +93,7 @@ STAGE6：run_stage15.py exit=0 marker=True count=True
 [PASS] S7-N06 data/stage2_tvc_bode.csv              CSV数值摘要与整理前完全一致 val=一致
 [PASS] S7-N07 data/stage3_bob.csv                   CSV数值摘要与整理前完全一致 val=一致
 [PASS] S7-N08 data/stage3_probe_release.csv         CSV数值摘要与整理前完全一致 val=一致
-[FAIL] S7-N09 data/stage3_rwac.csv                  CSV数值摘要与整理前完全一致 val=不一致
+[PASS] S7-N09 data/stage3_rwac.csv                  CSV数值摘要与整理前完全一致 val=一致
 [PASS] S7-N10 data/stage3_tvc.csv                   CSV数值摘要与整理前完全一致 val=一致
 [PASS] S7-N11 data/stage3_tvc_actuator_step.csv     CSV数值摘要与整理前完全一致 val=一致
 [PASS] S7-N12 data/stage4_estimator.csv             CSV数值摘要与整理前完全一致 val=一致
@@ -157,7 +157,7 @@ STAGE6：run_stage15.py exit=0 marker=True count=True
 [PASS] S7-J05 src/q_mul.m 命名                        超长工程标识符数为0 val=0
 [PASS] S7-E06 src/q_nrm.m 编码                        GBK/CP936无损回读 val=GBK=True 回读=True
 [PASS] S7-H06 src/q_nrm.m 注释                        英文注释数为0 val=0
-[FAIL] S7-I06 src/q_nrm.m 提示                        非中文程序提示数为0 val=2
+[PASS] S7-I06 src/q_nrm.m 提示                        非中文程序提示数为0 val=0
 [PASS] S7-J06 src/q_nrm.m 命名                        超长工程标识符数为0 val=0
 [PASS] S7-E07 src/rk4_q.m 编码                        GBK/CP936无损回读 val=GBK=True 回读=True
 [PASS] S7-H07 src/rk4_q.m 注释                        英文注释数为0 val=0
@@ -169,7 +169,7 @@ STAGE6：run_stage15.py exit=0 marker=True count=True
 [PASS] S7-J08 src/rw_geo.m 命名                       超长工程标识符数为0 val=0
 [PASS] S7-E09 src/soi_run.m 编码                      GBK/CP936无损回读 val=GBK=True 回读=True
 [PASS] S7-H09 src/soi_run.m 注释                      英文注释数为0 val=0
-[FAIL] S7-I09 src/soi_run.m 提示                      非中文程序提示数为0 val=2
+[PASS] S7-I09 src/soi_run.m 提示                      非中文程序提示数为0 val=0
 [PASS] S7-J09 src/soi_run.m 命名                      超长工程标识符数为0 val=0
 [PASS] S7-E10 src/str_mode.m 编码                     GBK/CP936无损回读 val=GBK=True 回读=True
 [PASS] S7-H10 src/str_mode.m 注释                     英文注释数为0 val=0
@@ -177,28 +177,27 @@ STAGE6：run_stage15.py exit=0 marker=True count=True
 [PASS] S7-J10 src/str_mode.m 命名                     超长工程标识符数为0 val=0
 [PASS] S7-E11 tests/run_stage2_tests.m 编码           GBK/CP936无损回读 val=GBK=True 回读=True
 [PASS] S7-H11 tests/run_stage2_tests.m 注释           英文注释数为0 val=0
-[FAIL] S7-I11 tests/run_stage2_tests.m 提示           非中文程序提示数为0 val=2
+[PASS] S7-I11 tests/run_stage2_tests.m 提示           非中文程序提示数为0 val=0
 [PASS] S7-J11 tests/run_stage2_tests.m 命名           超长工程标识符数为0 val=0
 [PASS] S7-E12 scripts/plot_stage2.m 编码              GBK/CP936无损回读 val=GBK=True 回读=True
 [PASS] S7-H12 scripts/plot_stage2.m 注释              英文注释数为0 val=0
-[FAIL] S7-I12 scripts/plot_stage2.m 提示              非中文程序提示数为0 val=1
+[PASS] S7-I12 scripts/plot_stage2.m 提示              非中文程序提示数为0 val=0
 [PASS] S7-J12 scripts/plot_stage2.m 命名              超长工程标识符数为0 val=0
 [PASS] S7-E13 scripts/run_all_stage2.m 编码           GBK/CP936无损回读 val=GBK=True 回读=True
 [PASS] S7-H13 scripts/run_all_stage2.m 注释           英文注释数为0 val=0
-[FAIL] S7-I13 scripts/run_all_stage2.m 提示           非中文程序提示数为0 val=4
+[PASS] S7-I13 scripts/run_all_stage2.m 提示           非中文程序提示数为0 val=0
 [PASS] S7-J13 scripts/run_all_stage2.m 命名           超长工程标识符数为0 val=0
-[PASS] S7-Z01 最终清单                                  reports/stage7_manifest.csv不少于100字节 val=14827
+[PASS] S7-Z01 最终清单                                  reports/stage7_manifest.csv不少于100字节 val=14820
 
 ==============================================================================
 6. Stage 7 最终结论
 ==============================================================================
-PYTHON_GATES_PASSED=152
-PYTHON_GATES_FAILED=6
-RESULT: FAIL_STAGE7_GATES
-GATES_PASSED: 152/158
-STAGE7_RESULT: FAIL
-NEXT_AUTHORIZED_STAGE: NONE
-ERROR_FIRST_LINE: [FAIL] S7-N09 data/stage3_rwac.csv                  CSV数值摘要与整理前完全一致 val=不一致
+PYTHON_GATES_PASSED=158
+PYTHON_GATES_FAILED=0
+RESULT: PASS
+GATES_PASSED: 158/158
+STAGE7_RESULT: PASS
+NEXT_AUTHORIZED_STAGE: ALL_STAGES_DONE
 
 最终清单：reports/stage7_manifest.csv
 只有 reports/latest.txt 实际显示 STAGE7_RESULT: PASS 和 NEXT_AUTHORIZED_STAGE: ALL_STAGES_DONE，才视为全部阶段完成。

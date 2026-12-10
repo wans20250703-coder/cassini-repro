@@ -9,13 +9,13 @@ addpath(fullfile(root, 'src'));
 addpath(fullfile(root, 'tests'));
 addpath(fullfile(root, 'scripts'));
 
-fprintf('Cassini AACS Stage 2 fixed run\n');
+fprintf('信息：Cassini AACS Stage 2 fixed run\n');
 
 if exist('OCTAVE_VERSION', 'builtin')
-    fprintf('Engine: GNU Octave %s\n', OCTAVE_VERSION);
+    fprintf('信息：Engine: GNU Octave %s\n', OCTAVE_VERSION);
 else
     vv = ver('MATLAB');
-    fprintf('Engine: MATLAB %s\n', vv.Version);
+    fprintf('信息：Engine: MATLAB %s\n', vv.Version);
 end
 
 nfail = run_stage2_tests();
@@ -23,7 +23,7 @@ nfail = run_stage2_tests();
 try
     plot_stage2();
 catch err
-    fprintf('PLOT_STAGE2_WARNING: %s\n', err.message);
+    fprintf('信息：PLOT_STAGE2_WARNING: %s\n', err.message);
 end
 
 if exist('OCTAVE_VERSION', 'builtin')
