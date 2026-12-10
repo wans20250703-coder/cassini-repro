@@ -1,204 +1,36 @@
 ==============================================================================
-卡西尼 AACS 复现工程：Stage 7 最终集成与整理
+卡西尼 AACS 复现工程：最终整理版入口（UTF-8 提交版）
 ==============================================================================
-驱动文件：run_stage16.py
-开始时间：2026-12-10 05:19:12 UTC
-前置条件：Stage 6 已通过 68/68 门禁
-范围：最终整理、全阶段回归和输出一致性检查
-
-------------------------------------------------------------------------------
-1. 前置驱动和输出文件检查
-------------------------------------------------------------------------------
-[PASS] S7-P01 run_stage3.py                         文件存在且不少于100字节 val=23591
-[PASS] S7-P02 run_stage7.py                         文件存在且不少于100字节 val=18297
-[PASS] S7-P03 run_stage9.py                         文件存在且不少于100字节 val=3646
-[PASS] S7-P04 run_stage11.py                        文件存在且不少于100字节 val=4856
-[PASS] S7-P05 run_stage15.py                        文件存在且不少于100字节 val=5518
-[PASS] S7-D01 stage2_bob_bode.csv                   数据文件存在且不少于100字节 val=66769
-[PASS] S7-D02 stage2_modes.csv                      数据文件存在且不少于100字节 val=380868
-[PASS] S7-D03 stage2_rcsdv_bode.csv                 数据文件存在且不少于100字节 val=65639
-[PASS] S7-D04 stage2_rwac_bode.csv                  数据文件存在且不少于100字节 val=67219
-[PASS] S7-D05 stage2_soi.csv                        数据文件存在且不少于100字节 val=233800
-[PASS] S7-D06 stage2_tvc_bode.csv                   数据文件存在且不少于100字节 val=70265
-[PASS] S7-D07 stage3_bob.csv                        数据文件存在且不少于100字节 val=3490255
-[PASS] S7-D08 stage3_probe_release.csv              数据文件存在且不少于100字节 val=4104890
-[PASS] S7-D09 stage3_rwac.csv                       数据文件存在且不少于100字节 val=2938303
-[PASS] S7-D10 stage3_tvc.csv                        数据文件存在且不少于100字节 val=15649148
-[PASS] S7-D11 stage3_tvc_actuator_step.csv          数据文件存在且不少于100字节 val=5915
-[PASS] S7-D12 stage4_estimator.csv                  数据文件存在且不少于100字节 val=2412228
-[PASS] S7-D13 stage4_hga_calibration.csv            数据文件存在且不少于100字节 val=52782
-[PASS] S7-D14 stage4_sid_suspension.csv             数据文件存在且不少于100字节 val=557077
-[PASS] S7-D15 stage4_titan_density.csv              数据文件存在且不少于100字节 val=623195
-[PASS] S7-D16 stage5_consumables.csv                数据文件存在且不少于100字节 val=1047
-[PASS] S7-D17 stage5_gwe_torque.csv                 数据文件存在且不少于100字节 val=55416
-[PASS] S7-D18 stage5_radiation_set.csv              数据文件存在且不少于100字节 val=480124
-[PASS] S7-D19 stage5_radiation_torque.csv           数据文件存在且不少于100字节 val=87501
-[PASS] S7-D20 stage5_thermal.csv                    数据文件存在且不少于100字节 val=1821
-[PASS] S7-D21 stage6_cmt_dynamic.csv                数据文件存在且不少于100字节 val=23301
-[PASS] S7-D22 stage6_cmt_geometric.csv              数据文件存在且不少于100字节 val=208853
-[PASS] S7-D23 stage6_cmt_smoothness.csv             数据文件存在且不少于100字节 val=1151983
-[PASS] S7-D24 stage6_error_monitor.csv              数据文件存在且不少于100字节 val=462040
-[PASS] S7-D25 stage6_ipv.csv                        数据文件存在且不少于100字节 val=390093
-[PASS] S7-F01 stage2_loop_baselines.png             曲线文件存在且不少于100字节 val=42863
-[PASS] S7-F02 stage2_modes.png                      曲线文件存在且不少于100字节 val=33612
-[PASS] S7-F03 stage2_soi.png                        曲线文件存在且不少于100字节 val=44972
-[PASS] S7-F04 stage3_bob.png                        曲线文件存在且不少于100字节 val=123621
-[PASS] S7-F05 stage3_probe_release.png              曲线文件存在且不少于100字节 val=135303
-[PASS] S7-F06 stage3_rwac.png                       曲线文件存在且不少于100字节 val=168321
-[PASS] S7-F07 stage3_tvc.png                        曲线文件存在且不少于100字节 val=236534
-[PASS] S7-F08 stage4_estimator.png                  曲线文件存在且不少于100字节 val=113505
-[PASS] S7-F09 stage4_hga_calibration.png            曲线文件存在且不少于100字节 val=141085
-[PASS] S7-F10 stage4_sid_suspension.png             曲线文件存在且不少于100字节 val=278968
-[PASS] S7-F11 stage4_titan_density.png              曲线文件存在且不少于100字节 val=201921
-[PASS] S7-F12 stage5_consumables.png                曲线文件存在且不少于100字节 val=98049
-[PASS] S7-F13 stage5_gwe_torque.png                 曲线文件存在且不少于100字节 val=152017
-[PASS] S7-F14 stage5_radiation_set.png              曲线文件存在且不少于100字节 val=69831
-[PASS] S7-F15 stage5_radiation_torque.png           曲线文件存在且不少于100字节 val=133238
-[PASS] S7-F16 stage5_thermal.png                    曲线文件存在且不少于100字节 val=106122
-[PASS] S7-F17 stage6_cmt_dynamic.png                曲线文件存在且不少于100字节 val=114021
-[PASS] S7-F18 stage6_cmt_geometric.png              曲线文件存在且不少于100字节 val=150842
-[PASS] S7-F19 stage6_cmt_smoothness.png             曲线文件存在且不少于100字节 val=112254
-[PASS] S7-F20 stage6_error_monitor.png              曲线文件存在且不少于100字节 val=119470
-[PASS] S7-F21 stage6_ipv.png                        曲线文件存在且不少于100字节 val=175300
-[PASS] S7-B01 CSV基线数量                               等于25 val=25
-[PASS] S7-B02 文件基线数量                                等于46 val=46
-
-------------------------------------------------------------------------------
-2. 核心 MATLAB 文件整理
-------------------------------------------------------------------------------
-[PASS] S7-C01 整理文件数量                                等于13 val=13
-
-------------------------------------------------------------------------------
-3. Stage 2 至 Stage 6 完整回归
-------------------------------------------------------------------------------
-STAGE2：GNU Octave, version 6.4.0; 38/38; exit=0
-[PASS] S7-R01 STAGE2                                阶段完整回归通过 val=GNU Octave, version 6.4.0; 38/38; exit=0
-STAGE3：run_stage7.py exit=0 marker=True count=True
-[PASS] S7-R02 STAGE3                                阶段完整回归通过 val=run_stage7.py exit=0 marker=True count=True
-STAGE4：run_stage9.py exit=0 marker=True count=True
-[PASS] S7-R03 STAGE4                                阶段完整回归通过 val=run_stage9.py exit=0 marker=True count=True
-STAGE5：run_stage11.py exit=0 marker=True count=True
-[PASS] S7-R04 STAGE5                                阶段完整回归通过 val=run_stage11.py exit=0 marker=True count=True
-STAGE6：run_stage15.py exit=0 marker=True count=True
-[PASS] S7-R05 STAGE6                                阶段完整回归通过 val=run_stage15.py exit=0 marker=True count=True
-
-------------------------------------------------------------------------------
-4. 数值和曲线一致性
-------------------------------------------------------------------------------
-[PASS] S7-N01 data/stage2_bob_bode.csv              CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N02 data/stage2_modes.csv                 CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N03 data/stage2_rcsdv_bode.csv            CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N04 data/stage2_rwac_bode.csv             CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N05 data/stage2_soi.csv                   CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N06 data/stage2_tvc_bode.csv              CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N07 data/stage3_bob.csv                   CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N08 data/stage3_probe_release.csv         CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N09 data/stage3_rwac.csv                  CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N10 data/stage3_tvc.csv                   CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N11 data/stage3_tvc_actuator_step.csv     CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N12 data/stage4_estimator.csv             CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N13 data/stage4_hga_calibration.csv       CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N14 data/stage4_sid_suspension.csv        CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N15 data/stage4_titan_density.csv         CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N16 data/stage5_consumables.csv           CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N17 data/stage5_gwe_torque.csv            CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N18 data/stage5_radiation_set.csv         CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N19 data/stage5_radiation_torque.csv      CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N20 data/stage5_thermal.csv               CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N21 data/stage6_cmt_dynamic.csv           CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N22 data/stage6_cmt_geometric.csv         CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N23 data/stage6_cmt_smoothness.csv        CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N24 data/stage6_error_monitor.csv         CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-N25 data/stage6_ipv.csv                   CSV数值摘要与整理前完全一致 val=一致
-[PASS] S7-G01 figures/stage2_loop_baselines.png     PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G02 figures/stage2_modes.png              PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G03 figures/stage2_soi.png                PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G04 figures/stage3_bob.png                PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G05 figures/stage3_probe_release.png      PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G06 figures/stage3_rwac.png               PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G07 figures/stage3_tvc.png                PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G08 figures/stage4_estimator.png          PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G09 figures/stage4_hga_calibration.png    PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G10 figures/stage4_sid_suspension.png     PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G11 figures/stage4_titan_density.png      PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G12 figures/stage5_consumables.png        PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G13 figures/stage5_gwe_torque.png         PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G14 figures/stage5_radiation_set.png      PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G15 figures/stage5_radiation_torque.png   PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G16 figures/stage5_thermal.png            PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G17 figures/stage6_cmt_dynamic.png        PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G18 figures/stage6_cmt_geometric.png      PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G19 figures/stage6_cmt_smoothness.png     PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G20 figures/stage6_error_monitor.png      PNG文件SHA256与整理前完全一致 val=一致
-[PASS] S7-G21 figures/stage6_ipv.png                PNG文件SHA256与整理前完全一致 val=一致
-
-------------------------------------------------------------------------------
-5. MATLAB 编码和中文规范审计
-------------------------------------------------------------------------------
-[PASS] S7-E01 src/cas_prm.m 编码                      GBK/CP936无损回读 val=GBK=True 回读=True
-[PASS] S7-H01 src/cas_prm.m 注释                      英文注释数为0 val=0
-[PASS] S7-I01 src/cas_prm.m 提示                      非中文程序提示数为0 val=0
-[PASS] S7-J01 src/cas_prm.m 命名                      超长工程标识符数为0 val=0
-[PASS] S7-E02 src/lp_rsp.m 编码                       GBK/CP936无损回读 val=GBK=True 回读=True
-[PASS] S7-H02 src/lp_rsp.m 注释                       英文注释数为0 val=0
-[PASS] S7-I02 src/lp_rsp.m 提示                       非中文程序提示数为0 val=0
-[PASS] S7-J02 src/lp_rsp.m 命名                       超长工程标识符数为0 val=0
-[PASS] S7-E03 src/q_dcm.m 编码                        GBK/CP936无损回读 val=GBK=True 回读=True
-[PASS] S7-H03 src/q_dcm.m 注释                        英文注释数为0 val=0
-[PASS] S7-I03 src/q_dcm.m 提示                        非中文程序提示数为0 val=0
-[PASS] S7-J03 src/q_dcm.m 命名                        超长工程标识符数为0 val=0
-[PASS] S7-E04 src/q_dot.m 编码                        GBK/CP936无损回读 val=GBK=True 回读=True
-[PASS] S7-H04 src/q_dot.m 注释                        英文注释数为0 val=0
-[PASS] S7-I04 src/q_dot.m 提示                        非中文程序提示数为0 val=0
-[PASS] S7-J04 src/q_dot.m 命名                        超长工程标识符数为0 val=0
-[PASS] S7-E05 src/q_mul.m 编码                        GBK/CP936无损回读 val=GBK=True 回读=True
-[PASS] S7-H05 src/q_mul.m 注释                        英文注释数为0 val=0
-[PASS] S7-I05 src/q_mul.m 提示                        非中文程序提示数为0 val=0
-[PASS] S7-J05 src/q_mul.m 命名                        超长工程标识符数为0 val=0
-[PASS] S7-E06 src/q_nrm.m 编码                        GBK/CP936无损回读 val=GBK=True 回读=True
-[PASS] S7-H06 src/q_nrm.m 注释                        英文注释数为0 val=0
-[PASS] S7-I06 src/q_nrm.m 提示                        非中文程序提示数为0 val=0
-[PASS] S7-J06 src/q_nrm.m 命名                        超长工程标识符数为0 val=0
-[PASS] S7-E07 src/rk4_q.m 编码                        GBK/CP936无损回读 val=GBK=True 回读=True
-[PASS] S7-H07 src/rk4_q.m 注释                        英文注释数为0 val=0
-[PASS] S7-I07 src/rk4_q.m 提示                        非中文程序提示数为0 val=0
-[PASS] S7-J07 src/rk4_q.m 命名                        超长工程标识符数为0 val=0
-[PASS] S7-E08 src/rw_geo.m 编码                       GBK/CP936无损回读 val=GBK=True 回读=True
-[PASS] S7-H08 src/rw_geo.m 注释                       英文注释数为0 val=0
-[PASS] S7-I08 src/rw_geo.m 提示                       非中文程序提示数为0 val=0
-[PASS] S7-J08 src/rw_geo.m 命名                       超长工程标识符数为0 val=0
-[PASS] S7-E09 src/soi_run.m 编码                      GBK/CP936无损回读 val=GBK=True 回读=True
-[PASS] S7-H09 src/soi_run.m 注释                      英文注释数为0 val=0
-[PASS] S7-I09 src/soi_run.m 提示                      非中文程序提示数为0 val=0
-[PASS] S7-J09 src/soi_run.m 命名                      超长工程标识符数为0 val=0
-[PASS] S7-E10 src/str_mode.m 编码                     GBK/CP936无损回读 val=GBK=True 回读=True
-[PASS] S7-H10 src/str_mode.m 注释                     英文注释数为0 val=0
-[PASS] S7-I10 src/str_mode.m 提示                     非中文程序提示数为0 val=0
-[PASS] S7-J10 src/str_mode.m 命名                     超长工程标识符数为0 val=0
-[PASS] S7-E11 tests/run_stage2_tests.m 编码           GBK/CP936无损回读 val=GBK=True 回读=True
-[PASS] S7-H11 tests/run_stage2_tests.m 注释           英文注释数为0 val=0
-[PASS] S7-I11 tests/run_stage2_tests.m 提示           非中文程序提示数为0 val=0
-[PASS] S7-J11 tests/run_stage2_tests.m 命名           超长工程标识符数为0 val=0
-[PASS] S7-E12 scripts/plot_stage2.m 编码              GBK/CP936无损回读 val=GBK=True 回读=True
-[PASS] S7-H12 scripts/plot_stage2.m 注释              英文注释数为0 val=0
-[PASS] S7-I12 scripts/plot_stage2.m 提示              非中文程序提示数为0 val=0
-[PASS] S7-J12 scripts/plot_stage2.m 命名              超长工程标识符数为0 val=0
-[PASS] S7-E13 scripts/run_all_stage2.m 编码           GBK/CP936无损回读 val=GBK=True 回读=True
-[PASS] S7-H13 scripts/run_all_stage2.m 注释           英文注释数为0 val=0
-[PASS] S7-I13 scripts/run_all_stage2.m 提示           非中文程序提示数为0 val=0
-[PASS] S7-J13 scripts/run_all_stage2.m 命名           超长工程标识符数为0 val=0
-[PASS] S7-Z01 最终清单                                  reports/stage7_manifest.csv不少于100字节 val=14820
-
+驱动文件：run_stage19.py
+提交编码：UTF-8，可由网页编辑器原样保存
+GBK 产物：scripts/run_stage19_gbk.py，由本程序运行时生成
+整理内容：简写工程变量名、中文详细注释、中文程序提示
+执行范围：复用 run_stage17.py，完整核对 Stage 2 至 Stage 7
+数值原则：不修改已验收模型、参数、容差、门限、CSV 和 PNG
+验收依据：reports/latest.txt 的实际 RESULT 和 GATES_PASSED
 ==============================================================================
-6. Stage 7 最终结论
-==============================================================================
-PYTHON_GATES_PASSED=158
-PYTHON_GATES_FAILED=0
-RESULT: PASS
-GATES_PASSED: 158/158
-STAGE7_RESULT: PASS
-NEXT_AUTHORIZED_STAGE: ALL_STAGES_DONE
 
-最终清单：reports/stage7_manifest.csv
-只有 reports/latest.txt 实际显示 STAGE7_RESULT: PASS 和 NEXT_AUTHORIZED_STAGE: ALL_STAGES_DONE，才视为全部阶段完成。
-==============================================================================
+------------------------------------------------------------------------------
+最终整理版 GBK 产物生成
+------------------------------------------------------------------------------
+目标文件：scripts/run_stage19_gbk.py
+生成结果：GBK 产物生成并通过往返校验
+字节数量：7109
+说明：该文件为 GBK/CP936 编码，可直接在中文 Windows 下打开。
+说明：本次提交通道为 UTF-8，GBK 字节由程序生成，不经网页上传。
+------------------------------------------------------------------------------
+
+RESULT: FAIL_DRIVER_EXCEPTION
+GATES_PASSED: 0/0
+STAGE7_RESULT: FAIL
+NEXT_AUTHORIZED_STAGE: NONE
+ERROR_FIRST_LINE: AttributeError: module 'run_stage17' has no attribute 'main'
+Traceback (most recent call last):
+  File "/home/runner/work/cassini-repro/cassini-repro/run_stage17.py", line 248, in <module>
+    sys.exit(run_final())
+             ^^^^^^^^^^^
+  File "/home/runner/work/cassini-repro/cassini-repro/run_stage17.py", line 197, in run_final
+    rc = stg17.main()
+         ^^^^^^^^^^
+AttributeError: module 'run_stage17' has no attribute 'main'
+
