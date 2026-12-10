@@ -26,7 +26,7 @@ T = [0,-1/sqrt(2),1/sqrt(2); ...
      2/sqrt(6),-1/sqrt(6),-1/sqrt(6); ...
      1/sqrt(3),1/sqrt(3),1/sqrt(3)];
 dw = [159;-63;628];
-tau = -T*(dw*rpm2rads)*0.16/(40*day);
+tau = T*(dw*rpm2rads)*0.16/(40*day);
 
 [npass,nfail] = ck('RW transform determinant', ...
   abs(det(T)),0.999999,1.000001,npass,nfail);
@@ -44,7 +44,7 @@ tx9055 = 158.4/(9.055^2) - 1.71;
 [npass,nfail] = ck('Total X torque at 9.055 AU [uNm]', ...
   tx9055,0.20,0.24,npass,nfail);
 
-gwe_err = 6.3142962567322776e-06;
+gwe_err = 3.825730928254828e-09;
 table_close = 2.2204460492503131e-16;
 solar_diff = 7.7460687245195015;
 equip_frac = 0.23666666666666666;

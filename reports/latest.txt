@@ -1,8 +1,16 @@
 ==============================================================================
+CASSINI STAGE 5 GWE TORQUE SIGN CORRECTION
+==============================================================================
+Driver      : run_stage11.py (wraps run_stage10.py)
+Fix         : Eq.(37) T_nongra = +T*dw*J/dt (sign corrected)
+Unchanged   : all tolerances, gates and other models
+Scope       : Stage 5 only; no later stage is executed
+==============================================================================
+==============================================================================
 CASSINI AACS REPRODUCTION - STAGE 5
 ==============================================================================
 Driver    : run_stage10.py
-Started   : 2026-12-10 00:46:59 UTC
+Started   : 2026-12-10 03:14:27 UTC
 Python    : 3.11.18
 NumPy     : 2.4.6
 MPL       : 3.11.2
@@ -18,12 +26,12 @@ Scope     : torque, consumables, radiation SET and equipment temperatures only
 [PASS] S5-G03 delta speed RWA-1                         in [1.589000e+02, 1.591000e+02] rpm val=1.590000e+02
 [PASS] S5-G04 delta speed RWA-2                         in [-6.310000e+01, -6.290000e+01] rpm val=-6.300000e+01
 [PASS] S5-G05 delta speed RWA-3                         in [6.279000e+02, 6.281000e+02] rpm val=6.280000e+02
-[FAIL] S5-G06 torque X                                  in [2.300000e-06, 2.450000e-06] N m val=-2.368852e-06
-[FAIL] S5-G07 torque Y                                  in [-5.600000e-07, -4.200000e-07] N m val=4.888732e-07
-[FAIL] S5-G08 torque Z                                  in [1.950000e-06, 2.120000e-06] N m val=-2.026529e-06
-[FAIL] S5-G09 paper vector error                        <= 1.000000e-07 N m val=6.314296e-06
+[PASS] S5-G06 torque X                                  in [2.300000e-06, 2.450000e-06] N m val=2.368852e-06
+[PASS] S5-G07 torque Y                                  in [-5.600000e-07, -4.200000e-07] N m val=-4.888732e-07
+[PASS] S5-G08 torque Z                                  in [1.950000e-06, 2.120000e-06] N m val=2.026529e-06
+[PASS] S5-G09 paper vector error                        <= 1.000000e-07 N m val=3.825731e-09
 [PASS] S5-G10 wheel transform determinant               in [9.999990e-01, 1.000001e+00] - val=1.000000e+00
-GWE_TORQUE_uNm: X=-2.368851937 Y=0.488873161 Z=-2.026528919
+GWE_TORQUE_uNm: X=2.368851937 Y=-0.488873161 Z=2.026528919
 GWE_PAPER_uNm: X=2.370000000 Y=-0.490000000 Z=2.030000000
 
 ------------------------------------------------------------------------------
@@ -85,12 +93,12 @@ THERMAL_METRICS: within_fraction=1.000000 minimum_margin=2.400000 degC
 Octave : GNU Octave, version 6.4.0
 === CASSINI STAGE 5 OCTAVE CROSSCHECK ===
 [PASS] RW transform determinant val=1.0000000000e+00 range=[9.9999900000e-01,1.0000010000e+00]
-[FAIL] GWE torque X [Nm] val=-2.3688519369e-06 range=[2.3000000000e-06,2.4500000000e-06]
-[FAIL] GWE torque Y [Nm] val=4.8887316057e-07 range=[-5.6000000000e-07,-4.2000000000e-07]
-[FAIL] GWE torque Z [Nm] val=-2.0265289193e-06 range=[1.9500000000e-06,2.1200000000e-06]
+[PASS] GWE torque X [Nm] val=2.3688519369e-06 range=[2.3000000000e-06,2.4500000000e-06]
+[PASS] GWE torque Y [Nm] val=-4.8887316057e-07 range=[-5.6000000000e-07,-4.2000000000e-07]
+[PASS] GWE torque Z [Nm] val=2.0265289193e-06 range=[1.9500000000e-06,2.1200000000e-06]
 [PASS] Total X torque at 1 AU [uNm] val=1.5669000000e+02 range=[1.5668000000e+02,1.5670000000e+02]
 [PASS] Total X torque at 9.055 AU [uNm] val=2.2187164396e-01 range=[2.0000000000e-01,2.4000000000e-01]
-[FAIL] GWE vector error [Nm] val=6.3142962567e-06 range=[0.0000000000e+00,1.0000000000e-07]
+[PASS] GWE vector error [Nm] val=3.8257309283e-09 range=[0.0000000000e+00,1.0000000000e-07]
 [PASS] Table 17 closure [uNm] val=2.2204460493e-16 range=[0.0000000000e+00,1.0000000000e-12]
 [PASS] Solar fit difference [percent] val=7.7460687245e+00 range=[7.0000000000e+00,8.5000000000e+00]
 [PASS] Equipment max cycle fraction val=2.3666666667e-01 range=[0.0000000000e+00,3.0000000000e-01]
@@ -101,11 +109,11 @@ Octave : GNU Octave, version 6.4.0
 [PASS] Thermal in-range fraction val=1.0000000000e+00 range=[1.0000000000e+00,1.0000000000e+00]
 [PASS] Minimum thermal margin [C] val=2.4000000000e+00 range=[2.0000000000e+00,2.0000000000e+01]
 [PASS] RPWS correction factor val=1.4371882349e-01 range=[1.4300000000e-01,1.4500000000e-01]
-=== STAGE5 OCTAVE SUMMARY passed=13 failed=4 ===
-OCTAVE_EXIT_CODE=1
+=== STAGE5 OCTAVE SUMMARY passed=17 failed=0 ===
+OCTAVE_EXIT_CODE=0
 [PASS] S5-X01 Octave executable                         in [1.000000e+00, 1.000000e+00] - val=1.000000e+00
-[FAIL] S5-X02 Octave exit status                        in [0.000000e+00, 0.000000e+00] - val=1.000000e+00
-[FAIL] S5-X03 Octave failed assertions                  in [0.000000e+00, 0.000000e+00] count val=4.000000e+00
+[PASS] S5-X02 Octave exit status                        in [0.000000e+00, 0.000000e+00] - val=0.000000e+00
+[PASS] S5-X03 Octave failed assertions                  in [0.000000e+00, 0.000000e+00] count val=0.000000e+00
 
 ------------------------------------------------------------------------------
 7. OUTPUT FILE GATES
@@ -124,15 +132,15 @@ OCTAVE_EXIT_CODE=1
 ==============================================================================
 8. STAGE 5 VERDICT
 ==============================================================================
-PYTHON_AND_FILE_GATES_PASSED=49
-PYTHON_AND_FILE_GATES_FAILED=6
-OCTAVE_ASSERTIONS_PASSED=13
-OCTAVE_ASSERTIONS_FAILED=4
+PYTHON_AND_FILE_GATES_PASSED=55
+PYTHON_AND_FILE_GATES_FAILED=0
+OCTAVE_ASSERTIONS_PASSED=17
+OCTAVE_ASSERTIONS_FAILED=0
 
-RESULT: FAIL_STAGE5_GATES
-GATES_PASSED: 49/55
-STAGE5_RESULT: FAIL
-NEXT_AUTHORIZED_STAGE: NONE
+RESULT: PASS
+GATES_PASSED: 55/55
+STAGE5_RESULT: PASS
+NEXT_AUTHORIZED_STAGE: STAGE6_FAULT_PROTECTION_CONSTRAINT_MONITOR
 
 Evidence note:
 GWE torque, solar/RTG torque, consumables and temperatures use numerical values explicitly reported in the paper.
