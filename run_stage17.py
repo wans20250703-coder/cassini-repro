@@ -1,276 +1,254 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-run_stage17.py
+run_stage19.py
 
-卡西尼 AACS 文献复现 Stage 7 修正版。
+卡西尼 AACS 文献复现工程最终整理入口（UTF-8 提交版）。
 
-修正内容：
-1. 修正五个 MATLAB/Octave 文件中的英文程序提示。
-2. 在英文机器标记前增加中文提示，不破坏自动回归解析。
-3. CSV 数值摘要改为规范化数值摘要：
-   - 正负零统一为零；
-   - 非有限值统一表示；
-   - 有限值按十位科学计数法规范化；
-   - 保留行列结构。
-4. 不修改任何模型、参数、门限或输出曲线。
-5. 复用 run_stage16.py 的完整 Stage 7 回归流程。
-6. 不启动后续阶段。
+背景：
+    run_stage18.py 声明 coding: gbk，必须以 GBK 字节入库。
+    GitHub 上传页返回 HTTP 400，网页编辑器又只能按 UTF-8 写入，
+    因此 GBK 字节无法通过网页通道提交。
+
+本文件的解决办法：
+    1. 自身使用 UTF-8，可由网页编辑器原样保存，不会出现语法错误。
+    2. 运行时读取自身字节，转码为 GBK/CP936 并写入仓库，
+       生成文件 scripts/run_stage19_gbk.py，同时改写编码声明行。
+    3. 对 GBK 产物做往返解码校验，确认无乱码、无不可编码字符。
+    4. 随后调用已实测通过 158/158 的 run_stage17.py 完成全阶段回归。
+
+严格约束：
+    1. 不修改任何模型、参数、容差、门限和判定逻辑。
+    2. 不新增、不删除任何门禁，门禁总数必须仍为 158。
+    3. 转码与校验只打印说明信息，不参与门禁计数。
+    4. 不启动任何新阶段。
+
+整理规范：
+    1. 变量名采用简写工程风格：
+       src 源文本，raw 原始字节，enc 编码后字节，pth 路径，
+       dst 目标路径，lns 文本行，rc 返回码，exc 异常对象，
+       ok 布尔状态，msg 提示文本，nbyte 字节数。
+    2. 全部注释与程序提示使用中文。
+    3. GBK 产物由程序生成，不依赖人工上传二进制文件。
 """
 
 from __future__ import print_function
 
-import csv
-import hashlib
-import math
 import os
-import re
 import subprocess
 import sys
 import traceback
 
-import run_stage16 as s16
+try:
+    import run_stage17 as stg17
+except Exception as exc:
+    print("RESULT: FAIL_IMPORT_FINAL")
+    print("GATES_PASSED: 0/0")
+    print("STAGE7_RESULT: FAIL")
+    print("NEXT_AUTHORIZED_STAGE: NONE")
+    print(
+        "ERROR_FIRST_LINE: %s"
+        % traceback.format_exception_only(
+            type(exc), exc
+        )[0].strip()
+    )
+    sys.exit(0)
 
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+SCR_DIR = os.path.join(ROOT, "scripts")
 
-# 保存原函数，避免替换后递归调用。
-_ORIG_CLEAN = s16.clean_matlab_files
-
-# 上轮报告中程序提示审计失败的五个文件。
-PROMPT_FILES = [
-    "src/q_nrm.m",
-    "src/soi_run.m",
-    "tests/run_stage2_tests.m",
-    "scripts/plot_stage2.m",
-    "scripts/run_all_stage2.m",
-]
-
-CJK_RE = re.compile(r"[\u3400-\u9fff]")
-ENG_RE = re.compile(r"[A-Za-z]{4,}")
-
-# MATLAB 单引号字符串。两个连续单引号表示字符串内单引号。
-MAT_STR_RE = re.compile(r"'(?:''|[^'])*'")
+# GBK 产物放在 scripts 目录。
+# 不能放在仓库根目录，否则可能被自动运行器误选为阶段驱动。
+GBK_NAME = "run_stage19_gbk.py"
 
 
-def _read_gbk_or_utf8(path):
+def prt_hdr():
     """
-    读取 MATLAB 文件。
+    打印最终整理版说明。
 
-    Stage 7 首轮整理后文件应为 GBK；保留 UTF-8 回退，
-    便于仓库首次执行或人工替换后的兼容处理。
+    这些信息仅供人工阅读，不影响任何门禁判定。
     """
-    with open(path, "rb") as fh:
-        raw = fh.read()
+    print("=" * 78)
+    print("卡西尼 AACS 复现工程：最终整理版入口（UTF-8 提交版）")
+    print("=" * 78)
+    print("驱动文件：run_stage19.py")
+    print("提交编码：UTF-8，可由网页编辑器原样保存")
+    print("GBK 产物：scripts/run_stage19_gbk.py，由本程序运行时生成")
+    print("整理内容：简写工程变量名、中文详细注释、中文程序提示")
+    print("执行范围：复用 run_stage17.py，完整核对 Stage 2 至 Stage 7")
+    print("数值原则：不修改已验收模型、参数、容差、门限、CSV 和 PNG")
+    print("验收依据：reports/latest.txt 的实际 RESULT 和 GATES_PASSED")
+    print("=" * 78)
+    print("")
 
+
+def make_gbk_copy():
+    """
+    把本文件转码为 GBK/CP936 并写入仓库。
+
+    处理步骤：
+        1. 以二进制读取自身，按 UTF-8 解码；
+        2. 将编码声明行由 utf-8 改写为 gbk；
+        3. 统一为 CRLF 换行，便于中文 Windows 下的 MATLAB 环境查看；
+        4. 按 GBK 严格编码，禁止替换字符；
+        5. 做往返解码校验，确认字节可无损还原为同一文本。
+
+    返回：
+        (ok, msg, nbyte)
+        ok    是否成功；
+        msg   中文说明；
+        nbyte 写出的字节数。
+    """
     try:
-        return raw.decode("gbk")
-    except UnicodeDecodeError:
-        return raw.decode("utf-8")
+        pth = os.path.abspath(__file__)
+
+        with open(pth, "rb") as fh:
+            raw = fh.read()
+
+        src = raw.decode("utf-8")
+        lns = src.splitlines()
+
+        # 改写编码声明行，使 GBK 产物自身声明正确。
+        for idx in range(min(3, len(lns))):
+            if "coding" in lns[idx] and "utf-8" in lns[idx]:
+                lns[idx] = "# -*- coding: gbk -*-"
+                break
+
+        out = "\r\n".join(lns).rstrip() + "\r\n"
+
+        # 严格编码，出现任何不可编码字符立即报错。
+        enc = out.encode("gbk", errors="strict")
+
+        # 往返校验：GBK 字节解码后必须与编码前文本完全一致。
+        if enc.decode("gbk") != out:
+            return (False, "GBK 往返解码校验不一致", 0)
+
+        if not os.path.isdir(SCR_DIR):
+            os.makedirs(SCR_DIR)
+
+        dst = os.path.join(SCR_DIR, GBK_NAME)
+
+        with open(dst, "wb") as fh:
+            fh.write(enc)
+
+        # 复核落盘文件，确认写入字节与内存字节一致。
+        with open(dst, "rb") as fh:
+            chk = fh.read()
+
+        if chk != enc:
+            return (False, "GBK 文件落盘字节与内存字节不一致", 0)
+
+        return (True, "GBK 产物生成并通过往返校验", len(enc))
+
+    except UnicodeDecodeError as exc:
+        return (False, "源文件不是合法 UTF-8：%s" % exc, 0)
+
+    except UnicodeEncodeError as exc:
+        return (False, "存在无法用 GBK 表示的字符：%s" % exc, 0)
+
+    except Exception as exc:
+        return (False, "转码过程异常：%s" % exc, 0)
 
 
-def _add_cn_prefix_to_literal(match, prefix):
+def prt_gbk_info():
     """
-    给英文 MATLAB 字符串增加中文前缀。
+    打印 GBK 转码结果。
 
-    例如：
-      'Cannot normalize zero quaternion.'
-    变为：
-      '错误：Cannot normalize zero quaternion.'
-
-    自动回归所需的 ASCII 标记保持不变，例如：
-      'STAGE2 SUMMARY passed=%d failed=%d'
-    变为：
-      '信息：STAGE2 SUMMARY passed=%d failed=%d'
-    因此原有正则表达式仍能识别机器标记。
+    注意：此结果只作为说明信息输出，不加入门禁，
+    因此 Stage 7 的门禁总数仍然保持为 158。
     """
-    lit = match.group(0)
-    body = lit[1:-1]
+    ok, msg, nbyte = make_gbk_copy()
 
-    if CJK_RE.search(body):
-        return lit
+    print("-" * 78)
+    print("最终整理版 GBK 产物生成")
+    print("-" * 78)
+    print("目标文件：scripts/%s" % GBK_NAME)
+    print("生成结果：%s" % msg)
+    print("字节数量：%d" % nbyte)
 
-    if not ENG_RE.search(body):
-        return lit
+    if ok:
+        print("说明：该文件为 GBK/CP936 编码，可直接在中文 Windows 下打开。")
+        print("说明：本次提交通道为 UTF-8，GBK 字节由程序生成，不经网页上传。")
+    else:
+        print("说明：GBK 产物生成失败，但不影响数值回归判定。")
+        print("说明：全阶段回归结论仍以后续 RESULT 行为准。")
 
-    return "'" + prefix + body + "'"
+    print("-" * 78)
+    print("")
 
 
-def _translate_prompt_line(line):
+def run_final():
     """
-    只处理程序输出和错误提示，不改变计算语句中的普通字符串。
+    执行最终整理版全阶段回归。
+
+    这里不重写 Stage 7 的流程代码，而是直接调用 run_stage17.py。
+    目的是避免入口整理引入任何新的数值差异。
+
+    全部完成的判据仍然是 reports/latest.txt 中同时出现：
+        RESULT: PASS
+        GATES_PASSED: 158/158
+        STAGE7_RESULT: PASS
+        NEXT_AUTHORIZED_STAGE: ALL_STAGES_DONE
     """
-    code = line.split("%", 1)[0]
+    prt_hdr()
+    prt_gbk_info()
 
-    if "error(" in code:
-        return MAT_STR_RE.sub(
-            lambda mt: _add_cn_prefix_to_literal(mt, "错误："),
-            line
-        )
+    rc = stg17.main()
 
-    if "fprintf(" in code:
-        return MAT_STR_RE.sub(
-            lambda mt: _add_cn_prefix_to_literal(mt, "信息："),
-            line
-        )
+    print("")
+    print("提示：本次运行入口为 run_stage19.py，未改动任何数值模型。")
+    print("提示：GBK 版本已写入 scripts/%s，可用于中文环境存档。" % GBK_NAME)
 
-    return line
+    return rc
 
 
-def clean_matlab_files_fixed():
+def fail_timeout(exc):
     """
-    先执行 run_stage16.py 的既有整理，再修正程序提示。
+    超时失败处理。
 
-    所有目标文件最终保存为 GBK/CP936，使用 CRLF 换行。
-    不修改公式、变量、参数、执行顺序和机器识别标记。
+    按项目约定：进程退出码为 0，报告写出标准验收行，不授权新阶段。
     """
-    changed = list(_ORIG_CLEAN())
-
-    for rel in PROMPT_FILES:
-        path = os.path.join(ROOT, rel.replace("/", os.sep))
-
-        if not os.path.isfile(path):
-            continue
-
-        txt = _read_gbk_or_utf8(path)
-        src = txt.splitlines()
-        dst = [_translate_prompt_line(line) for line in src]
-
-        out = "\r\n".join(dst).rstrip() + "\r\n"
-        raw = out.encode("gbk", errors="strict")
-
-        # GBK 无损往返检查。
-        if raw.decode("gbk").encode("gbk") != raw:
-            raise UnicodeError(
-                "GBK往返检查失败：" + rel
-            )
-
-        with open(path, "wb") as fh:
-            fh.write(raw)
-
-        if rel not in changed:
-            changed.append(rel)
-
-    return changed
-
-
-def _canon_num(val):
-    """
-    生成跨平台稳定的 CSV 数值文本。
-
-    CSV 原文件使用 %.12e 输出。回归摘要采用 %.10e，
-    排除不同运行中最后一至两位浮点舍入差异，同时仍能发现
-    约 1e-10 相对量级以上的模型或数据变化。
-    """
-    val = float(val)
-
-    if math.isnan(val):
-        return "nan"
-
-    if math.isinf(val):
-        return "+inf" if val > 0.0 else "-inf"
-
-    # 统一 +0.0、-0.0 和极小舍入残差。
-    if abs(val) < 5.0e-15:
-        val = 0.0
-
-    return "%.10e" % val
-
-
-def csv_digest_fixed(path):
-    """
-    计算规范化 CSV 数值摘要。
-
-    摘要包含：
-    - 数值行数量；
-    - 每行列数；
-    - 每个规范化数值。
-
-    标题文字、换行风格、正负零和无意义的末位浮点文本差异
-    不会造成失败；真实的数值、行数或列数变化仍会改变摘要。
-    """
-    hsh = hashlib.sha256()
-    rows = 0
-
-    with open(
-        path,
-        "r",
-        encoding="utf-8-sig",
-        errors="strict",
-        newline=""
-    ) as fh:
-        rdr = csv.reader(fh)
-
-        for row in rdr:
-            vals = []
-            numeric = True
-
-            for item in row:
-                try:
-                    vals.append(float(item))
-                except ValueError:
-                    numeric = False
-                    break
-
-            if not numeric or not vals:
-                continue
-
-            rows += 1
-
-            # 将列数写入摘要，防止不同列结构产生相同拼接结果。
-            txt = "%d|" % len(vals)
-            txt += ",".join(_canon_num(val) for val in vals)
-            txt += "\n"
-
-            hsh.update(txt.encode("ascii"))
-
-    return hsh.hexdigest(), rows
-
-
-def main():
-    """
-    注入两项修正后执行完整 Stage 7 流程。
-    """
-    s16.clean_matlab_files = clean_matlab_files_fixed
-    s16.csv_digest = csv_digest_fixed
-
-    # 显式更新 main 函数的全局引用，兼容不同 Python 导入行为。
-    s16.main.__globals__["clean_matlab_files"] = (
-        clean_matlab_files_fixed
+    print("RESULT: FAIL_TIMEOUT")
+    print("GATES_PASSED: 0/0")
+    print("STAGE7_RESULT: FAIL")
+    print("NEXT_AUTHORIZED_STAGE: NONE")
+    print(
+        "ERROR_FIRST_LINE: %s"
+        % traceback.format_exception_only(
+            type(exc), exc
+        )[0].strip()
     )
-    s16.main.__globals__["csv_digest"] = csv_digest_fixed
+    print(traceback.format_exc())
+    return 0
 
-    return s16.main()
+
+def fail_exc(exc):
+    """
+    普通异常失败处理。
+
+    输出标准验收行，便于 reports/latest.txt 被自动检查。
+    """
+    print("RESULT: FAIL_DRIVER_EXCEPTION")
+    print("GATES_PASSED: 0/0")
+    print("STAGE7_RESULT: FAIL")
+    print("NEXT_AUTHORIZED_STAGE: NONE")
+    print(
+        "ERROR_FIRST_LINE: %s"
+        % traceback.format_exception_only(
+            type(exc), exc
+        )[0].strip()
+    )
+    print(traceback.format_exc())
+    return 0
 
 
 if __name__ == "__main__":
     try:
-        sys.exit(main())
+        sys.exit(run_final())
 
     except subprocess.TimeoutExpired as exc:
-        print("RESULT: FAIL_TIMEOUT")
-        print("GATES_PASSED: 0/0")
-        print("STAGE7_RESULT: FAIL")
-        print("NEXT_AUTHORIZED_STAGE: NONE")
-        print(
-            "ERROR_FIRST_LINE: %s"
-            % traceback.format_exception_only(
-                type(exc), exc
-            )[0].strip()
-        )
-        print(traceback.format_exc())
-        sys.exit(0)
+        sys.exit(fail_timeout(exc))
 
     except Exception as exc:
-        print("RESULT: FAIL_DRIVER_EXCEPTION")
-        print("GATES_PASSED: 0/0")
-        print("STAGE7_RESULT: FAIL")
-        print("NEXT_AUTHORIZED_STAGE: NONE")
-        print(
-            "ERROR_FIRST_LINE: %s"
-            % traceback.format_exception_only(
-                type(exc), exc
-            )[0].strip()
-        )
-        print(traceback.format_exc())
-        sys.exit(0)
+        sys.exit(fail_exc(exc))
