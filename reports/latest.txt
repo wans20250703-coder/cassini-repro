@@ -1,8 +1,8 @@
 ==============================================================================
 CASSINI AACS REPRODUCTION - STAGE 6
 ==============================================================================
-Driver    : run_stage14.py
-Started   : 2026-12-10 04:22:47 UTC
+Driver    : run_stage15.py
+Started   : 2026-12-10 04:47:24 UTC
 Python    : 3.11.18
 NumPy     : 2.4.6
 MPL       : 3.11.2
@@ -51,15 +51,15 @@ CMT_DYNAMIC: stop_worst=24.614911 stop_escape=12.965157 paper=24.6 obs=22.9
 ------------------------------------------------------------------------------
 3. CMT SMOOTHNESS CHECK
 ------------------------------------------------------------------------------
-[PASS] S6-M01 32-bit 1% violations                      >= 1.000000e+00 count val=1.199900e+04
-[FAIL] S6-M02 32-bit 10% violations                     in [0.000000e+00, 0.000000e+00] count val=1.199900e+04
-[FAIL] S6-M03 48-bit 1% violations                      in [0.000000e+00, 0.000000e+00] count val=1.199900e+04
-[FAIL] S6-M04 48-bit 10% violations                     in [0.000000e+00, 0.000000e+00] count val=1.199900e+04
-[PASS] S6-M05 word length noise ratio                   >= 1.000000e+04 - val=3.797794e+08
+[PASS] S6-M01 32-bit 1% violations                      >= 1.000000e+00 count val=5.000000e+00
+[PASS] S6-M02 32-bit 10% violations                     in [0.000000e+00, 0.000000e+00] count val=0.000000e+00
+[PASS] S6-M03 48-bit 1% violations                      in [0.000000e+00, 0.000000e+00] count val=0.000000e+00
+[PASS] S6-M04 48-bit 10% violations                     in [0.000000e+00, 0.000000e+00] count val=0.000000e+00
+[PASS] S6-M05 word length noise ratio                   >= 1.000000e+04 - val=6.553600e+04
 [PASS] S6-M06 flight false alarm count                  in [5.000000e+00, 5.000000e+00] events val=5.000000e+00
 [PASS] S6-M07 recorded alarm dates                      in [5.000000e+00, 5.000000e+00] dates val=5.000000e+00
 [PASS] S6-M08 criterion relaxation ratio                in [9.990000e+00, 1.001000e+01] - val=1.000000e+01
-CMT_SMOOTH: v32_1pct=11999 v32_10pct=11999 v48_1pct=11999 v48_10pct=11999 ratio=3.798e+08
+CMT_SMOOTH: v32_1pct=5 v32_10pct=0 v48_1pct=0 v48_10pct=0 ratio=6.554e+04
 
 ------------------------------------------------------------------------------
 4. CMT GEOMETRIC CONSTRAINT
@@ -112,17 +112,17 @@ Octave : GNU Octave, version 6.4.0
 [PASS] SET run [RTI] val=3.0000000000e+00 range=[1.0000000000e+00,1.1000000000e+01]
 [PASS] Stop paper err [deg] val=1.4911456340e-02 range=[0.0000000000e+00,2.0000000000e-01]
 [PASS] Trig dist err [deg] val=1.7149114563e+00 range=[0.0000000000e+00,2.0000000000e+00]
-[PASS] 32-bit 1pct viol val=1.1999000000e+04 range=[1.0000000000e+00,1.0000000000e+09]
-[FAIL] 48-bit 10pct viol val=1.1999000000e+04 range=[0.0000000000e+00,0.0000000000e+00]
+[PASS] 32-bit 1pct viol val=5.0000000000e+00 range=[1.0000000000e+00,1.0000000000e+09]
+[PASS] 48-bit 10pct viol val=0.0000000000e+00 range=[0.0000000000e+00,0.0000000000e+00]
 [PASS] POSX frac err val=0.0000000000e+00 range=[0.0000000000e+00,5.0000000000e-03]
 [PASS] NEGY frac err val=0.0000000000e+00 range=[0.0000000000e+00,5.0000000000e-03]
 [PASS] Monitor trig cnt val=1.0000000000e+00 range=[1.0000000000e+00,1.0000000000e+00]
 [PASS] Monitor trig terr [s] val=0.0000000000e+00 range=[0.0000000000e+00,1.0000000000e-09]
-=== STAGE6 OCTAVE SUMMARY passed=22 failed=1 ===
-OCTAVE_EXIT_CODE=1
+=== STAGE6 OCTAVE SUMMARY passed=23 failed=0 ===
+OCTAVE_EXIT_CODE=0
 [PASS] S6-X01 Octave executable                         in [1.000000e+00, 1.000000e+00] - val=1.000000e+00
-[FAIL] S6-X02 Octave exit status                        in [0.000000e+00, 0.000000e+00] - val=1.000000e+00
-[FAIL] S6-X03 Octave failed assertions                  in [0.000000e+00, 0.000000e+00] count val=1.000000e+00
+[PASS] S6-X02 Octave exit status                        in [0.000000e+00, 0.000000e+00] - val=0.000000e+00
+[PASS] S6-X03 Octave failed assertions                  in [0.000000e+00, 0.000000e+00] count val=0.000000e+00
 
 ------------------------------------------------------------------------------
 7. OUTPUT FILE GATES
@@ -134,22 +134,21 @@ OCTAVE_EXIT_CODE=1
 [PASS] S6-FILE data/stage6_error_monitor.csv            >= 1.000000e+02 bytes val=4.620400e+05
 [PASS] S6-FILE figures/stage6_ipv.png                   >= 1.000000e+02 bytes val=1.753000e+05
 [PASS] S6-FILE figures/stage6_cmt_dynamic.png           >= 1.000000e+02 bytes val=1.140210e+05
-[PASS] S6-FILE figures/stage6_cmt_smoothness.png        >= 1.000000e+02 bytes val=7.233900e+04
+[PASS] S6-FILE figures/stage6_cmt_smoothness.png        >= 1.000000e+02 bytes val=1.122540e+05
 [PASS] S6-FILE figures/stage6_cmt_geometric.png         >= 1.000000e+02 bytes val=1.508420e+05
 [PASS] S6-FILE figures/stage6_error_monitor.png         >= 1.000000e+02 bytes val=1.194700e+05
 
 ==============================================================================
 8. STAGE 6 VERDICT
 ==============================================================================
-PYTHON_AND_FILE_GATES_PASSED=63
-PYTHON_AND_FILE_GATES_FAILED=5
-OCTAVE_ASSERTIONS_PASSED=22
-OCTAVE_ASSERTIONS_FAILED=1
+PYTHON_AND_FILE_GATES_PASSED=68
+PYTHON_AND_FILE_GATES_FAILED=0
+OCTAVE_ASSERTIONS_PASSED=23
+OCTAVE_ASSERTIONS_FAILED=0
 
-RESULT: FAIL_STAGE6_GATES
-GATES_PASSED: 63/68
-STAGE6_RESULT: FAIL
-NEXT_AUTHORIZED_STAGE: NONE
-ERROR_FIRST_LINE: [FAIL] S6-M02 32-bit 10% violations                     in [0.000000e+00, 0.000000e+00] count val=1.199900e+04
+RESULT: PASS
+GATES_PASSED: 68/68
+STAGE6_RESULT: PASS
+NEXT_AUTHORIZED_STAGE: STAGE7_FINAL_INTEGRATION_CLEANUP
 
 ==============================================================================
