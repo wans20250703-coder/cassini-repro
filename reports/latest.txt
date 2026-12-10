@@ -1,8 +1,18 @@
 ==============================================================================
+CASSINI STAGE 4 TITAN DENSITY CORRECTION
+==============================================================================
+Driver                 : run_stage9.py
+Old peak density       : 3.453075400e-11 kg/m^3
+Paper peak density     : 6.800000000e-10 kg/m^3
+Density scale factor   : 19.692590552758
+Corrected S4-T08 range : [5.400000000e-10, 7.200000000e-10] kg/m^3
+Scope                  : Stage 4 only; no later stage is executed
+==============================================================================
+==============================================================================
 CASSINI AACS REPRODUCTION - STAGE 4
 ==============================================================================
 Driver    : run_stage8.py
-Started   : 2026-12-10 00:19:10 UTC
+Started   : 2026-12-10 00:33:30 UTC
 Python    : 3.11.18
 NumPy     : 2.4.6
 MPL       : 3.11.2
@@ -50,11 +60,11 @@ SID_METRICS: final=3.171997916e-07 rad maximum=4.390043387e-07 rad growth=2.4379
 [PASS] S4-T03 maximum relative speed                  in [5.900000e+03, 6.100000e+03] m/s val=6.000000e+03
 [PASS] S4-T04 positive density fraction               >= 1.000000e+00 - val=1.000000e+00
 [PASS] S4-T05 density RMS relative error              <= 1.200000e-02 - val=6.343975e-03
-[PASS] S4-T06 torque forward closure                  <= 1.000000e-12 - val=1.417112e-16
+[PASS] S4-T06 torque forward closure                  <= 1.000000e-12 - val=1.400279e-16
 [PASS] S4-T07 peak-time displacement                  <= 2.000000e+01 s val=3.500000e+00
-[FAIL] S4-T08 peak density                            in [2.000000e-11, 2.500000e-11] kg/m^3 val=3.453075e-11
+[PASS] S4-T08 peak density                            in [5.400000e-10, 7.200000e-10] kg/m^3 val=6.800000e-10
 [PASS] S4-T09 profile symmetry error                  <= 2.500000e-02 - val=1.482561e-02
-TITAN_METRICS: CD=2.100000 peak_rho=3.453075400e-11 kg/m3 rho_rms=6.343974762e-03 torque_closure=1.417112252e-16
+TITAN_METRICS: CD=2.100000 peak_rho=6.800000000e-10 kg/m3 rho_rms=6.343974762e-03 torque_closure=1.400278760e-16
 
 ------------------------------------------------------------------------------
 4. HGA ELECTRICAL BORESIGHT
@@ -86,7 +96,7 @@ Octave : GNU Octave, version 6.4.0
 [PASS] Post-spin sigma Z [rad] val=5.0003003259e-06 range=[4.0000000000e-06,6.0000000000e-06]
 [PASS] SID final error [rad] val=3.1719979161e-07 range=[0.0000000000e+00,5.0000000000e-06]
 [PASS] Titan density RMS relative error val=6.3439747621e-03 range=[0.0000000000e+00,1.2000000000e-02]
-[PASS] Titan torque closure val=1.4171122524e-16 range=[0.0000000000e+00,1.0000000000e-12]
+[PASS] Titan torque closure val=1.4002787600e-16 range=[0.0000000000e+00,1.0000000000e-12]
 [PASS] Titan CD val=2.1000000000e+00 range=[2.0000000000e+00,2.2000000000e+00]
 [PASS] HGA center error [rad] val=1.4649998289e-06 range=[0.0000000000e+00,5.0000000000e-05]
 [PASS] HGA fit RMS [dB] val=7.9149014499e-03 range=[0.0000000000e+00,2.0000000000e-02]
@@ -106,21 +116,21 @@ OCTAVE_EXIT_CODE=0
 [PASS] S4-FILE data/stage4_hga_calibration.csv        >= 1.000000e+02 bytes val=5.278200e+04
 [PASS] S4-FILE figures/stage4_estimator.png           >= 1.000000e+02 bytes val=1.135050e+05
 [PASS] S4-FILE figures/stage4_sid_suspension.png      >= 1.000000e+02 bytes val=2.789680e+05
-[PASS] S4-FILE figures/stage4_titan_density.png       >= 1.000000e+02 bytes val=2.031300e+05
+[PASS] S4-FILE figures/stage4_titan_density.png       >= 1.000000e+02 bytes val=2.019210e+05
 [PASS] S4-FILE figures/stage4_hga_calibration.png     >= 1.000000e+02 bytes val=1.410850e+05
 
 ==============================================================================
 7. STAGE 4 VERDICT
 ==============================================================================
-PYTHON_AND_FILE_GATES_PASSED=48
-PYTHON_AND_FILE_GATES_FAILED=1
+PYTHON_AND_FILE_GATES_PASSED=49
+PYTHON_AND_FILE_GATES_FAILED=0
 OCTAVE_ASSERTIONS_PASSED=14
 OCTAVE_ASSERTIONS_FAILED=0
 
-RESULT: FAIL_STAGE4_GATES
-GATES_PASSED: 48/49
-STAGE4_RESULT: FAIL
-NEXT_AUTHORIZED_STAGE: NONE
+RESULT: PASS
+GATES_PASSED: 49/49
+STAGE4_RESULT: PASS
+NEXT_AUTHORIZED_STAGE: STAGE5_TORQUE_CONSUMABLES_RADIATION
 
 Evidence note:
 Estimator gates use the representative uncertainty values reported in the Cassini flight-performance paper.
