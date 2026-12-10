@@ -1,5 +1,5 @@
 function [T, g] = rw_geo()
-% RW_GEO  Three-wheel Cassini geometry.
+% 卡西尼三轮几何模型。
 
 p = cas_prm();
 az = [90.0, 210.0, 330.0] * pi / 180.0;

@@ -1,6 +1,5 @@
 function o = lp_rsp(bw_hz)
-% LP_RSP  Toolbox-free first-order loop response L(s) = wc/s.
-% Gain crossover is exactly at wc and phase margin is 90 degrees.
+% 无工具箱一阶环路响应。
 
 f = logspace(log10(bw_hz) - 2.0, log10(bw_hz) + 2.0, 2001)';
 w = 2.0 * pi * f;

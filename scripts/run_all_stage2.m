@@ -1,4 +1,4 @@
-% RUN_ALL_STAGE2  Octave/MATLAB entry point.
+% 第二阶段 MATLAB 和 Octave 入口。
 
 more off;
 

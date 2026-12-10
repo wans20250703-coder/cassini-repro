@@ -1,5 +1,5 @@
 function plot_stage2()
-% PLOT_STAGE2  Generate intermediate SOI, loop and modal diagnostics.
+% 生成第二阶段诊断曲线。
 
 here = fileparts(mfilename('fullpath'));
 root = fileparts(here);
@@ -17,7 +17,6 @@ end
 
 p = cas_prm();
 
-% SOI curve
 s = soi_run(1.0);
 csvwrite(fullfile(datdir, 'stage2_soi.csv'), [s.t, s.m, s.dv]);
 
@@ -43,7 +42,6 @@ title('SOI mass depletion');
 print(f1, fullfile(figdir, 'stage2_soi.png'), '-dpng', '-r200');
 close(f1);
 
-% Low-order loop baselines
 r1 = lp_rsp(p.rw_bw);
 r2 = lp_rsp(p.bob_bw);
 r3 = lp_rsp(p.tvc_bw);
@@ -85,7 +83,6 @@ ylabel('Phase [deg]');
 print(f2, fullfile(figdir, 'stage2_loop_baselines.png'), '-dpng', '-r200');
 close(f2);
 
-% Structural modes
 f = logspace(-3.0, 1.2, 5000)';
 Hm = abs(str_mode(f, p.mag_f1, 0.005));
 Hr = abs(str_mode(f, p.rpws_f1, 0.002));

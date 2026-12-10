@@ -1,5 +1,5 @@
 function o = soi_run(dt)
-% SOI_RUN  Variable-mass reconstruction of the 96-minute SOI burn.
+% 土星轨道插入变质量重建。
 
 if nargin < 1
     dt = 1.0;

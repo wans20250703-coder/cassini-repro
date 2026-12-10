@@ -1,5 +1,5 @@
 function H = str_mode(f, fn, zeta)
-% STR_MODE  Unit-DC-gain second-order structural mode response.
+% 单位直流增益二阶结构模态。
 
 w = 2.0 * pi * f;
 wn = 2.0 * pi * fn;

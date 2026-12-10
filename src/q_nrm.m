@@ -1,5 +1,5 @@
 function q = q_nrm(q)
-% Q_NRM  Normalize a scalar-last quaternion.
+% 四元数归一化。
 
 n = sqrt(sum(q .* q));
 if n <= eps

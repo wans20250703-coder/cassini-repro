@@ -1,5 +1,5 @@
 function q = q_mul(a, b)
-% Q_MUL  Hamilton product for scalar-last quaternions.
+% 标量末位四元数哈密顿积。
 
 av = a(1:3);
 bv = b(1:3);

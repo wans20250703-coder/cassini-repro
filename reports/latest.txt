@@ -1,154 +1,205 @@
 ==============================================================================
-CASSINI AACS REPRODUCTION - STAGE 6
+卡西尼 AACS 复现工程：Stage 7 最终集成与整理
 ==============================================================================
-Driver    : run_stage15.py
-Started   : 2026-12-10 04:47:24 UTC
-Python    : 3.11.18
-NumPy     : 2.4.6
-MPL       : 3.11.2
-Platform  : Linux-6.8.0-1073-azure-x86_64-with-glibc2.35
-Prereq    : Stage 5 passed 55/55
-Scope     : fault protection and constraint monitor only
+驱动文件：run_stage16.py
+开始时间：2026-12-10 05:08:18 UTC
+前置条件：Stage 6 已通过 68/68 门禁
+范围：最终整理、全阶段回归和输出一致性检查
 
 ------------------------------------------------------------------------------
-1. IRU PARITY VIOLATION MONITOR
+1. 前置驱动和输出文件检查
 ------------------------------------------------------------------------------
-[PASS] S6-P01 parity coefficient K1                     in [5.773502e-01, 5.773503e-01] - val=5.773503e-01
-[PASS] S6-P02 parity coefficient K4                     in [9.999990e-01, 1.000001e+00] - val=1.000000e+00
-[PASS] S6-P03 A4 cone angle                             in [5.473550e+01, 5.473570e+01] deg val=5.473561e+01
-[PASS] S6-P04 sense axis orthogonality                  <= 1.000000e-15 - val=0.000000e+00
-[PASS] S6-P05 ideal parity residual                     <= 1.000000e-18 rad/s val=4.336809e-19
-[PASS] S6-P06 gyro quantization                         in [2.490000e-07, 2.510000e-07] rad val=2.500000e-07
-[PASS] S6-P07 old persistence limit                     in [9.990000e-01, 1.001000e+00] s val=1.000000e+00
-[PASS] S6-P08 new persistence limit                     in [1.499000e+00, 1.501000e+00] s val=1.500000e+00
-[PASS] S6-P09 vendor SET duration                       in [7.490000e-01, 7.510000e-01] s val=7.500000e-01
-[PASS] S6-P10 flight SET duration                       in [3.740000e-01, 3.760000e-01] s val=3.750000e-01
-[PASS] S6-P11 persistence margin ratio                  in [3.990000e+00, 4.010000e+00] - val=4.000000e+00
-[PASS] S6-P12 fault persistence run                     in [1.200000e+01, 6.000000e+01] RTI val=6.000000e+01
-[PASS] S6-P13 SET persistence run                       in [1.000000e+00, 1.100000e+01] RTI val=3.000000e+00
-[PASS] S6-P14 fault monitor triggered                   in [1.000000e+00, 1.000000e+00] - val=1.000000e+00
-[PASS] S6-P15 SET monitor not triggered                 in [1.000000e+00, 1.000000e+00] - val=1.000000e+00
-[PASS] S6-P16 fault-free not triggered                  in [1.000000e+00, 1.000000e+00] - val=1.000000e+00
-IPV_METRICS: fault_run=60 set_run=3 clean_run=0 margin=4.000000
+[PASS] S7-P01 run_stage3.py                         文件存在且不少于100字节 val=23591
+[PASS] S7-P02 run_stage7.py                         文件存在且不少于100字节 val=18297
+[PASS] S7-P03 run_stage9.py                         文件存在且不少于100字节 val=3646
+[PASS] S7-P04 run_stage11.py                        文件存在且不少于100字节 val=4856
+[PASS] S7-P05 run_stage15.py                        文件存在且不少于100字节 val=5518
+[PASS] S7-D01 stage2_bob_bode.csv                   数据文件存在且不少于100字节 val=66769
+[PASS] S7-D02 stage2_modes.csv                      数据文件存在且不少于100字节 val=380868
+[PASS] S7-D03 stage2_rcsdv_bode.csv                 数据文件存在且不少于100字节 val=65639
+[PASS] S7-D04 stage2_rwac_bode.csv                  数据文件存在且不少于100字节 val=67219
+[PASS] S7-D05 stage2_soi.csv                        数据文件存在且不少于100字节 val=233800
+[PASS] S7-D06 stage2_tvc_bode.csv                   数据文件存在且不少于100字节 val=70265
+[PASS] S7-D07 stage3_bob.csv                        数据文件存在且不少于100字节 val=3490255
+[PASS] S7-D08 stage3_probe_release.csv              数据文件存在且不少于100字节 val=4104890
+[PASS] S7-D09 stage3_rwac.csv                       数据文件存在且不少于100字节 val=2938303
+[PASS] S7-D10 stage3_tvc.csv                        数据文件存在且不少于100字节 val=15649148
+[PASS] S7-D11 stage3_tvc_actuator_step.csv          数据文件存在且不少于100字节 val=5915
+[PASS] S7-D12 stage4_estimator.csv                  数据文件存在且不少于100字节 val=2412228
+[PASS] S7-D13 stage4_hga_calibration.csv            数据文件存在且不少于100字节 val=52782
+[PASS] S7-D14 stage4_sid_suspension.csv             数据文件存在且不少于100字节 val=557077
+[PASS] S7-D15 stage4_titan_density.csv              数据文件存在且不少于100字节 val=623195
+[PASS] S7-D16 stage5_consumables.csv                数据文件存在且不少于100字节 val=1047
+[PASS] S7-D17 stage5_gwe_torque.csv                 数据文件存在且不少于100字节 val=55416
+[PASS] S7-D18 stage5_radiation_set.csv              数据文件存在且不少于100字节 val=480124
+[PASS] S7-D19 stage5_radiation_torque.csv           数据文件存在且不少于100字节 val=87501
+[PASS] S7-D20 stage5_thermal.csv                    数据文件存在且不少于100字节 val=1821
+[PASS] S7-D21 stage6_cmt_dynamic.csv                数据文件存在且不少于100字节 val=23301
+[PASS] S7-D22 stage6_cmt_geometric.csv              数据文件存在且不少于100字节 val=208853
+[PASS] S7-D23 stage6_cmt_smoothness.csv             数据文件存在且不少于100字节 val=1151983
+[PASS] S7-D24 stage6_error_monitor.csv              数据文件存在且不少于100字节 val=462040
+[PASS] S7-D25 stage6_ipv.csv                        数据文件存在且不少于100字节 val=390093
+[PASS] S7-F01 stage2_loop_baselines.png             曲线文件存在且不少于100字节 val=42863
+[PASS] S7-F02 stage2_modes.png                      曲线文件存在且不少于100字节 val=33612
+[PASS] S7-F03 stage2_soi.png                        曲线文件存在且不少于100字节 val=44972
+[PASS] S7-F04 stage3_bob.png                        曲线文件存在且不少于100字节 val=123621
+[PASS] S7-F05 stage3_probe_release.png              曲线文件存在且不少于100字节 val=135303
+[PASS] S7-F06 stage3_rwac.png                       曲线文件存在且不少于100字节 val=168321
+[PASS] S7-F07 stage3_tvc.png                        曲线文件存在且不少于100字节 val=236534
+[PASS] S7-F08 stage4_estimator.png                  曲线文件存在且不少于100字节 val=113505
+[PASS] S7-F09 stage4_hga_calibration.png            曲线文件存在且不少于100字节 val=141085
+[PASS] S7-F10 stage4_sid_suspension.png             曲线文件存在且不少于100字节 val=278968
+[PASS] S7-F11 stage4_titan_density.png              曲线文件存在且不少于100字节 val=201921
+[PASS] S7-F12 stage5_consumables.png                曲线文件存在且不少于100字节 val=98049
+[PASS] S7-F13 stage5_gwe_torque.png                 曲线文件存在且不少于100字节 val=152017
+[PASS] S7-F14 stage5_radiation_set.png              曲线文件存在且不少于100字节 val=69831
+[PASS] S7-F15 stage5_radiation_torque.png           曲线文件存在且不少于100字节 val=133238
+[PASS] S7-F16 stage5_thermal.png                    曲线文件存在且不少于100字节 val=106122
+[PASS] S7-F17 stage6_cmt_dynamic.png                曲线文件存在且不少于100字节 val=114021
+[PASS] S7-F18 stage6_cmt_geometric.png              曲线文件存在且不少于100字节 val=150842
+[PASS] S7-F19 stage6_cmt_smoothness.png             曲线文件存在且不少于100字节 val=112254
+[PASS] S7-F20 stage6_error_monitor.png              曲线文件存在且不少于100字节 val=119470
+[PASS] S7-F21 stage6_ipv.png                        曲线文件存在且不少于100字节 val=175300
+[PASS] S7-B01 CSV基线数量                               等于25 val=25
+[PASS] S7-B02 文件基线数量                                等于46 val=46
 
 ------------------------------------------------------------------------------
-2. CMT DYNAMIC CONSTRAINT
+2. 核心 MATLAB 文件整理
 ------------------------------------------------------------------------------
-[PASS] S6-D01 2000-321 slew rate                        in [2.929000e-03, 2.931000e-03] rad/s val=2.930000e-03
-[PASS] S6-D02 worst-axis deceleration                   in [9.990000e-06, 1.001000e-05] rad/s^2 val=1.000000e-05
-[PASS] S6-D03 Y-axis deceleration                       in [1.099000e-05, 1.101000e-05] rad/s^2 val=1.100000e-05
-[PASS] S6-D04 Z-axis deceleration                       in [1.899000e-05, 1.901000e-05] rad/s^2 val=1.900000e-05
-[PASS] S6-D05 worst-axis stop distance                  in [2.440000e+01, 2.480000e+01] deg val=2.461491e+01
-[PASS] S6-D06 paper stop distance error                 <= 2.000000e-01 deg val=1.491146e-02
-[PASS] S6-D07 escape-axis stop distance                 in [1.280000e+01, 1.330000e+01] deg val=1.296516e+01
-[PASS] S6-D08 conservatism reduction                    in [1.100000e+01, 1.200000e+01] deg val=1.164975e+01
-[PASS] S6-D09 observed trigger distance error           <= 2.000000e+00 deg val=1.714911e+00
-[PASS] S6-D10 launch POSX cone                          in [8.749000e+01, 8.751000e+01] deg val=8.750000e+01
-[PASS] S6-D11 actual Sun separation                     in [1.103900e+02, 1.104100e+02] deg val=1.104000e+02
-[PASS] S6-D12 remaining distance consistency            <= 1.000000e-01 deg val=7.105427e-15
-CMT_DYNAMIC: stop_worst=24.614911 stop_escape=12.965157 paper=24.6 obs=22.9
+[PASS] S7-C01 整理文件数量                                等于13 val=13
 
 ------------------------------------------------------------------------------
-3. CMT SMOOTHNESS CHECK
+3. Stage 2 至 Stage 6 完整回归
 ------------------------------------------------------------------------------
-[PASS] S6-M01 32-bit 1% violations                      >= 1.000000e+00 count val=5.000000e+00
-[PASS] S6-M02 32-bit 10% violations                     in [0.000000e+00, 0.000000e+00] count val=0.000000e+00
-[PASS] S6-M03 48-bit 1% violations                      in [0.000000e+00, 0.000000e+00] count val=0.000000e+00
-[PASS] S6-M04 48-bit 10% violations                     in [0.000000e+00, 0.000000e+00] count val=0.000000e+00
-[PASS] S6-M05 word length noise ratio                   >= 1.000000e+04 - val=6.553600e+04
-[PASS] S6-M06 flight false alarm count                  in [5.000000e+00, 5.000000e+00] events val=5.000000e+00
-[PASS] S6-M07 recorded alarm dates                      in [5.000000e+00, 5.000000e+00] dates val=5.000000e+00
-[PASS] S6-M08 criterion relaxation ratio                in [9.990000e+00, 1.001000e+01] - val=1.000000e+01
-CMT_SMOOTH: v32_1pct=5 v32_10pct=0 v48_1pct=0 v48_10pct=0 ratio=6.554e+04
+STAGE2：GNU Octave, version 6.4.0; 38/38; exit=0
+[PASS] S7-R01 STAGE2                                阶段完整回归通过 val=GNU Octave, version 6.4.0; 38/38; exit=0
+STAGE3：run_stage7.py exit=0 marker=True count=True
+[PASS] S7-R02 STAGE3                                阶段完整回归通过 val=run_stage7.py exit=0 marker=True count=True
+STAGE4：run_stage9.py exit=0 marker=True count=True
+[PASS] S7-R03 STAGE4                                阶段完整回归通过 val=run_stage9.py exit=0 marker=True count=True
+STAGE5：run_stage11.py exit=0 marker=True count=True
+[PASS] S7-R04 STAGE5                                阶段完整回归通过 val=run_stage11.py exit=0 marker=True count=True
+STAGE6：run_stage15.py exit=0 marker=True count=True
+[PASS] S7-R05 STAGE6                                阶段完整回归通过 val=run_stage15.py exit=0 marker=True count=True
 
 ------------------------------------------------------------------------------
-4. CMT GEOMETRIC CONSTRAINT
+4. 数值和曲线一致性
 ------------------------------------------------------------------------------
-[PASS] S6-C01 POSX_SUN cone                             in [8.299000e+01, 8.301000e+01] deg val=8.300000e+01
-[PASS] S6-C02 NEGY_SUN cone                             in [1.199000e+01, 1.201000e+01] deg val=1.200000e+01
-[PASS] S6-C03 launch POSX cone                          in [8.749000e+01, 8.751000e+01] deg val=8.750000e+01
-[PASS] S6-C04 year-2000 violation count                 in [1.200000e+01, 1.200000e+01] events val=1.200000e+01
-[PASS] S6-C05 POSX share of violations                  in [6.000000e+00, 6.000000e+00] events val=6.000000e+00
-[PASS] S6-C06 NEGY share of violations                  in [6.000000e+00, 6.000000e+00] events val=6.000000e+00
-[PASS] S6-C07 recorded event DOY entries                in [1.200000e+01, 1.200000e+01] entries val=1.200000e+01
-[PASS] S6-C08 distinct event days                       in [1.100000e+01, 1.100000e+01] days val=1.100000e+01
-[PASS] S6-C09 POSX violation fraction error             <= 5.000000e-03 - val=0.000000e+00
-[PASS] S6-C10 NEGY violation fraction error             <= 5.000000e-03 - val=0.000000e+00
-[PASS] S6-C11 minimum POSX separation                   <= 2.000000e-01 deg val=0.000000e+00
-[PASS] S6-C12 minimum NEGY separation                   <= 2.000000e-01 deg val=2.500695e-02
-CMT_GEOM: posx_frac=0.461111 expect=0.461111 negy_frac=0.066667 expect=0.066667
+[PASS] S7-N01 data/stage2_bob_bode.csv              CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N02 data/stage2_modes.csv                 CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N03 data/stage2_rcsdv_bode.csv            CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N04 data/stage2_rwac_bode.csv             CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N05 data/stage2_soi.csv                   CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N06 data/stage2_tvc_bode.csv              CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N07 data/stage3_bob.csv                   CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N08 data/stage3_probe_release.csv         CSV数值摘要与整理前完全一致 val=一致
+[FAIL] S7-N09 data/stage3_rwac.csv                  CSV数值摘要与整理前完全一致 val=不一致
+[PASS] S7-N10 data/stage3_tvc.csv                   CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N11 data/stage3_tvc_actuator_step.csv     CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N12 data/stage4_estimator.csv             CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N13 data/stage4_hga_calibration.csv       CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N14 data/stage4_sid_suspension.csv        CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N15 data/stage4_titan_density.csv         CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N16 data/stage5_consumables.csv           CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N17 data/stage5_gwe_torque.csv            CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N18 data/stage5_radiation_set.csv         CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N19 data/stage5_radiation_torque.csv      CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N20 data/stage5_thermal.csv               CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N21 data/stage6_cmt_dynamic.csv           CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N22 data/stage6_cmt_geometric.csv         CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N23 data/stage6_cmt_smoothness.csv        CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N24 data/stage6_error_monitor.csv         CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-N25 data/stage6_ipv.csv                   CSV数值摘要与整理前完全一致 val=一致
+[PASS] S7-G01 figures/stage2_loop_baselines.png     PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G02 figures/stage2_modes.png              PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G03 figures/stage2_soi.png                PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G04 figures/stage3_bob.png                PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G05 figures/stage3_probe_release.png      PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G06 figures/stage3_rwac.png               PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G07 figures/stage3_tvc.png                PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G08 figures/stage4_estimator.png          PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G09 figures/stage4_hga_calibration.png    PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G10 figures/stage4_sid_suspension.png     PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G11 figures/stage4_titan_density.png      PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G12 figures/stage5_consumables.png        PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G13 figures/stage5_gwe_torque.png         PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G14 figures/stage5_radiation_set.png      PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G15 figures/stage5_radiation_torque.png   PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G16 figures/stage5_thermal.png            PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G17 figures/stage6_cmt_dynamic.png        PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G18 figures/stage6_cmt_geometric.png      PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G19 figures/stage6_cmt_smoothness.png     PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G20 figures/stage6_error_monitor.png      PNG文件SHA256与整理前完全一致 val=一致
+[PASS] S7-G21 figures/stage6_ipv.png                PNG文件SHA256与整理前完全一致 val=一致
 
 ------------------------------------------------------------------------------
-5. ERROR MONITOR AND HIGH WATER MARK
+5. MATLAB 编码和中文规范审计
 ------------------------------------------------------------------------------
-[PASS] S6-E01 monitor trigger count                     in [1.000000e+00, 1.000000e+00] events val=1.000000e+00
-[PASS] S6-E02 trigger time error                        <= 1.000000e-09 s val=0.000000e+00
-[PASS] S6-E03 persistence limit                         in [1.200000e+01, 1.200000e+01] RTI val=1.200000e+01
-[PASS] S6-E04 short spike run                           in [1.000000e+00, 1.100000e+01] RTI val=4.000000e+00
-[PASS] S6-E05 HWM monotonic                             in [1.000000e+00, 1.000000e+00] - val=1.000000e+00
-[PASS] S6-E06 final HWM above threshold                 >= 1.000000e+00 - val=1.917818e+00
-[PASS] S6-E07 monitor threshold                         in [4.990000e-04, 5.010000e-04] rad val=5.000000e-04
-MONITOR: triggers=1 trig_time=501.375000 hwm=9.589091991e-04 rad
-
-------------------------------------------------------------------------------
-6. GNU OCTAVE CROSS-CHECK
-------------------------------------------------------------------------------
-Octave : GNU Octave, version 6.4.0
-=== CASSINI STAGE 6 OCTAVE CROSSCHECK ===
-[PASS] Parity K1 val=5.7735026919e-01 range=[5.7735020000e-01,5.7735030000e-01]
-[PASS] Parity K4 val=1.0000000000e+00 range=[9.9999900000e-01,1.0000010000e+00]
-[PASS] A4 cone angle [deg] val=5.4735610317e+01 range=[5.4735500000e+01,5.4735700000e+01]
-[PASS] Old IPV persist [s] val=1.0000000000e+00 range=[9.9900000000e-01,1.0010000000e+00]
-[PASS] New IPV persist [s] val=1.5000000000e+00 range=[1.4990000000e+00,1.5010000000e+00]
-[PASS] Persist margin val=4.0000000000e+00 range=[3.9900000000e+00,4.0100000000e+00]
-[PASS] Stop worst [deg] val=2.4614911456e+01 range=[2.4400000000e+01,2.4800000000e+01]
-[PASS] Stop escape [deg] val=1.2965156620e+01 range=[1.2800000000e+01,1.3300000000e+01]
-[PASS] Conservatism [deg] val=1.1649754837e+01 range=[1.1000000000e+01,1.2000000000e+01]
-[PASS] POSX_SUN [deg] val=8.3000000000e+01 range=[8.2990000000e+01,8.3010000000e+01]
-[PASS] NEGY_SUN [deg] val=1.2000000000e+01 range=[1.1990000000e+01,1.2010000000e+01]
-[PASS] Ideal parity [rad/s] val=4.3368086899e-19 range=[0.0000000000e+00,1.0000000000e-18]
-[PASS] Ortho error val=0.0000000000e+00 range=[0.0000000000e+00,1.0000000000e-15]
-[PASS] Fault run [RTI] val=6.0000000000e+01 range=[1.2000000000e+01,6.0000000000e+01]
-[PASS] SET run [RTI] val=3.0000000000e+00 range=[1.0000000000e+00,1.1000000000e+01]
-[PASS] Stop paper err [deg] val=1.4911456340e-02 range=[0.0000000000e+00,2.0000000000e-01]
-[PASS] Trig dist err [deg] val=1.7149114563e+00 range=[0.0000000000e+00,2.0000000000e+00]
-[PASS] 32-bit 1pct viol val=5.0000000000e+00 range=[1.0000000000e+00,1.0000000000e+09]
-[PASS] 48-bit 10pct viol val=0.0000000000e+00 range=[0.0000000000e+00,0.0000000000e+00]
-[PASS] POSX frac err val=0.0000000000e+00 range=[0.0000000000e+00,5.0000000000e-03]
-[PASS] NEGY frac err val=0.0000000000e+00 range=[0.0000000000e+00,5.0000000000e-03]
-[PASS] Monitor trig cnt val=1.0000000000e+00 range=[1.0000000000e+00,1.0000000000e+00]
-[PASS] Monitor trig terr [s] val=0.0000000000e+00 range=[0.0000000000e+00,1.0000000000e-09]
-=== STAGE6 OCTAVE SUMMARY passed=23 failed=0 ===
-OCTAVE_EXIT_CODE=0
-[PASS] S6-X01 Octave executable                         in [1.000000e+00, 1.000000e+00] - val=1.000000e+00
-[PASS] S6-X02 Octave exit status                        in [0.000000e+00, 0.000000e+00] - val=0.000000e+00
-[PASS] S6-X03 Octave failed assertions                  in [0.000000e+00, 0.000000e+00] count val=0.000000e+00
-
-------------------------------------------------------------------------------
-7. OUTPUT FILE GATES
-------------------------------------------------------------------------------
-[PASS] S6-FILE data/stage6_ipv.csv                      >= 1.000000e+02 bytes val=3.900930e+05
-[PASS] S6-FILE data/stage6_cmt_dynamic.csv              >= 1.000000e+02 bytes val=2.330100e+04
-[PASS] S6-FILE data/stage6_cmt_smoothness.csv           >= 1.000000e+02 bytes val=1.151983e+06
-[PASS] S6-FILE data/stage6_cmt_geometric.csv            >= 1.000000e+02 bytes val=2.088530e+05
-[PASS] S6-FILE data/stage6_error_monitor.csv            >= 1.000000e+02 bytes val=4.620400e+05
-[PASS] S6-FILE figures/stage6_ipv.png                   >= 1.000000e+02 bytes val=1.753000e+05
-[PASS] S6-FILE figures/stage6_cmt_dynamic.png           >= 1.000000e+02 bytes val=1.140210e+05
-[PASS] S6-FILE figures/stage6_cmt_smoothness.png        >= 1.000000e+02 bytes val=1.122540e+05
-[PASS] S6-FILE figures/stage6_cmt_geometric.png         >= 1.000000e+02 bytes val=1.508420e+05
-[PASS] S6-FILE figures/stage6_error_monitor.png         >= 1.000000e+02 bytes val=1.194700e+05
+[PASS] S7-E01 src/cas_prm.m 编码                      GBK/CP936无损回读 val=GBK=True 回读=True
+[PASS] S7-H01 src/cas_prm.m 注释                      英文注释数为0 val=0
+[PASS] S7-I01 src/cas_prm.m 提示                      非中文程序提示数为0 val=0
+[PASS] S7-J01 src/cas_prm.m 命名                      超长工程标识符数为0 val=0
+[PASS] S7-E02 src/lp_rsp.m 编码                       GBK/CP936无损回读 val=GBK=True 回读=True
+[PASS] S7-H02 src/lp_rsp.m 注释                       英文注释数为0 val=0
+[PASS] S7-I02 src/lp_rsp.m 提示                       非中文程序提示数为0 val=0
+[PASS] S7-J02 src/lp_rsp.m 命名                       超长工程标识符数为0 val=0
+[PASS] S7-E03 src/q_dcm.m 编码                        GBK/CP936无损回读 val=GBK=True 回读=True
+[PASS] S7-H03 src/q_dcm.m 注释                        英文注释数为0 val=0
+[PASS] S7-I03 src/q_dcm.m 提示                        非中文程序提示数为0 val=0
+[PASS] S7-J03 src/q_dcm.m 命名                        超长工程标识符数为0 val=0
+[PASS] S7-E04 src/q_dot.m 编码                        GBK/CP936无损回读 val=GBK=True 回读=True
+[PASS] S7-H04 src/q_dot.m 注释                        英文注释数为0 val=0
+[PASS] S7-I04 src/q_dot.m 提示                        非中文程序提示数为0 val=0
+[PASS] S7-J04 src/q_dot.m 命名                        超长工程标识符数为0 val=0
+[PASS] S7-E05 src/q_mul.m 编码                        GBK/CP936无损回读 val=GBK=True 回读=True
+[PASS] S7-H05 src/q_mul.m 注释                        英文注释数为0 val=0
+[PASS] S7-I05 src/q_mul.m 提示                        非中文程序提示数为0 val=0
+[PASS] S7-J05 src/q_mul.m 命名                        超长工程标识符数为0 val=0
+[PASS] S7-E06 src/q_nrm.m 编码                        GBK/CP936无损回读 val=GBK=True 回读=True
+[PASS] S7-H06 src/q_nrm.m 注释                        英文注释数为0 val=0
+[FAIL] S7-I06 src/q_nrm.m 提示                        非中文程序提示数为0 val=2
+[PASS] S7-J06 src/q_nrm.m 命名                        超长工程标识符数为0 val=0
+[PASS] S7-E07 src/rk4_q.m 编码                        GBK/CP936无损回读 val=GBK=True 回读=True
+[PASS] S7-H07 src/rk4_q.m 注释                        英文注释数为0 val=0
+[PASS] S7-I07 src/rk4_q.m 提示                        非中文程序提示数为0 val=0
+[PASS] S7-J07 src/rk4_q.m 命名                        超长工程标识符数为0 val=0
+[PASS] S7-E08 src/rw_geo.m 编码                       GBK/CP936无损回读 val=GBK=True 回读=True
+[PASS] S7-H08 src/rw_geo.m 注释                       英文注释数为0 val=0
+[PASS] S7-I08 src/rw_geo.m 提示                       非中文程序提示数为0 val=0
+[PASS] S7-J08 src/rw_geo.m 命名                       超长工程标识符数为0 val=0
+[PASS] S7-E09 src/soi_run.m 编码                      GBK/CP936无损回读 val=GBK=True 回读=True
+[PASS] S7-H09 src/soi_run.m 注释                      英文注释数为0 val=0
+[FAIL] S7-I09 src/soi_run.m 提示                      非中文程序提示数为0 val=2
+[PASS] S7-J09 src/soi_run.m 命名                      超长工程标识符数为0 val=0
+[PASS] S7-E10 src/str_mode.m 编码                     GBK/CP936无损回读 val=GBK=True 回读=True
+[PASS] S7-H10 src/str_mode.m 注释                     英文注释数为0 val=0
+[PASS] S7-I10 src/str_mode.m 提示                     非中文程序提示数为0 val=0
+[PASS] S7-J10 src/str_mode.m 命名                     超长工程标识符数为0 val=0
+[PASS] S7-E11 tests/run_stage2_tests.m 编码           GBK/CP936无损回读 val=GBK=True 回读=True
+[PASS] S7-H11 tests/run_stage2_tests.m 注释           英文注释数为0 val=0
+[FAIL] S7-I11 tests/run_stage2_tests.m 提示           非中文程序提示数为0 val=2
+[PASS] S7-J11 tests/run_stage2_tests.m 命名           超长工程标识符数为0 val=0
+[PASS] S7-E12 scripts/plot_stage2.m 编码              GBK/CP936无损回读 val=GBK=True 回读=True
+[PASS] S7-H12 scripts/plot_stage2.m 注释              英文注释数为0 val=0
+[FAIL] S7-I12 scripts/plot_stage2.m 提示              非中文程序提示数为0 val=1
+[PASS] S7-J12 scripts/plot_stage2.m 命名              超长工程标识符数为0 val=0
+[PASS] S7-E13 scripts/run_all_stage2.m 编码           GBK/CP936无损回读 val=GBK=True 回读=True
+[PASS] S7-H13 scripts/run_all_stage2.m 注释           英文注释数为0 val=0
+[FAIL] S7-I13 scripts/run_all_stage2.m 提示           非中文程序提示数为0 val=4
+[PASS] S7-J13 scripts/run_all_stage2.m 命名           超长工程标识符数为0 val=0
+[PASS] S7-Z01 最终清单                                  reports/stage7_manifest.csv不少于100字节 val=14827
 
 ==============================================================================
-8. STAGE 6 VERDICT
+6. Stage 7 最终结论
 ==============================================================================
-PYTHON_AND_FILE_GATES_PASSED=68
-PYTHON_AND_FILE_GATES_FAILED=0
-OCTAVE_ASSERTIONS_PASSED=23
-OCTAVE_ASSERTIONS_FAILED=0
+PYTHON_GATES_PASSED=152
+PYTHON_GATES_FAILED=6
+RESULT: FAIL_STAGE7_GATES
+GATES_PASSED: 152/158
+STAGE7_RESULT: FAIL
+NEXT_AUTHORIZED_STAGE: NONE
+ERROR_FIRST_LINE: [FAIL] S7-N09 data/stage3_rwac.csv                  CSV数值摘要与整理前完全一致 val=不一致
 
-RESULT: PASS
-GATES_PASSED: 68/68
-STAGE6_RESULT: PASS
-NEXT_AUTHORIZED_STAGE: STAGE7_FINAL_INTEGRATION_CLEANUP
-
+最终清单：reports/stage7_manifest.csv
+只有 reports/latest.txt 实际显示 STAGE7_RESULT: PASS 和 NEXT_AUTHORIZED_STAGE: ALL_STAGES_DONE，才视为全部阶段完成。
 ==============================================================================

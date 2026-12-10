@@ -1,5 +1,5 @@
 function nfail = run_stage2_tests()
-% RUN_STAGE2_TESTS  Stage 1 recovery plus Stage 2 analytical tests.
+% 第二阶段解析回归测试。
 
 p = cas_prm();
 npass = 0;
@@ -34,7 +34,6 @@ fprintf('=== CASSINI STAGE 2 OCTAVE REGRESSION ===\n');
                 tag, name, value, limit, mode);
     end
 
-% Quaternion algebra
 qi = [0.0; 0.0; 0.0; 1.0];
 qa = q_nrm([0.1; -0.2; 0.3; 0.9]);
 
@@ -44,7 +43,6 @@ C = q_dcm(qa);
 check('DCM orthogonality', max(max(abs(C*C' - eye(3)))), 1.0e-13, 'le');
 check('DCM determinant', abs(det(C) - 1.0), 1.0e-13, 'le');
 
-% Constant principal-axis rotation
 dt = 0.125;
 tf = 1000.0;
 w = [0.0; 0.0; 0.01];
@@ -62,7 +60,6 @@ qerr = min(norm(q-qex), norm(q+qex));
 check('G10 quaternion norm', qnerr, p.qnorm_tol, 'le');
 check('Quaternion analytic trajectory', qerr, 1.0e-9, 'le');
 
-% Reaction-wheel geometry
 [T, g] = rw_geo();
 
 for k = 1:3
@@ -79,13 +76,11 @@ check('G20 Z momentum envelope', ...
 check('G24 Z torque envelope', ...
       abs(g.t_z-0.173205081), 1.0e-8, 'le');
 
-% Torque-free angular momentum about a principal axis
 H0 = p.I * w;
 Hn = p.I * w;
 herr = norm(Hn-H0) / max(norm(H0), eps);
 check('G28 inertial momentum', herr, p.hmom_tol, 'le');
 
-% SOI variable-mass burn
 s = soi_run(1.0);
 
 check('SOI reconstructed Isp lower', s.isp, 320.0, 'ge');
@@ -96,17 +91,11 @@ check('SOI consumed mass', abs(s.mp-p.mp_soi), 1.0e-6, 'le');
 check('G9 SOI dV fractional error', ...
       abs(s.dv_end-p.dv_soi)/p.dv_soi, p.dv_tol_frac, 'le');
 
-% The previous run used 100 m/s here and failed at 57.3888 m/s.
-% This is not a paper gate; it is a regression guard proving that the
-% constant-mass approximation is materially wrong for SOI. A 50 m/s
-% absolute discrepancy is a conservative threshold and the fractional
-% error is also checked below.
 dv_fixed = p.F_me*p.t_soi/p.m0_soi;
 check('Fixed-mass model rejected abs', abs(dv_fixed-p.dv_soi), 50.0, 'gt');
 check('Fixed-mass model rejected frac', ...
       abs(dv_fixed-p.dv_soi)/p.dv_soi, 0.08, 'gt');
 
-% Low-order controller baselines
 names = {'RWAC', 'BOB', 'TVC', 'RCS-dV'};
 bws = [p.rw_bw, p.bob_bw, p.tvc_bw, p.rcsdv_bw];
 pms = [p.rw_pm, p.bob_pm, p.tvc_pm, p.rcsdv_pm];
@@ -121,7 +110,6 @@ for k = 1:4
     check([names{k} ' gain margin'], r.gm, gms(k), 'ge');
 end
 
-% Structural-mode frequency locations
 f = logspace(-3.0, 1.2, 12000)';
 
 Hm = abs(str_mode(f, p.mag_f1, 0.005));

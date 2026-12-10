@@ -1,5 +1,5 @@
 function C = q_dcm(q)
-% Q_DCM  Inertial-to-body direction cosine matrix.
+% 四元数转方向余弦矩阵。
 
 q = q_nrm(q);
 x = q(1);

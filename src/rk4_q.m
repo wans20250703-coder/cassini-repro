@@ -1,5 +1,5 @@
 function qn = rk4_q(q, w, dt)
-% RK4_Q  Fixed-step RK4 quaternion propagation.
+% 固定步长四阶龙格库塔四元数传播。
 
 k1 = q_dot(q, w);
 k2 = q_dot(q + 0.5 * dt * k1, w);

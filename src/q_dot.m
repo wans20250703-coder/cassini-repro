@@ -1,5 +1,5 @@
 function dq = q_dot(q, w)
-% Q_DOT  Scalar-last quaternion kinematics.
+% 四元数运动学微分。
 
 wx = w(1);
 wy = w(2);
